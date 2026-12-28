@@ -58,7 +58,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Mobile Right Section */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             <Link
               href={localeSwitchHref}
               className="inline-flex h-8 items-center rounded-full border border-hairline bg-surface-card/70 px-3 text-xs font-medium text-body transition hover:border-hairline-strong hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-hairline-strong"
@@ -79,7 +79,7 @@ export function SiteHeader() {
           </div>
 
           {/* Desktop Right Section */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <nav aria-label="Primary">
               <ul className="flex items-center gap-1">
                 {NAV_LINKS.map((entry) => {
@@ -125,7 +125,7 @@ export function SiteHeader() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="overflow-hidden border-t border-hairline md:hidden"
+              className="overflow-hidden border-t border-hairline lg:hidden"
               aria-label="Mobile"
             >
               <div className="mx-4 my-6 overflow-hidden rounded-2xl border border-hairline bg-surface-card shadow-sm">

@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "19",
+    "current_feature_id": "20",
     "last_updated": "2026-12-28",
-    "summary": "AdSense tag, /ads.txt and privacy page are live (PR #104). Next.js 16.4.6 is live (PR #105). The home page sideways scroll on phones is fixed on branch fix/home-mobile-overflow, not merged.",
+    "summary": "AdSense tag, /ads.txt and privacy page are live (PR #104). Next.js 16.4.6 is live (PR #105). All known sideways scrolls are fixed on branch fix/home-mobile-overflow, not merged.",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Merge fix/home-mobile-overflow. Then fix two other sideways scrolls: the site header at 768px (30px, every page) and the flight map on /en/drone-portfolio (42px at 390px)."
+    "next_step": "Merge fix/home-mobile-overflow. After Google approves the site, turn on Auto ads in AdSense."
   },
   "features": [
     {
@@ -140,7 +140,14 @@
       "title": "Fix sideways scroll on the home page on phones",
       "status": "completed",
       "reason": "The projects card starts its slide-in animation 30px to the right, which made the page 10px wider than the screen. The section now clips sideways overflow (overflow-x-clip), as the article page already does.",
-      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). Playwright on the built site: / and /id have 0px overflow at 320, 360, 390 and 1440px, before and after the animation. Cards end fully visible and the header stays sticky. Screenshots viewed at 390 and 1440px. At 768px a separate header overflow of 30px remains."
+      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). Playwright on the built site: / and /id have 0px overflow at 320, 360, 390 and 1440px, before and after the animation. Cards end fully visible and the header stays sticky. Screenshots viewed at 390 and 1440px. The separate header overflow at 768px is fixed in feature 20."
+    },
+    {
+      "id": "20",
+      "title": "Fix sideways scroll in the tablet header and on the drone portfolio",
+      "status": "completed",
+      "reason": "The full header menu needs about 890px but appeared from 768px, so it now appears from 1024px and tablets get the Menu button. The flight map grid had no column limit on phones, so it now uses grid-cols-1. The reels heading row now wraps at 320px.",
+      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). Playwright on the built site: 22 pages at 9 widths (320 to 1440px), 0 of 198 have sideways scroll, no page errors. Menu opens, navigates and closes at 768 and 1023px. Screenshots of the header, menu, map and reels row viewed."
     }
   ]
 }
