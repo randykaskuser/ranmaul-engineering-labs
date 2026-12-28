@@ -75,7 +75,7 @@ build writes `out/{locale}/feed.xml`. Items are summary-only (frontmatter
 `description`). `createPageMetadata` adds the feed autodiscovery `<link>` for the
 page's locale; the footer links to it.
 
-Article covers: `scripts/optimize-covers.mjs` (npm `prebuild`) writes a WebP copy
+Article covers: `scripts/optimize-covers.mjs` (npm `prebuild`) writes a `.cover.webp` copy
 (1600px wide at most) next to each local PNG or JPG cover. Git ignores the copies.
 Pages show the copy through `displayCover()` in `lib/cover-image.ts`. `og:image` and
 JSON-LD keep the original, because some social sites reject WebP. Covers on R2 are

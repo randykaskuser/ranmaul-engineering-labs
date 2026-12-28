@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Writes a lighter WebP copy next to each local article cover, for display on pages.
-// Runs before `next build` (npm "prebuild"). Git ignores the copies. Pages pick them
+// Runs before `next build` (npm "prebuild"). Git ignores
+// *.cover.webp only: the Notion sync can save an original .webp that must be committed. Pages pick them
 // up through lib/cover-image.ts. An up-to-date copy is skipped, so reruns are fast.
 // Exits 1 if a cover is missing or cannot be converted.
 
@@ -34,7 +35,7 @@ let after = 0;
 
 async function convert(src) {
   const input = path.join(PUBLIC, src);
-  const output = input.replace(/\.[^.]+$/, '.webp');
+  const output = input.replace(/\.[^.]+$/, '.cover.webp');
   if (!path.resolve(input).startsWith(PUBLIC + path.sep)) throw new Error('path is outside public/');
   const stat = fs.statSync(input);
   if (!fs.existsSync(output) || fs.statSync(output).mtimeMs < stat.mtimeMs) {
