@@ -321,7 +321,8 @@ export default async function Home({ locale = "en" }: { locale?: string }) {
         </div>
       </Section>
 
-      <Section divider>
+      {/* Before it slides in, the first card sits 30px to the right. Clip it so phones do not scroll sideways. */}
+      <Section divider className="overflow-x-clip">
         <div className="container">
           <Grid columns={2} gap="md">
             <Reveal direction="left">
