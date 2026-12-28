@@ -4,7 +4,7 @@
 // each locale's RSS feed lists its articles with resolvable links,
 // MDX filenames match their frontmatter slugs, every published article has a
 // real output page, no article page is a Next.js error fallback, related links
-// stay in the article's language, placeholder pages are noindex, no page links to
+// stay in the article's language, the authoring guide is noindex and About is not, no page links to
 // the www host, share images are not WebP, and ads.txt
 // and the AdSense tag on every page use the same publisher ID.
 // Exits 1 and lists every failure. No dependencies.
@@ -57,7 +57,7 @@ const htmlFiles = walk(OUT).filter((f) => f.endsWith('.html'));
 // 1. Key routes exist.
 const required = ['/', '/en', '/id', '/sitemap.xml', '/robots.txt', '/ads.txt'];
 for (const locale of LOCALES) {
-  required.push(`/${locale}/drone-portfolio`, `/${locale}/feed.xml`, `/${locale}/privacy`);
+  required.push(`/${locale}/drone-portfolio`, `/${locale}/feed.xml`, `/${locale}/privacy`, `/${locale}/about`);
   for (const domain of DOMAINS) required.push(`/${locale}/${domain}`);
 }
 for (const route of required) {
@@ -185,10 +185,15 @@ for (const file of htmlFiles) {
 }
 
 // 5. SEO guards (audit 2026-12-28).
-for (const page of ['about', 'create']) {
-  const file = resolveUrl(`/${page}`);
-  const html = file ? fs.readFileSync(path.join(OUT, file), 'utf8') : '';
-  if (!/<meta name="robots" content="noindex/.test(html)) failures.push(`page must be noindex until it has real content: /${page}`);
+const readPage = (route) => {
+  const file = resolveUrl(route);
+  return file ? fs.readFileSync(path.join(OUT, file), 'utf8') : '';
+};
+const ROBOTS_NOINDEX = /<meta name="robots" content="noindex/;
+// /create is an authoring guide. The About pages have real text since 2026-12-28.
+if (!ROBOTS_NOINDEX.test(readPage('/create'))) failures.push('page must be noindex: /create');
+for (const locale of ['en', 'id']) {
+  if (ROBOTS_NOINDEX.test(readPage(`/${locale}/about`))) failures.push(`page must be indexable: /${locale}/about`);
 }
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, 'utf8');

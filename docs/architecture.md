@@ -44,12 +44,12 @@ Analytics:
 # Route Structure
 
 /                               (English home)
-    /about, /create, /cv-randy-maulana   (English only)
+    /create, /cv-randy-maulana   (English only)
     /{locale}                       (en | id home)
     /{locale}/{domain}              (qa | fpv | fishkeeping | notes)
     /{locale}/{domain}/{slug}
     /{locale}/tags, /{locale}/tags/{tag}
-    /{locale}/drone-portfolio, /{locale}/tools, /{locale}/projects, /{locale}/contact, /{locale}/privacy
+    /{locale}/drone-portfolio, /{locale}/tools, /{locale}/projects, /{locale}/contact, /{locale}/privacy, /{locale}/about
     /{locale}/feed.xml              (RSS 2.0, published articles of that locale)
     /sitemap.xml, /robots.txt, /ads.txt
 
@@ -68,7 +68,7 @@ Locale handling (static export, no middleware):
   on `out/id/**`; `HtmlLang` in `translation-context.tsx` updates it on client
   navigation.
 - Legacy URLs (`/qa-lab`, `/fpv-lab`, `/fishkeeping`, `/drone-portfolio`, `/qa`,
-  `/fpv`, `/notes`, `/tools`, `/projects`, `/contact`) are 301s in `public/_redirects` (Cloudflare Pages).
+  `/fpv`, `/notes`, `/tools`, `/projects`, `/contact`, `/privacy`, `/about`) are 301s in `public/_redirects` (Cloudflare Pages).
 - `www.ranmaul.com` redirects to `ranmaul.com` (301, path and query kept). This is a Cloudflare redirect
   rule on the zone, "Redirect www to the main address". It is not in this repo.
 

@@ -32,7 +32,7 @@ smoke check run once, after all owners finish.
 
 - **Cloudy-eye dates:** Notion is the source of both articles, and the sync overwrites
   the repo. Randy must correct the date in Notion.
-- **Facts only Randy knows:** About page text, drone certificate, Li-ion figures, site name,
+- **Facts only Randy knows** (About text and certificate: done, see `2026-12-28-about-page.md`): Li-ion figures, site name,
   featured stubs.
 - **Settings outside the repo:** `pages.dev` redirect, R2 custom domain, GitHub profile,
   Search Console, Google Business Profile.
