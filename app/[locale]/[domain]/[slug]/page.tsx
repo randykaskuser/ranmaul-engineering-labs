@@ -9,7 +9,6 @@ import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
 import { mdxComponents } from "@/components/mdx/mdx-components";
 import { Reveal } from "@/components/layout/reveal";
-import { Stagger } from "@/components/layout/stagger";
 import {
   DOMAINS,
   LOCALES,
@@ -22,7 +21,8 @@ import {
   type Domain,
   type Locale,
 } from "@/lib/content";
-import { SITE_URL } from "@/lib/site";
+import { displayCover } from "@/lib/cover-image";
+import { SITE_URL, pick, type Localized } from "@/lib/site";
 import { PERSON_NAME, absoluteUrl, createPageMetadata, shareImage } from "@/lib/page-metadata";
 import { JsonLd, PERSON_SCHEMA } from "@/components/seo/json-ld";
 
@@ -45,11 +45,21 @@ function isValidDomain(value: string): value is Domain {
   return DOMAINS.includes(value as Domain);
 }
 
-function formatDate(date: string): string {
-  return new Date(date).toLocaleDateString("en-US", {
+/** Section names for the breadcrumb. Keep in line with the section pages. */
+const SECTION_NAMES: Record<Domain, Localized> = {
+  qa: { en: "QA Engineering", id: "QA Engineering" },
+  fpv: { en: "FPV & Drone", id: "FPV & Drone" },
+  fishkeeping: { en: "Fishkeeping", id: "Fishkeeping" },
+  notes: { en: "Notes", id: "Catatan" },
+};
+
+function formatDate(date: string, locale: Locale): string {
+  return new Date(date).toLocaleDateString(locale === "id" ? "id-ID" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    // Date-only values parse as UTC midnight: without this, a build west of UTC shows the day before.
+    timeZone: "UTC",
   });
 }
 
@@ -135,49 +145,59 @@ export default async function ArticlePage({ params }: { params: Promise<RoutePar
     getTranslationsForArticle(article),
   ]);
 
+  const sectionUrl = `${SITE_URL}/${article.locale}/${article.domain}`;
+  const articleUrl = `${sectionUrl}/${article.slug}`;
+  const isId = article.locale === "id";
+
   return (
     <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
           "@type": "Article",
+          "@id": `${articleUrl}#article`,
+          isPartOf: { "@id": `${SITE_URL}/#website` },
           headline: article.title,
           description: article.description,
           image: absoluteUrl(shareImage(article.coverImage)),
           datePublished: article.publishedAt,
           dateModified: article.updatedAt,
           inLanguage: article.locale,
-          mainEntityOfPage: `${SITE_URL}/${article.locale}/${article.domain}/${article.slug}`,
+          mainEntityOfPage: articleUrl,
           keywords: article.tags.join(", "),
           author: PERSON_SCHEMA,
           publisher: PERSON_SCHEMA,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: isId ? "Beranda" : "Home", item: `${SITE_URL}${isId ? "/id" : "/"}` },
+            { "@type": "ListItem", position: 2, name: pick(SECTION_NAMES[article.domain], article.locale), item: sectionUrl },
+            { "@type": "ListItem", position: 3, name: article.title, item: articleUrl },
+          ],
         }}
       />
       <section className="section-space overflow-x-clip">
       <div className="container-wide grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <article className="container-reading">
           <header className="section-divider pb-8">
-            <Reveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                {article.locale.toUpperCase()} · {article.domain.toUpperCase()}
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <h1 className="display-title mt-4 text-4xl text-ink md:text-6xl">{article.title}</h1>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <p className="type-lede mt-5 max-w-[70ch]">{article.description}</p>
-            </Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+              {article.locale.toUpperCase()} · {article.domain.toUpperCase()}
+            </p>
+            <h1 className="display-title mt-4 text-4xl text-ink md:text-6xl">{article.title}</h1>
+            <p className="type-lede mt-5 max-w-[70ch]">{article.description}</p>
 
-            <Reveal delay={0.3}>
-              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-body">
-                <p>Published: {formatDate(article.publishedAt)}</p>
-                <p>Updated: {formatDate(article.updatedAt)}</p>
-                <p>{article.readingMinutes} min read</p>
-              </div>
-            </Reveal>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-body">
+              <p>{isId ? "Oleh" : "By"} {PERSON_NAME}</p>
+              <p>{isId ? "Dipublikasikan" : "Published"}: {formatDate(article.publishedAt, article.locale)}</p>
+              <p>{isId ? "Diperbarui" : "Updated"}: {formatDate(article.updatedAt, article.locale)}</p>
+              <p>{article.readingMinutes} {isId ? "menit baca" : "min read"}</p>
+            </div>
 
-            <Stagger className="mt-4 flex flex-wrap gap-2" delay={0.4}>
+            <ul className="mt-4 flex flex-wrap gap-2">
               {article.tags.map((tag) => (
                 <li key={tag} style={{ listStyle: 'none' }}>
                   <Link
@@ -188,46 +208,43 @@ export default async function ArticlePage({ params }: { params: Promise<RoutePar
                   </Link>
                 </li>
               ))}
-            </Stagger>
+            </ul>
 
             {translations.length > 0 ? (
-              <Reveal delay={0.5}>
-                <div className="mt-5 flex flex-wrap gap-2 text-sm">
-                  {translations.map((entry) => (
-                    <Link
-                      key={`${entry.locale}-${entry.slug}`}
-                      href={`/${entry.locale}/${entry.domain}/${entry.slug}`}
-                      className="rounded-full border border-hairline px-3 py-1 text-body transition hover:text-ink hover:border-hairline-strong hover:bg-surface-card"
-                    >
-                      Read {entry.locale.toUpperCase()} version
-                    </Link>
-                  ))}
-                </div>
-              </Reveal>
+              <div className="mt-5 flex flex-wrap gap-2 text-sm">
+                {translations.map((entry) => (
+                  <Link
+                    key={`${entry.locale}-${entry.slug}`}
+                    href={`/${entry.locale}/${entry.domain}/${entry.slug}`}
+                    className="rounded-full border border-hairline px-3 py-1 text-body transition hover:text-ink hover:border-hairline-strong hover:bg-surface-card"
+                  >
+                    Read {entry.locale.toUpperCase()} version
+                  </Link>
+                ))}
+              </div>
             ) : null}
           </header>
 
           {article.coverImage ? (
-            <Reveal delay={0.2}>
-              <figure className="my-8 overflow-hidden rounded-2xl border border-hairline bg-surface-card-soft">
-                <Image
-                  src={article.coverImage}
-                  alt={article.coverAlt ?? article.title}
-                  width={1600}
-                  height={900}
-                  priority
-                  className="h-auto w-full"
-                  sizes="(min-width: 1024px) 900px, 100vw"
-                  style={{ objectFit: "cover" }}
-                />
-                <figcaption className="sr-only">
-                  {article.coverAlt ?? `Cover image for ${article.title} (${getCoverImageName(article.coverImage)})`}
-                </figcaption>
-              </figure>
-            </Reveal>
+            <figure className="my-8 overflow-hidden rounded-2xl border border-hairline bg-surface-card-soft">
+              <Image
+                src={displayCover(article.coverImage)}
+                alt={article.coverAlt ?? article.title}
+                width={1600}
+                height={900}
+                priority
+                className="h-auto w-full"
+                sizes="(min-width: 1024px) 900px, 100vw"
+                style={{ objectFit: "cover" }}
+              />
+              <figcaption className="sr-only">
+                {article.coverAlt ?? `Cover image for ${article.title} (${getCoverImageName(article.coverImage)})`}
+              </figcaption>
+            </figure>
           ) : null}
 
-          <Reveal delay={0.3}>
+          {/* Plain wrapper: .container-reading > * sets max-width in ch, so it must keep the base font size. */}
+          <div>
             <div className="article-prose mt-8">
               <MDXRemote
                 source={article.body}
@@ -240,7 +257,7 @@ export default async function ArticlePage({ params }: { params: Promise<RoutePar
                 }}
               />
             </div>
-          </Reveal>
+          </div>
         </article>
 
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">

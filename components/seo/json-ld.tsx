@@ -11,6 +11,14 @@ export const PERSON_SCHEMA = {
   sameAs: ["https://www.linkedin.com/in/randymaulana/", INSTAGRAM_URL, GITHUB_URL],
 };
 
+/** Full Person for the homepage only. Other pages embed the short one with the same @id. */
+export const PERSON_SCHEMA_FULL = {
+  ...PERSON_SCHEMA,
+  description:
+    "QA Engineer who enjoys building automation, flying FPV drones, and maintaining predator fish aquariums.",
+  knowsAbout: ["Test automation", "FPV drones", "Aerial photography and videography", "Predator fish keeping"],
+};
+
 export function JsonLd({ data }: { data: Record<string, unknown> }) {
   return (
     <script

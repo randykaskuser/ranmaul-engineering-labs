@@ -26,6 +26,8 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
         {CATEGORIES.map((cat) => (
           <button
             key={cat}
+            type="button"
+            aria-pressed={filter === cat}
             onClick={() => setFilter(cat)}
             className={`px-4 py-2 text-sm font-medium transition-colors ${
               filter === cat

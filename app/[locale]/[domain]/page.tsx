@@ -39,30 +39,30 @@ export async function generateStaticParams() {
   return params;
 }
 
-const DOMAIN_SEO: Record<Domain, { title: string; description: Localized }> = {
+const DOMAIN_SEO: Record<Domain, { title: Localized; description: Localized }> = {
   qa: {
-    title: "QA Engineering",
+    title: { en: "QA Engineering", id: "QA Engineering: Catatan Test Automation" },
     description: {
       en: "Notes on QA automation, Playwright, mobile E2E testing and AI-assisted testing from a working QA engineer.",
       id: "Catatan tentang QA automation, Playwright, E2E mobile, dan testing dengan bantuan AI dari seorang QA engineer.",
     },
   },
   fpv: {
-    title: "FPV & Drone",
+    title: { en: "FPV & Drone", id: "FPV & Drone: Tuning dan Perlengkapan" },
     description: {
       en: "FPV and drone notes: tuning, stabilization, gear and lessons from real flights.",
       id: "Catatan FPV dan drone: tuning, stabilisasi, perlengkapan, dan pelajaran dari penerbangan nyata.",
     },
   },
   fishkeeping: {
-    title: "Fishkeeping",
+    title: { en: "Fishkeeping", id: "Ikan Predator & Akuarium" },
     description: {
       en: "Predator fish and aquarium care: water parameters, the nitrogen cycle and treating common diseases.",
       id: "Perawatan ikan predator dan akuarium: parameter air, siklus nitrogen, dan penanganan penyakit umum.",
     },
   },
   notes: {
-    title: "Notes",
+    title: { en: "Notes", id: "Catatan Karier & Kerja" },
     description: {
       en: "Personal notes on career and working life.",
       id: "Catatan pribadi tentang karier dan dunia kerja.",
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     return {};
   }
   const seo = DOMAIN_SEO[domain];
-  return createPageMetadata(seo.title, pick(seo.description, locale), {
+  return createPageMetadata(pick(seo.title, locale), pick(seo.description, locale), {
     path: `/${locale}/${domain}`,
     locale,
     localizedPath: `/{locale}/${domain}`,

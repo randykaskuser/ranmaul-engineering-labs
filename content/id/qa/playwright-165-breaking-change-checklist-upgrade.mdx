@@ -1,21 +1,21 @@
 ---
 title: "Naik ke Playwright 1.65? Cek Dulu Delapan Breaking Change Ini"
-description: "Playwright 1.65, rilis 5 November 2026, membawa delapan breaking change yang gagal dengan cara yang sulit dikaitkan dengan upgrade. Jalankan delapan cek ini sebelum kamu merge."
+description: "Playwright 1.65, rilis 5 November 2026, membawa 11 breaking change. Delapan cek ini mencakup yang paling mungkin merusak suite-mu. Jalankan sebelum kamu merge."
 locale: "id"
 domain: "qa"
 slug: "playwright-165-breaking-change-checklist-upgrade"
 canonicalGroup: "qa-playwright-165-breaking-changes"
 publishedAt: "2026-11-08"
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-28"
 tags: ["playwright", "upgrade", "ci", "breaking-changes"]
 featured: false
 draft: false
 coverImage: "/assets/playwright-165/thumbnail-id.png"
 ---
 
-Playwright 1.65, rilis 5 November 2026, mudah di-upgrade dengan cara yang salah. Fitur utamanya berisik: API `page.screencast`, `browser.bind()` untuk berbagi browser dengan CLI dan MCP, dan CLI debugger untuk agent. Breaking change-nya diam. Delapan di antaranya mengubah apa yang dilakukan tes-tesmu yang sudah ada, dan tidak satu pun muncul sebagai API baru yang kamu pilih sendiri.
+Playwright 1.65, rilis 5 November 2026, mudah di-upgrade dengan cara yang salah. Fitur utamanya berisik: menjalankan tes dengan Bun, laporan yang hanya menampilkan kegagalan, dan test lock `-exclusive-`. Breaking change-nya diam. Release notes mencatat 11, dan tidak satu pun muncul sebagai API baru yang kamu pilih sendiri.
 
-Artikel ini hanya membahas kedelapan perubahan itu. Fitur barunya ada di release notes. Jalankan delapan cek ini sebelum kamu merge upgrade.
+Artikel ini mengubah delapan dari 11 itu menjadi cek, yaitu yang paling mungkin merusak suite. Tiga sisanya dibahas singkat menjelang akhir. Fitur barunya ada di release notes. Jalankan delapan cek ini sebelum kamu merge upgrade.
 
 ## Cek 1: field page object yang membaca `this.page` kini throw
 
@@ -173,7 +173,10 @@ Cek: pindahkan login situs dari opsi `proxy` ke `httpCredentials`.
 
 ## Perubahan kecil yang perlu diketahui
 
+Tiga dari 11 breaking change tidak punya cek di atas: encoding JSON untuk body request berupa string, lokasi tes, dan blob reporter. Ketiganya ada di daftar ini, bersama perubahan Node.js. Penjelasan kesebelas perubahan itu ada di [release notes resmi](https://playwright.dev/docs/release-notes#version-165).
+
 - **Node.js 20 tidak lagi diuji.** Pakai Node.js 22, 24, atau 26. Docker image kini memakai Node.js 26.
+- **Lebih banyak body string di-encode sebagai JSON di API request.** Dulu ini hanya terjadi kalau content type-nya persis `application/json`. Kini beda huruf besar-kecil dan tambahan parameter juga dihitung, misalnya `application/json;charset=UTF-8`. Dengan content type seperti itu, `data` berupa string yang bukan JSON valid akan di-encode, tidak lagi dikirim apa adanya. Kalau tes butuh byte yang persis, misalnya body yang sengaja rusak atau payload bertanda tangan, kirim `Buffer`.
 - **Lokasi tes bergeser beberapa kolom** di output CommonJS. Tes yang sama dilaporkan sebagai `inert.spec.ts:3:5` di 1.64.1 dan `inert.spec.ts:3:1` di 1.65.0. Ini hanya berpengaruh kalau ada tool atau script yang mem-parsing lokasi itu.
 - **Blob reporter mengosongkan output folder lagi** sebelum menulis, seperti sebelum 1.64. Kalau kamu mengumpulkan blob report dari beberapa job, beri tiap job `outputDir` sendiri.
 
@@ -190,10 +193,10 @@ Cek: pindahkan login situs dari opsi `proxy` ke `httpCredentials`.
 
 ## Kesimpulan
 
-Delapan breaking change, dan kebanyakan membuat Playwright lebih ketat dan lebih dekat dengan perilaku browser yang sebenarnya. `fill()` yang diam-diam tidak mengetik apa-apa ke form inert, cookie yang dikembalikan untuk path yang salah, dan shard CI yang menjalankan nol tes, semuanya menyembunyikan bug. Perbaiki dulu field page object, karena itu yang paling banyak mematahkan tes sekaligus, lalu kerjakan timeout satu per satu.
+Playwright 1.65 punya 11 breaking change, dan kebanyakan dari delapan yang dicek di sini membuatnya lebih ketat dan lebih dekat dengan perilaku browser yang sebenarnya. `fill()` yang diam-diam tidak mengetik apa-apa ke form inert, cookie yang dikembalikan untuk path yang salah, dan shard CI yang menjalankan nol tes, semuanya menyembunyikan bug. Perbaiki dulu field page object, karena itu yang paling banyak mematahkan tes sekaligus, lalu kerjakan timeout satu per satu.
 
 ## Referensi
 
-- [Playwright release notes, versi 1.65](https://playwright.dev/docs/release-notes)
+- [Playwright release notes, versi 1.65](https://playwright.dev/docs/release-notes#version-165)
 - [Playwright 1.65 Breaking Changes: What Fails After You Upgrade](https://demo.testautomationtv.com/blog/playwright-1-65-breaking-changes)
 - [Naik ke Playwright 1.64? Cek Dulu Empat Perubahan Diam-Diam Ini](https://ranmaul.com/id/qa/playwright-164-perubahan-diam-diam-checklist-upgrade)

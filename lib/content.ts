@@ -214,7 +214,7 @@ export async function getRelatedArticles(target: Article, limit = 3): Promise<Ar
   const articles = await getPublishedArticles();
 
   return articles
-    .filter((article) => !(article.locale === target.locale && article.domain === target.domain && article.slug === target.slug))
+    .filter((article) => article.locale === target.locale && !(article.domain === target.domain && article.slug === target.slug))
     .map((article) => {
       const sharedTags = article.tags.filter((tag) => target.tags.includes(tag)).length;
       const sameDomainBonus = article.domain === target.domain ? 1 : 0;
