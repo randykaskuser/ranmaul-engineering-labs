@@ -235,7 +235,7 @@ export function FlightMap({ items, locale, apiKey }: { items: MapItem[]; locale:
         </div>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:h-[560px]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:h-[560px]">
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-neutral-200 bg-neutral-200 dark:border-neutral-800 dark:bg-neutral-800 lg:aspect-auto lg:h-full">
           <div
             ref={containerRef}
