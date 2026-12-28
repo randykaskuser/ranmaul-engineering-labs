@@ -2,11 +2,11 @@
   "active_context": {
     "current_feature_id": "20",
     "last_updated": "2026-12-28",
-    "summary": "AdSense tag, /ads.txt and privacy page are live (PR #104). Next.js 16.4.6 is live (PR #105). All known sideways scrolls are fixed on branch fix/home-mobile-overflow, not merged.",
+    "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Merge fix/home-mobile-overflow. After Google approves the site, turn on Auto ads in AdSense."
+    "next_step": "After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
