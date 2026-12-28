@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "18",
+    "current_feature_id": "19",
     "last_updated": "2026-12-28",
-    "summary": "AdSense tag, /ads.txt and privacy page are live (PR #104, 2026-12-28). AdSense site review requested. Next.js updated to 16.4.6 on branch chore/next-16.4.6.",
+    "summary": "AdSense tag, /ads.txt and privacy page are live (PR #104). Next.js 16.4.6 is live (PR #105). The home page sideways scroll on phones is fixed on branch fix/home-mobile-overflow, not merged.",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Merge chore/next-16.4.6. Then fix the 10px horizontal scroll on the home page at 390px."
+    "next_step": "Merge fix/home-mobile-overflow. Then fix two other sideways scrolls: the site header at 768px (30px, every page) and the flight map on /en/drone-portfolio (42px at 390px)."
   },
   "features": [
     {
@@ -134,6 +134,13 @@
       "status": "completed",
       "reason": "16.4.5 is the first version that fixes the 7 moderate advisories npm audit listed for next. 16.4.3 also made next build stop at random with a SecurityFatalError. Replaces Dependabot PR #94.",
       "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). CI mode skips only the ai-memory and graphify steps: ai-memory status did not answer on this PC. npm audit no longer lists next. Playwright: 6 pages, no page errors, client navigation works. Known and unchanged: home at 390px is 10px too wide."
+    },
+    {
+      "id": "19",
+      "title": "Fix sideways scroll on the home page on phones",
+      "status": "completed",
+      "reason": "The projects card starts its slide-in animation 30px to the right, which made the page 10px wider than the screen. The section now clips sideways overflow (overflow-x-clip), as the article page already does.",
+      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). Playwright on the built site: / and /id have 0px overflow at 320, 360, 390 and 1440px, before and after the animation. Cards end fully visible and the header stays sticky. Screenshots viewed at 390 and 1440px. At 768px a separate header overflow of 30px remains."
     }
   ]
 }
