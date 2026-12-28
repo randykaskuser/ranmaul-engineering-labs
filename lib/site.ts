@@ -13,6 +13,9 @@ export const SITE_DESCRIPTION =
   "Drone projects, engineering notes, and fishkeeping journals from a QA Engineer who enjoys building, flying, and learning.";
 export const SITE_URL = "https://ranmaul.com";
 
+/** Google AdSense publisher ID. Public value: it is visible in the page source and /ads.txt. */
+export const ADSENSE_PUBLISHER_ID = "pub-2754154682691874";
+
 export const INSTAGRAM_HANDLE = "newbie.drone";
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 export const WHATSAPP_URL = "https://wa.me/6285887775179";
@@ -104,7 +107,7 @@ export function isSiteLocale(value: string): value is SiteLocale {
 }
 
 // Sections that only exist under /{locale}/... Plain links to them must be prefixed.
-const LOCALIZED_PATHS = ["/qa", "/fpv", "/fishkeeping", "/notes", "/drone-portfolio", "/tools", "/projects", "/contact"];
+const LOCALIZED_PATHS = ["/qa", "/fpv", "/fishkeeping", "/notes", "/drone-portfolio", "/tools", "/projects", "/contact", "/privacy"];
 
 export function getLocaleFromPathname(pathname: string | null): SiteLocale {
   return pathname === "/id" || pathname?.startsWith("/id/") ? "id" : "en";

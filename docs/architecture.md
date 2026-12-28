@@ -49,9 +49,9 @@ Analytics:
     /{locale}/{domain}              (qa | fpv | fishkeeping | notes)
     /{locale}/{domain}/{slug}
     /{locale}/tags, /{locale}/tags/{tag}
-    /{locale}/drone-portfolio, /{locale}/tools, /{locale}/projects, /{locale}/contact
+    /{locale}/drone-portfolio, /{locale}/tools, /{locale}/projects, /{locale}/contact, /{locale}/privacy
     /{locale}/feed.xml              (RSS 2.0, published articles of that locale)
-    /sitemap.xml, /robots.txt
+    /sitemap.xml, /robots.txt, /ads.txt
 
 Drone portfolio Flight Map (`components/portfolio/flight-map.tsx`):
 - Vanilla Leaflet 1.9.4, imported in the browser only after the section nears the

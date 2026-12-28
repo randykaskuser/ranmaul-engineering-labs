@@ -3,7 +3,8 @@
 // Checks: key routes exist, internal links resolve, /id pages have lang="id",
 // each locale's RSS feed lists its articles with resolvable links,
 // MDX filenames match their frontmatter slugs, every published article has a
-// real output page, and no article page is a Next.js error fallback.
+// real output page, no article page is a Next.js error fallback, and ads.txt
+// and the AdSense tag on every page use the same publisher ID.
 // Exits 1 and lists every failure. No dependencies.
 
 import fs from 'node:fs';
@@ -52,14 +53,19 @@ const failures = [];
 const htmlFiles = walk(OUT).filter((f) => f.endsWith('.html'));
 
 // 1. Key routes exist.
-const required = ['/', '/en', '/id', '/sitemap.xml', '/robots.txt'];
+const required = ['/', '/en', '/id', '/sitemap.xml', '/robots.txt', '/ads.txt'];
 for (const locale of LOCALES) {
-  required.push(`/${locale}/drone-portfolio`, `/${locale}/feed.xml`);
+  required.push(`/${locale}/drone-portfolio`, `/${locale}/feed.xml`, `/${locale}/privacy`);
   for (const domain of DOMAINS) required.push(`/${locale}/${domain}`);
 }
 for (const route of required) {
   if (!resolveUrl(route)) failures.push(`missing route: ${route}`);
 }
+
+// AdSense: ads.txt authorizes a publisher, and every page loads that publisher's tag.
+const adsTxt = resolveUrl('/ads.txt') ? fs.readFileSync(path.join(OUT, 'ads.txt'), 'utf8') : '';
+const publisherId = adsTxt.match(/^google\.com, (pub-\d{16}), DIRECT, f08c47fec0942fa0$/m)?.[1];
+if (!publisherId) failures.push('ads.txt has no valid google.com line');
 
 // 1b. Article source guard. Incident 2026-10-23: PR #54 shipped MDX files named
 // `en-…`/`id-…` while the page renderer resolves `${slug}.mdx`, so both article
@@ -143,6 +149,11 @@ for (const file of htmlFiles) {
     linkCount++;
     if (resolveUrl(target) || redirectSources.has(target.replace(/\/+$/, ''))) continue;
     if (!broken.has(target)) broken.set(target, relPage);
+  }
+
+  const head = html.slice(0, html.indexOf('</head>'));
+  if (publisherId && !head.includes(`<script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${publisherId}"`)) {
+    failures.push(`AdSense tag missing from head: ${relPage}`);
   }
 
   if (relPage.startsWith(`id${path.sep}`) && !/<html[^>]*\slang="id"/.test(html)) {

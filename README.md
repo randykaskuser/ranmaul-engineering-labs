@@ -90,3 +90,5 @@ See:
 ## Notes
 
 This repo intentionally avoids early-phase features like CMS/admin, search, analytics, auth, and heavy animation.
+
+Google AdSense loads on every page. The publisher ID is `ADSENSE_PUBLISHER_ID` in `lib/site.ts`, which also generates `/ads.txt`. See `docs/planning/2026-12-28-adsense.md`.
