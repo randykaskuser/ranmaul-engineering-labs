@@ -237,6 +237,10 @@ export function SiteFooter() {
           </div>
           <p className="hidden lg:block">© {new Date().getFullYear()} Randy Maulana. All rights reserved.</p>
 
+          <LocalizedLink href="/privacy" className="transition-colors hover:text-ink focus-visible:text-ink">
+            Privacy Policy
+          </LocalizedLink>
+
           {/* Mobile Socials */}
           <div className="flex items-center gap-6 lg:hidden order-last w-full mt-4">
             <a

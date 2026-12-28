@@ -6,7 +6,7 @@ import { getPublishedArticles, getTranslationsForArticle, LOCALES, DOMAINS, type
 // Indexable pages only. Left out on purpose: tag pages (noindex, thin),
 // /cv-randy-maulana (disallowed in robots.txt), /create (authoring guide),
 // /about (placeholder), and /en (canonicalized to /).
-const LOCALIZED_PAGES = ['drone-portfolio', 'tools', 'projects', 'contact']
+const LOCALIZED_PAGES = ['drone-portfolio', 'tools', 'projects', 'contact', 'privacy']
 
 const url = (path: string) => `${SITE_URL}${path}`
 

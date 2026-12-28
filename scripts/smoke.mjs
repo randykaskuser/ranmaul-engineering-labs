@@ -55,7 +55,7 @@ const htmlFiles = walk(OUT).filter((f) => f.endsWith('.html'));
 // 1. Key routes exist.
 const required = ['/', '/en', '/id', '/sitemap.xml', '/robots.txt', '/ads.txt'];
 for (const locale of LOCALES) {
-  required.push(`/${locale}/drone-portfolio`, `/${locale}/feed.xml`);
+  required.push(`/${locale}/drone-portfolio`, `/${locale}/feed.xml`, `/${locale}/privacy`);
   for (const domain of DOMAINS) required.push(`/${locale}/${domain}`);
 }
 for (const route of required) {

@@ -107,7 +107,7 @@ export function isSiteLocale(value: string): value is SiteLocale {
 }
 
 // Sections that only exist under /{locale}/... Plain links to them must be prefixed.
-const LOCALIZED_PATHS = ["/qa", "/fpv", "/fishkeeping", "/notes", "/drone-portfolio", "/tools", "/projects", "/contact"];
+const LOCALIZED_PATHS = ["/qa", "/fpv", "/fishkeeping", "/notes", "/drone-portfolio", "/tools", "/projects", "/contact", "/privacy"];
 
 export function getLocaleFromPathname(pathname: string | null): SiteLocale {
   return pathname === "/id" || pathname?.startsWith("/id/") ? "id" : "en";
