@@ -323,3 +323,7 @@ recommendation rather than applied.
 The concrete edit, if you want it, is in `public/_headers`: rename
 `Content-Security-Policy-Report-Only` to `Content-Security-Policy` and change
 `script-src 'self'` to `script-src 'self' 'unsafe-inline'`.
+
+**Update 2026-12-28:** the site now loads Google AdSense. Either enforcing policy
+above would block the ads. Design a policy that permits AdSense before you
+enforce it. See `docs/planning/2026-12-28-adsense.md`.

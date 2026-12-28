@@ -5,7 +5,7 @@ import "../styles/tokens.css";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TranslationProvider } from "@/components/layout/translation-context";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { ADSENSE_PUBLISHER_ID, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getPublishedArticles, getTranslationsForArticle } from "@/lib/content";
 import { DEFAULT_OG_IMAGE, feedAlternate } from "@/lib/page-metadata";
 import { ThemeProvider } from "next-themes";
@@ -73,6 +73,14 @@ export default async function RootLayout({
       className={`${inter.variable} ${displaySerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Plain tag, not next/script: AdSense must find it in the static HTML head. */}
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADSENSE_PUBLISHER_ID}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-full bg-canvas text-ink" suppressHydrationWarning>
         <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
           <TranslationProvider translations={translations}>

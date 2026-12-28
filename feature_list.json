@@ -1,10 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "15",
-    "last_updated": "2026-11-17",
-    "summary": "Migrated Personal/website to Hybrid Harness + ai-memory + graphify. Historical progress logs imported to ai-memory (notes/legacy-progress-history.md).",
-    "blockers": [],
-    "next_step": "Run ./init.sh at session start, review ai-memory context, and pick the next unfinished feature in feature_list.json."
+    "current_feature_id": "16",
+    "last_updated": "2026-12-28",
+    "summary": "Added the Google AdSense site tag and /ads.txt on branch feature/adsense. Not merged, not live.",
+    "blockers": [
+      "AdSense requires a privacy page. The site has none."
+    ],
+    "next_step": "Owner reviews and merges feature/adsense. Then add the privacy page and request the AdSense site review."
   },
   "features": [
     {
@@ -111,6 +113,13 @@
       "status": "completed",
       "reason": "At 390px, article pages scrolled sideways and cut text off: the single-column grid had no explicit track (min-content grew with long code/URLs), raw reference URLs did not wrap, and the sidebar Reveal x-offset added 10px. Fixed with grid-cols-[minmax(0,1fr)], overflow-wrap:anywhere on prose links, overflow-x-clip on the article section. Also bumped next 16.3.3->16.4.3 (clears GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-673q-mjm6-r5xr), wrangler, sharp, undici, brace-expansion, source-map-js, zod (npm audit: 0 vulnerabilities). Replaces Dependabot PRs #44-#47, #49.",
       "verification": "./init.sh exit 0 (lint 0 errors, 169 pages, smoke OK, 82/82 id pages lang=id). Playwright: 34 article pages x 390px/1440px, scrollWidth <= viewport on all 68 (before: 30+ overflowed at 390px, up to 736px). Sticky aside still pins at top-24 on 1440px."
+    },
+    {
+      "id": "16",
+      "title": "Google AdSense site tag and ads.txt (Phase 9)",
+      "status": "completed",
+      "reason": "Plain async AdSense tag in the root layout head. /ads.txt from a force-static route. Both use ADSENSE_PUBLISHER_ID in lib/site.ts. The privacy page, consent message and site approval are open. Spec: docs/planning/2026-12-28-adsense.md.",
+      "verification": "./init.sh exit 0 (lint 0 errors, 347 pages, smoke OK, 18 key routes). Smoke checks the tag in the head of every page and its match with ads.txt. Playwright with the real adsbygoogle.js, home and one article at 1440px and 390px: script loaded, no page or hydration errors, no horizontal scroll. Not tested: a served ad, because the site is not approved yet."
     }
   ]
 }

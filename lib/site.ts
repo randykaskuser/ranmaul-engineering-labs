@@ -13,6 +13,9 @@ export const SITE_DESCRIPTION =
   "Drone projects, engineering notes, and fishkeeping journals from a QA Engineer who enjoys building, flying, and learning.";
 export const SITE_URL = "https://ranmaul.com";
 
+/** Google AdSense publisher ID. Public value: it is visible in the page source and /ads.txt. */
+export const ADSENSE_PUBLISHER_ID = "pub-2754154682691874";
+
 export const INSTAGRAM_HANDLE = "newbie.drone";
 export const INSTAGRAM_URL = `https://instagram.com/${INSTAGRAM_HANDLE}`;
 export const WHATSAPP_URL = "https://wa.me/6285887775179";

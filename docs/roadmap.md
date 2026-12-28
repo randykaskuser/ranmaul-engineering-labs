@@ -23,7 +23,7 @@
 | Phase 6 — Drone Portfolio Expansion | **Not started / partial** | Placeholder portfolio pages exist; expansion/case-study system not fully built. |
 | Phase 7 — Tools & Utilities | **Not started** | Tools pages exist but utilities not built yet. |
 | Phase 8 — SEO Optimization | **In progress** | Done: sitemap with hreflang, canonicals, full Open Graph + default share image, JSON-LD (WebSite, Person, Article, Service), noindex on thin tag pages, RSS 2.0 feed per locale (`/en/feed.xml`, `/id/feed.xml`) with autodiscovery. Open: internal linking pass. See `docs/planning/2026-09-24-seo-and-sitemap.md`, `docs/planning/2026-10-15-rss-feed.md`. |
-| Phase 9 — Ecosystem Expansion | **Not started** | Deferred until content maturity. |
+| Phase 9 — Ecosystem Expansion | **In progress** | Google AdSense started early (decision: Randy, 2026-12-28). Site tag and `/ads.txt` added. Open: privacy page, consent message, AdSense site approval. See `docs/planning/2026-12-28-adsense.md`. Other items deferred until content maturity. |
 
 # Phase 1 — Foundation
 
@@ -429,6 +429,7 @@ Examples:
 ## Possible Future Features
 
 ONLY after content maturity:
+- Google AdSense (started 2026-12-28, see `docs/planning/2026-12-28-adsense.md`)
 - YouTube integration
 - Giscus comments
 - affiliate systems
