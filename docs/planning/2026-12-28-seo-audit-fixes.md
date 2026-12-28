@@ -2,7 +2,7 @@
 
 Date: 2026-12-28
 Source: full site audit of ranmaul.com (71/100). Randy asked to fix the findings in parallel.
-Branch: `fix/seo-audit-quick-wins`. No merge, push or deploy without Randy's command.
+Status: merged in PR #108 and live on 2026-12-28, on Randy's command.
 
 ## Work and file owners
 
@@ -20,9 +20,11 @@ smoke check run once, after all owners finish.
 
 ## Decisions
 
-- **Covers:** `prebuild` writes a WebP copy next to each local cover. Git ignores the
+- **Covers:** `prebuild` writes a `.cover.webp` copy next to each local cover. Git ignores the
   copies, so new daily posts need no extra step. Pages show the WebP copy.
   `og:image` and JSON-LD keep the PNG or JPG, because some social sites reject WebP.
+- **`www` redirect (Randy, 2026-12-28):** `www.ranmaul.com` redirects to `ranmaul.com` with a 301.
+  The rule is in Cloudflare, not in this repo. See `docs/architecture.md`.
 - **Video:** code change only. No new encoding and no upload to R2.
 - **Titles:** frontmatter `title` is also the visible H1, so headlines do not change.
 
@@ -32,7 +34,7 @@ smoke check run once, after all owners finish.
   the repo. Randy must correct the date in Notion.
 - **Facts only Randy knows:** About page text, drone certificate, Li-ion figures, site name,
   featured stubs.
-- **Settings outside the repo:** `www` and `pages.dev` redirects, R2 custom domain, GitHub profile,
+- **Settings outside the repo:** `pages.dev` redirect, R2 custom domain, GitHub profile,
   Search Console, Google Business Profile.
 - **Left for a later decision:** lower-case tags (changes URLs), CSP enforcement (AdSense is not
   approved yet), CV rule in `robots.txt`, click-to-load Instagram (needs thumbnails), mapping page

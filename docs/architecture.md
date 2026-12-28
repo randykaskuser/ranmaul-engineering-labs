@@ -69,6 +69,8 @@ Locale handling (static export, no middleware):
   navigation.
 - Legacy URLs (`/qa-lab`, `/fpv-lab`, `/fishkeeping`, `/drone-portfolio`, `/qa`,
   `/fpv`, `/notes`, `/tools`, `/projects`, `/contact`) are 301s in `public/_redirects` (Cloudflare Pages).
+- `www.ranmaul.com` redirects to `ranmaul.com` (301, path and query kept). This is a Cloudflare redirect
+  rule on the zone, "Redirect www to the main address". It is not in this repo.
 
 RSS: `app/[locale]/feed.xml/route.ts` is a force-static Route Handler, so the
 build writes `out/{locale}/feed.xml`. Items are summary-only (frontmatter
