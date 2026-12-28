@@ -112,7 +112,7 @@ export default async function DronePortfolioPage({ params }: { params: Promise<{
       <Section space="xl" className="py-24 bg-neutral-50 dark:bg-neutral-950 border-y border-neutral-200 dark:border-neutral-800">
         <div className="container-wide">
           <Reveal>
-            <div className="mb-12 flex items-end justify-between gap-6">
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
               <div className="max-w-3xl">
                 <h2 className="text-sm font-semibold tracking-widest uppercase text-neutral-500 mb-4">Cinematography</h2>
                 <h3 className="font-serif text-4xl md:text-5xl font-normal text-black dark:text-white tracking-tight">
