@@ -107,7 +107,7 @@ export function isSiteLocale(value: string): value is SiteLocale {
 }
 
 // Sections that only exist under /{locale}/... Plain links to them must be prefixed.
-const LOCALIZED_PATHS = ["/qa", "/fpv", "/fishkeeping", "/notes", "/drone-portfolio", "/tools", "/projects", "/contact", "/privacy"];
+const LOCALIZED_PATHS = ["/qa", "/fpv", "/fishkeeping", "/notes", "/drone-portfolio", "/tools", "/projects", "/contact", "/privacy", "/about"];
 
 export function getLocaleFromPathname(pathname: string | null): SiteLocale {
   return pathname === "/id" || pathname?.startsWith("/id/") ? "id" : "en";
@@ -132,11 +132,11 @@ export function getLocaleSwitchHref(
 
   const segments = path.split("/").filter(Boolean);
   if (segments[0] !== "en" && segments[0] !== "id") {
-    // English-only page (about, cv, create): no localized version exists.
+    // English-only page (cv, create): no localized version exists.
     return `/${otherLocale}`;
   }
   if (segments.length <= 2) {
-    // Home, section index, tags index, drone portfolio, tools, projects, contact: exist in both locales.
+    // Home, section index, tags index, drone portfolio, tools, projects, contact, about: exist in both locales.
     return `/${[otherLocale, ...segments.slice(1)].join("/")}`;
   }
   // Untranslated article or localized tag: fall back to the section index.
