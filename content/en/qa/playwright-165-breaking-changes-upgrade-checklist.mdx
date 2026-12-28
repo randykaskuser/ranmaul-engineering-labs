@@ -1,21 +1,21 @@
 ---
 title: "Upgrading to Playwright 1.65? Check These Eight Breaking Changes First"
-description: "Playwright 1.65, released 5 November 2026, ships eight breaking changes that fail in ways that are hard to connect to the upgrade. Run these eight checks before you merge."
+description: "Playwright 1.65, released 5 November 2026, ships 11 breaking changes. These eight checks cover the ones most likely to break your suite. Run them before you merge."
 locale: "en"
 domain: "qa"
 slug: "playwright-165-breaking-changes-upgrade-checklist"
 canonicalGroup: "qa-playwright-165-breaking-changes"
 publishedAt: "2026-11-08"
-updatedAt: "2026-11-08"
+updatedAt: "2026-12-28"
 tags: ["playwright", "upgrade", "ci", "breaking-changes"]
 featured: false
 draft: false
 coverImage: "/assets/playwright-165/thumbnail-en.png"
 ---
 
-Playwright 1.65, released 5 November 2026, is easy to upgrade badly. The headline features are loud: a `page.screencast` API, `browser.bind()` for sharing a browser with the CLI and MCP, and a CLI debugger for agents. The breaking changes are quiet. Eight of them alter what your existing tests do, and none of them shows up as a new API you chose to use.
+Playwright 1.65, released 5 November 2026, is easy to upgrade badly. The headline features are loud: running tests with Bun, reports that show only failures, and an `-exclusive-` test lock. The breaking changes are quiet. The release notes list 11 of them, and none of them shows up as a new API you chose to use.
 
-This article covers only those eight changes. The new features live in the release notes. Run these eight checks before you merge the upgrade.
+This article turns eight of the 11 into checks: the ones most likely to break a suite. The other three get a short note near the end. The new features live in the release notes. Run these eight checks before you merge the upgrade.
 
 ## Check 1: page object fields that read `this.page` now throw
 
@@ -173,7 +173,10 @@ Check: move site logins from the `proxy` option to `httpCredentials`.
 
 ## Smaller changes worth knowing
 
+Three of the 11 breaking changes have no check above: JSON encoding of string request bodies, test locations, and the blob reporter. They are in this list, next to the Node.js change. The [official release notes](https://playwright.dev/docs/release-notes#version-165) describe all 11.
+
 - **Node.js 20 is no longer tested.** Use Node.js 22, 24, or 26. The Docker images now ship Node.js 26.
+- **More string bodies are JSON-encoded in API requests.** This used to happen only when the content type was exactly `application/json`. Now other letter cases and added parameters count too, such as `application/json;charset=UTF-8`. With those content types, a string `data` value that is not valid JSON gets encoded instead of sent as is. If a test needs the exact bytes, for example a malformed body or a signed payload, pass a `Buffer`.
 - **Test locations moved by a few columns** in CommonJS output. The same test was reported as `inert.spec.ts:3:5` on 1.64.1 and `inert.spec.ts:3:1` on 1.65.0. It only matters if a tool or script parses those locations.
 - **The blob reporter empties its output folder again** before writing, as it did before 1.64. If you collect blob reports from several jobs, give each job its own `outputDir`.
 
@@ -190,10 +193,10 @@ Check: move site logins from the `proxy` option to `httpCredentials`.
 
 ## Conclusion
 
-Eight breaking changes, and most of them make Playwright stricter and closer to how browsers really behave. The `fill()` that silently typed nothing into an inert form, the cookies returned for the wrong path, and the CI shard that ran zero tests were all hiding bugs. Fix the page object fields first, since that one breaks the most tests at once, then work through the timeouts one by one.
+Playwright 1.65 has 11 breaking changes, and most of the eight checked here make it stricter and closer to how browsers really behave. The `fill()` that silently typed nothing into an inert form, the cookies returned for the wrong path, and the CI shard that ran zero tests were all hiding bugs. Fix the page object fields first, since that one breaks the most tests at once, then work through the timeouts one by one.
 
 ## References
 
-- [Playwright release notes, version 1.65](https://playwright.dev/docs/release-notes)
+- [Playwright release notes, version 1.65](https://playwright.dev/docs/release-notes#version-165)
 - [Playwright 1.65 Breaking Changes: What Fails After You Upgrade](https://demo.testautomationtv.com/blog/playwright-1-65-breaking-changes)
 - [Upgrading to Playwright 1.64? Check These Four Silent Behaviour Changes First](https://ranmaul.com/en/qa/playwright-164-silent-behaviour-changes-upgrade-checklist)

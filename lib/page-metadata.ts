@@ -17,7 +17,7 @@ type PageMetadataOptions = {
   languages?: Record<string, string>;
   /** Share image; absolute URL or site path. Falls back to the default image. */
   image?: string;
-  /** Title without the " | site name" suffix. */
+  /** Title without the " | site name" suffix. Defaults to true for articles. */
   absoluteTitle?: boolean;
   noindex?: boolean;
   type?: "website" | "article";
@@ -50,7 +50,8 @@ export function createPageMetadata(
   description: string,
   options: PageMetadataOptions = {},
 ): Metadata {
-  const { path, locale = "en", localizedPath, absoluteTitle, noindex, type = "website" } = options;
+  const { path, locale = "en", localizedPath, noindex, type = "website" } = options;
+  const absoluteTitle = options.absoluteTitle ?? type === "article";
   const image = shareImage(options.image);
   const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
 

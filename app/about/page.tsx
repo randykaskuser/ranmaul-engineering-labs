@@ -4,7 +4,8 @@ import { createPageMetadata } from "@/lib/page-metadata";
 export const metadata = createPageMetadata(
   "About",
   "Background, engineering philosophy, and creator-operator direction behind Engineering Labs.",
-  { path: "/about" },
+  // noindex until the page has real About text.
+  { path: "/about", noindex: true },
 );
 
 export default function AboutPage() {
@@ -12,7 +13,7 @@ export default function AboutPage() {
     <PageHero
       eyebrow="About"
       title="Creator-engineer profile with systems-first thinking"
-      description="Placeholder for professional background, QA/SDET focus, and the technical storytelling approach behind this platform."
+      description="I'm a QA Engineer who enjoys building automation, flying FPV drones, and maintaining predator fish aquariums."
     />
   );
 }

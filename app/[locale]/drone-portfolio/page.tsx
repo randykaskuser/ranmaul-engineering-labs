@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import { createPageMetadata } from "@/lib/page-metadata"
 import { JsonLd, PERSON_SCHEMA } from "@/components/seo/json-ld"
-import { SITE_URL, pick } from "@/lib/site"
+import { displayCover } from "@/lib/cover-image"
+import { SITE_URL, pick, whatsappLink, type Localized } from "@/lib/site"
 import { Section } from "@/components/layout/section"
 import { Reveal } from "@/components/layout/reveal"
 import { HeroSlideshow } from "@/components/portfolio/hero-slideshow"
@@ -35,6 +36,23 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   })
 }
 
+const HERO = {
+  heading: { en: "Drone Photo and Video in Jabodetabek", id: "Jasa Foto dan Video Drone di Jabodetabek" },
+  tagline: {
+    en: "Building cinematic aerial stories through Indonesia.",
+    id: "Cerita udara sinematik dari berbagai tempat di Indonesia.",
+  },
+  from: { en: "From", id: "Mulai" },
+  whatsappLabel: { en: "Book on WhatsApp", id: "Pesan via WhatsApp" },
+  whatsappMessage: {
+    en: "Hi Randy, I'm interested in your drone service. Location: ... Date: ... Details: ...",
+    id: "Halo Randy, saya tertarik dengan jasa drone. Lokasi: ... Tanggal: ... Kebutuhan: ...",
+  },
+  pricesLabel: { en: "See prices", id: "Lihat harga" },
+}
+
+const PRICES_ID = "prices"
+
 const MAP_SUBTITLE = {
   en: "Places I have flown. Pins are approximate (about 1 km).",
   id: "Tempat yang pernah saya terbangkan. Posisi pin dibulatkan (sekitar 1 km).",
@@ -48,12 +66,35 @@ function rupiah(price: string): number {
   return Number(price.replace(/\D/g, ""))
 }
 
+/** "/ visit" -> "visit" */
+function unitName(unit: Localized, locale: string): string {
+  return pick(unit, locale).replace(/^\/\s*/, "")
+}
+
+type PricedPackage = { name: Localized; price: string; unit: Localized }
+
+const CHEAPEST_PACKAGE = DRONES.flatMap((drone) => drone.packages).reduce((min, pkg) =>
+  rupiah(pkg.price) < rupiah(min.price) ? pkg : min,
+)
+
+function offerSchema(service: string, pkg: PricedPackage, url: string, locale: string) {
+  const price = { price: rupiah(pkg.price), priceCurrency: "IDR" }
+  return {
+    "@type": "Offer",
+    name: `${service} – ${pick(pkg.name, locale)}`,
+    url,
+    ...price,
+    priceSpecification: { "@type": "UnitPriceSpecification", ...price, unitText: unitName(pkg.unit, locale) },
+  }
+}
+
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "id" }];
 }
 
 export default async function DronePortfolioPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const pageUrl = `${SITE_URL}/${locale}/drone-portfolio`
 
   const items = await getPortfolioItems(locale as Locale)
   const stories = await getRecentArticles(locale as Locale, 3)
@@ -70,30 +111,27 @@ export default async function DronePortfolioPage({ params }: { params: Promise<{
         data={{
           "@context": "https://schema.org",
           "@type": "Service",
+          "@id": `${pageUrl}#service`,
           name: pick(SEO.title, locale),
           description: pick(SEO.description, locale),
-          serviceType: "Aerial photography and videography",
-          url: `${SITE_URL}/${locale}/drone-portfolio`,
+          serviceType: ["Aerial photography and videography", "Aerial mapping"],
+          url: pageUrl,
           provider: PERSON_SCHEMA,
           areaServed: { "@type": "Place", name: "Jabodetabek, Indonesia" },
-          offers: DRONES.flatMap((drone) =>
-            drone.packages.map((pkg) => ({
-              "@type": "Offer",
-              name: `${drone.model} – ${pick(pkg.name, locale)}`,
-              price: rupiah(pkg.price),
-              priceCurrency: "IDR",
-            })),
-          ).concat(
-            MAPPING_PACKAGES.map((pkg) => ({
-              "@type": "Offer",
-              name: `Drone Mapping – ${pick(pkg.name, locale)}`,
-              price: rupiah(pkg.price),
-              priceCurrency: "IDR",
-            })),
-          ),
+          offers: [
+            ...DRONES.flatMap((drone) => drone.packages.map((pkg) => offerSchema(drone.model, pkg, pageUrl, locale))),
+            ...MAPPING_PACKAGES.map((pkg) => offerSchema("Drone Mapping", pkg, pageUrl, locale)),
+          ],
         }}
       />
-      <HeroSlideshow featured={featured} />
+      <HeroSlideshow
+        featured={featured}
+        heading={pick(HERO.heading, locale)}
+        tagline={pick(HERO.tagline, locale)}
+        startPrice={`${pick(HERO.from, locale)} ${CHEAPEST_PACKAGE.price} per ${unitName(CHEAPEST_PACKAGE.unit, locale)}`}
+        whatsapp={{ href: whatsappLink(pick(HERO.whatsappMessage, locale)), label: pick(HERO.whatsappLabel, locale) }}
+        prices={{ href: `#${PRICES_ID}`, label: pick(HERO.pricesLabel, locale) }}
+      />
 
       <Section space="xl" className="pt-24 pb-12 bg-white dark:bg-black">
         <div className="container-wide">
@@ -133,7 +171,9 @@ export default async function DronePortfolioPage({ params }: { params: Promise<{
         </div>
       </Section>
 
-      <DroneServicesSection locale={locale} />
+      <div id={PRICES_ID} className="scroll-mt-16 md:scroll-mt-[4.25rem]">
+        <DroneServicesSection locale={locale} />
+      </div>
       <DroneMappingSection locale={locale} />
 
       <Section space="xl" className="py-24 bg-white dark:bg-black border-b border-neutral-200 dark:border-neutral-800">
@@ -188,7 +228,7 @@ export default async function DronePortfolioPage({ params }: { params: Promise<{
                   <div className="aspect-[3/2] w-full bg-neutral-100 dark:bg-neutral-900 relative mb-4 overflow-hidden rounded-xl border border-hairline">
                      {story.coverImage ? (
                        <Image 
-                         src={story.coverImage} 
+                         src={displayCover(story.coverImage)} 
                          alt={story.coverAlt || story.title} 
                          fill 
                          className="object-cover group-hover:scale-105 transition-transform duration-500"

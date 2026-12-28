@@ -71,6 +71,7 @@ export function SiteHeader() {
             <button
               type="button"
               aria-label="Toggle menu"
+              aria-expanded={open}
               className="ml-1 rounded-full border border-hairline bg-surface-card/60 px-3 py-1.5 text-sm font-medium text-body"
               onClick={() => setOpen((value) => !value)}
             >
@@ -137,6 +138,7 @@ export function SiteHeader() {
                         <li key={entry.label} className="bg-canvas">
                           <button
                             type="button"
+                            aria-expanded={isExpanded}
                             className="flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors hover:bg-surface-card/60"
                             onClick={() => toggleGroup(entry.label)}
                           >

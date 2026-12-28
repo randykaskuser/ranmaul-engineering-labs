@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node ./scripts/optimize-covers.mjs",
     "build": "next build",
     "postbuild": "node ./scripts/set-html-lang.mjs",
     "start": "next start",
@@ -42,6 +43,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.6",
     "eslint-plugin-react": "^7.37.5",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.151.0"

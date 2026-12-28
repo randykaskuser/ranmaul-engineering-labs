@@ -32,7 +32,7 @@ Open http://localhost:3000
 
 There is no unit or e2e test suite. `./init.sh` runs `scripts/smoke.mjs` on the
 static export: key routes exist, internal links resolve, `/id` pages have
-`lang="id"`. CI (`.github/workflows/verify.yml`) runs the same script on every PR.
+`lang="id"`, related links stay in one language, and placeholder pages are `noindex`. CI (`.github/workflows/verify.yml`) runs the same script on every PR.
 
 ## Deployment (Cloudflare Pages)
 

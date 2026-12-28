@@ -148,6 +148,13 @@
       "status": "completed",
       "reason": "The full header menu needs about 890px but appeared from 768px, so it now appears from 1024px and tablets get the Menu button. The flight map grid had no column limit on phones, so it now uses grid-cols-1. The reels heading row now wraps at 320px.",
       "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). Playwright on the built site: 22 pages at 9 widths (320 to 1440px), 0 of 198 have sideways scroll, no page errors. Menu opens, navigates and closes at 768 and 1023px. Screenshots of the header, menu, map and reels row viewed."
+    },
+    {
+      "id": "21",
+      "title": "Fix the findings of the SEO audit of 2026-12-28",
+      "status": "completed",
+      "reason": "Related links stay in one language. The home hero opens the drone page. The drone page shows service, area, start price and a WhatsApp button on the first screen. The home video loads only near the viewport and never on phones. Local covers get a WebP copy at build time (102.4 MB to 5.4 MB). /about and /create are noindex. Article titles have no site-name suffix. Breadcrumbs, bylines, cache rule and HSTS added. Playwright 1.65 facts corrected. Open items that need Randy are listed in docs/planning/2026-12-28-seo-audit-fixes.md. Branch fix/seo-audit-quick-wins, not merged.",
+      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 349 pages, smoke OK). The new smoke checks failed on the old build (155 cross-language related links, 86 articles without breadcrumbs, 2 pages with www links) and pass now. Playwright on the built site: 7 pages at 390 and 1440px, drone page also at 320, 390x667 and 768px: no page errors, no sideways scroll, WhatsApp on the first screen at 390x844 and 1440x900. Video play, pause, resume and next clip checked in Chrome. 177 JSON-LD blocks parse. Known: a build on Windows returns 404 for Next.js __PAGE__.txt preload files; the live site does not. Not tested: real phones, iOS Safari, live headers after deploy."
     }
   ]
 }

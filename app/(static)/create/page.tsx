@@ -1,3 +1,8 @@
+import type { Metadata } from "next";
+
+// Internal authoring guide. Title and description come from the root layout.
+export const metadata: Metadata = { robots: { index: false, follow: true } };
+
 export default function CreateGuidePage() {
   return (
     <section className="section-space">

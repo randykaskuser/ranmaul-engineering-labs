@@ -27,3 +27,7 @@ node_modules/
 # local agent settings (machine-specific permission grants; never commit)
 .claude/settings.local.json
 graphify-out/
+
+# WebP copies of article covers, written by scripts/optimize-covers.mjs before each build
+public/assets/**/*.webp
+public/media/notion/*.webp

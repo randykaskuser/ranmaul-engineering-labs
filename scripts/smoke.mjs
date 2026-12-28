@@ -3,7 +3,9 @@
 // Checks: key routes exist, internal links resolve, /id pages have lang="id",
 // each locale's RSS feed lists its articles with resolvable links,
 // MDX filenames match their frontmatter slugs, every published article has a
-// real output page, no article page is a Next.js error fallback, and ads.txt
+// real output page, no article page is a Next.js error fallback, related links
+// stay in the article's language, placeholder pages are noindex, no page links to
+// the www host, share images are not WebP, and ads.txt
 // and the AdSense tag on every page use the same publisher ID.
 // Exits 1 and lists every failure. No dependencies.
 
@@ -179,6 +181,27 @@ for (const file of htmlFiles) {
         failures.push(`article title mismatch: ${relPage} (expected "${meta.title}")`);
       }
     }
+  }
+}
+
+// 5. SEO guards (audit 2026-12-28).
+for (const page of ['about', 'create']) {
+  const file = resolveUrl(`/${page}`);
+  const html = file ? fs.readFileSync(path.join(OUT, file), 'utf8') : '';
+  if (!/<meta name="robots" content="noindex/.test(html)) failures.push(`page must be noindex until it has real content: /${page}`);
+}
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  const relPage = path.relative(OUT, file);
+  if (/href="https?:\/\/www\.ranmaul\.com/.test(html)) failures.push(`link to the www host: ${relPage}`);
+  if (/<meta property="og:image" content="[^"]+\.webp"/.test(html)) failures.push(`share image is WebP: ${relPage}`);
+  const key = relPage.replace(/\.html$/, '').split(path.sep).join('/');
+  if (!articleMeta.has(key)) continue;
+  if (!html.includes('"@type":"BreadcrumbList"')) failures.push(`article has no breadcrumbs: ${relPage}`);
+  const related = html.match(/>Related<\/h2>[\s\S]*?<\/ul>/)?.[0];
+  if (!related) failures.push(`article has no Related block: ${relPage}`);
+  for (const [, href] of (related ?? '').matchAll(/href="([^"]*)"/g)) {
+    if (!href.startsWith(`/${key.split('/')[0]}/`)) failures.push(`related link in the other language: ${href} in ${relPage}`);
   }
 }
 

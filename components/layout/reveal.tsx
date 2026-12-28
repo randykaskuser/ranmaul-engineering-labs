@@ -53,17 +53,19 @@ export function Reveal({
         break;
     }
 
+    // Animate opacity, not autoAlpha: visibility:hidden would hide the content from
+    // screen readers and AI agents until it is scrolled into view.
     const tween = gsap.fromTo(
       el,
       {
-        autoAlpha: 0,
+        opacity: 0,
         x,
         y,
       },
       {
         duration,
         delay,
-        autoAlpha: 1,
+        opacity: 1,
         x: 0,
         y: 0,
         ease: "power2.out",
@@ -80,7 +82,7 @@ export function Reveal({
     return () => {
       tween.scrollTrigger?.kill();
       tween.kill();
-      gsap.set(el, { clearProps: "opacity,visibility,transform" });
+      gsap.set(el, { clearProps: "opacity,transform" });
     };
   }, [direction, delay, duration, distance]);
 

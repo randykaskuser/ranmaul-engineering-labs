@@ -11,7 +11,7 @@ import { BackgroundVideoPlaylist } from "@/components/layout/background-video-pl
 import { CollaborateSection } from "@/components/sections/collaborate-section";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { createPageMetadata } from "@/lib/page-metadata";
-import { JsonLd, PERSON_SCHEMA } from "@/components/seo/json-ld";
+import { JsonLd, PERSON_SCHEMA, PERSON_SCHEMA_FULL } from "@/components/seo/json-ld";
 
 const HOME_SEO = {
   en: {
@@ -45,7 +45,7 @@ const contentDict = {
     heroTitle: "Drone Pilot & QA Engineer.",
     heroLede: "I spend most of my time building test automation, flying FPV drones, and experimenting with new technology. This website is where I share projects, lessons learned, and things I'm currently working on.",
     btnCollaborate: "Let's Collaborate",
-    btnPortfolio: "View Portfolio",
+    btnPortfolio: "Drone Services & Prices",
     aboutKicker: "Hi, I'm Randy.",
     aboutBody: "I'm a QA Engineer who enjoys building automation, flying FPV drones, and maintaining predator fish aquariums. Whether I'm tuning a drone for a smooth cinematic shot or debugging a flaky automation test, I enjoy solving problems and understanding how things work. This space is where I document my projects, lessons learned, and hobbies that keep me curious.",
     aboutTags: "QA Engineer · FPV Pilot · Tech Enthusiast",
@@ -74,12 +74,12 @@ const contentDict = {
     heroTitle: "Drone Pilot & QA Engineer.",
     heroLede: "Saya menghabiskan banyak waktu membangun test automation, menerbangkan FPV drone, dan bereksperimen dengan teknologi baru. Website ini berisi project, pengalaman, dan berbagai hal yang sedang saya pelajari atau kerjakan.",
     btnCollaborate: "Mari Berkolaborasi",
-    btnPortfolio: "Lihat Portofolio",
+    btnPortfolio: "Jasa Drone & Harga",
     aboutKicker: "Halo, saya Randy.",
     aboutBody: "Saya seorang QA Engineer yang suka membangun test automation, menerbangkan FPV drone, dan merawat aquarium ikan predator. Entah itu tuning drone untuk cinematic shot yang mulus atau debugging flaky test automation, saya suka memecahkan masalah dan mencari tahu cara kerja suatu sistem. Website ini adalah tempat saya mendokumentasikan project, pengalaman, dan hobi yang membuat saya selalu penasaran.",
     aboutTags: "QA Engineer · FPV Pilot · Tech Enthusiast",
     featuredTitle: "Catatan",
-    featuredLink: "Lihat semua tulisan",
+    featuredLink: "Lihat semua catatan",
     archivesSectionTitle: "Penerbangan FPV Terbaru",
     archivesTitle: "Butuh rekaman udara untuk proyek Anda?",
     archivesLink: "Lihat Portofolio Drone",
@@ -197,7 +197,7 @@ export default async function Home({ locale = "en" }: { locale?: string }) {
               inLanguage: ["en", "id"],
               publisher: { "@id": PERSON_SCHEMA["@id"] },
             },
-            PERSON_SCHEMA,
+            PERSON_SCHEMA_FULL,
           ],
         }}
       />
@@ -216,7 +216,7 @@ export default async function Home({ locale = "en" }: { locale?: string }) {
                 <a href="#connect" className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium" style={{ color: 'var(--on-primary)' }}>
                   {t.btnCollaborate}
                 </a>
-                <Link href={`/${locale}/projects`} className="rounded-full border border-hairline-strong px-5 py-2.5 text-sm font-medium text-ink">
+                <Link href={`/${locale}/drone-portfolio`} className="rounded-full border border-hairline-strong px-5 py-2.5 text-sm font-medium text-ink">
                   {t.btnPortfolio}
                 </Link>
               </div>
@@ -242,7 +242,7 @@ export default async function Home({ locale = "en" }: { locale?: string }) {
               <h2 className="display-title text-3xl text-ink md:text-5xl">{t.featuredTitle}</h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <Link href={`/${locale}/projects`} className="text-sm text-body hover:text-ink">
+              <Link href={`/${locale}/notes`} className="text-sm text-body hover:text-ink">
                 {t.featuredLink}
               </Link>
             </Reveal>
@@ -289,6 +289,8 @@ export default async function Home({ locale = "en" }: { locale?: string }) {
                   <div className="aspect-[4/5] w-full overflow-hidden rounded-xl border border-hairline bg-surface-card relative group-hover:shadow-teal-500/20 group-hover:shadow-2xl transition-all duration-500">
                     <iframe
                       src={item.embedUrl}
+                      title={`Instagram: ${item.title}`}
+                      loading="lazy"
                       className="h-full w-full border-none scale-[1.02] group-hover:scale-100 transition-transform duration-700"
                       scrolling="no"
                       allow="encrypted-media"

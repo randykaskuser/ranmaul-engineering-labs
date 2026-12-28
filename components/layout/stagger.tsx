@@ -30,19 +30,22 @@ export function Stagger({
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+    // Reduced motion: leave content visible, no fade or slide.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const children = el.children;
 
+    // opacity, not autoAlpha: see reveal.tsx.
     gsap.fromTo(
       children,
       {
-        autoAlpha: 0,
+        opacity: 0,
         y: 20,
       },
       {
         duration,
         delay,
-        autoAlpha: 1,
+        opacity: 1,
         y: 0,
         stagger,
         ease: "power2.out",

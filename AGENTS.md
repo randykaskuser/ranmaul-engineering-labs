@@ -31,7 +31,7 @@ invent features to fill the list.
 | Install | `npm install` (CI: `npm ci`) |
 | Lint | `npm run lint` (0 errors required; warnings allowed) |
 | Build + typecheck | `npm run build` (static export to `out/`; `next build` runs TypeScript) |
-| Smoke check | `node scripts/smoke.mjs` (needs `out/`; key routes, internal links, `lang="id"`) |
+| Smoke check | `node scripts/smoke.mjs` (needs `out/`; key routes, internal links, `lang="id"`, SEO guards) |
 | Dev server | `npm run dev` (http://localhost:3000) |
 | Preview static build | `npm run preview` (wrangler, serves `out/` with `_redirects`) |
 | Notion sync (dry run) | `npm run notion:sync:dry` (needs Notion env vars) |
