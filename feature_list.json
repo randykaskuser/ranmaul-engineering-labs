@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "20",
+    "current_feature_id": "21",
     "last_updated": "2026-12-28",
-    "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103).",
+    "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (feature 21) are on branch fix/seo-audit-quick-wins, not merged.",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "Review and merge fix/seo-audit-quick-wins, then check the live headers. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
