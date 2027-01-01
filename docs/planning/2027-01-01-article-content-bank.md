@@ -47,7 +47,9 @@ IntoFPV, Hacker News, and release pages. Each idea stores its evidence in `whyNo
 - Reddit and some forums could not be read, so they are not part of the evidence.
 - Each topic also has a use that lasts longer than the trend.
 
-## The seven-day plan (11 to 17 January 2027)
+## The seven-day plan (1 to 7 January 2027)
+
+The first plan was 11 to 17 January. Randy moved it ten days earlier on 2027-01-01.
 
 Randy wants three articles a day for seven days: one drone, one fish, one tech. Twelve ideas were
 added on 2027-01-01, and all 21 ideas got a date in that week. `npm run bank -- list` shows the plan.
