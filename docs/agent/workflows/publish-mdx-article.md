@@ -43,8 +43,31 @@ To change an image that is already on R2, use a new file name. Browsers keep the
 ### 5) Publish
 
 - Set `draft: false`.
+- Set `publishedAt`. Today or earlier: the article goes live after the merge. A future date: it
+  goes live on that date (see "Schedule an article").
 - Confirm internal links and related content references.
 - Ensure the published URL matches `/{locale}/{domain}/{slug}`.
+
+#### Schedule an article
+
+1. Set `publishedAt` to the release date, for example `"2027-01-11"`. This means 00:00 WIB.
+   For a later hour use `"2027-01-11T09:00:00+07:00"`.
+2. Merge the article. It stays hidden until that date. The Cloudflare preview of a pull request
+   shows it. Locally, use `SHOW_SCHEDULED=1 npm run dev`.
+3. Change the title, text, cover or date with a normal pull request before the date.
+4. Run `npm run schedule:check` to see what waits.
+
+Do not link to an article with a later date. The smoke check fails on such a link.
+
+The night run is `.github/workflows/publish-scheduled.yml`. It often starts hours late. To publish
+at once, open Actions, "Publish scheduled articles", Run workflow.
+
+One-time setup (Randy):
+
+1. In Cloudflare, open Workers & Pages, `website-elabs`, Settings, and add a deploy hook for the
+   branch `main`.
+2. In GitHub, open the repo Settings, Secrets and variables, Actions, and add the address as
+   `CF_DEPLOY_HOOK_URL`. Keep it secret: anyone who has it can start builds.
 
 ### 6) Post-publish maintenance
 

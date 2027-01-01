@@ -36,7 +36,7 @@ The two dashes after `bank` are required. Without them npm keeps the options for
    `technical-blogger` skill, in Notion as usual, and run
    `status <id> drafted --group <canonicalGroup>`.
 4. **Publish it** with `publish-mdx-article.md`. When the article is in `content/`, run
-   `status <id> published`. This fails if the article does not exist or is a draft.
+   `status <id> published`, also if its `publishedAt` is in the future. This fails if the article does not exist or is a draft.
 
 To stop an idea, run `status <id> dropped`. Keep the entry, so nobody adds it again.
 

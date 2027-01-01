@@ -33,11 +33,12 @@ invent features to fill the list.
 | Build + typecheck | `npm run build` (static export to `out/`; `next build` runs TypeScript) |
 | Smoke check | `node scripts/smoke.mjs` (needs `out/`; key routes, internal links, `lang="id"`, SEO guards) |
 | Article bank | `npm run bank -- next` (also `list`, `show`, `add`, `date`, `status`, `check`); tests: `npm run bank:test` |
+| Publish schedule | `npm run schedule:check` (what waits, what is due); tests: `npm run schedule:test` |
 | Dev server | `npm run dev` (http://localhost:3000) |
 | Preview static build | `npm run preview` (wrangler, serves `out/` with `_redirects`) |
 | Notion sync (dry run) | `npm run notion:sync:dry` (needs Notion env vars) |
 
-Only the article bank script has unit tests. There is no e2e test suite. For UI changes, add a visual check
+Only the article bank and the publish schedule have unit tests. There is no e2e test suite. For UI changes, add a visual check
 (Playwright screenshot at 1440px and 390px) and record it as evidence.
 
 ## Working Rules

@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "24",
+    "current_feature_id": "25",
     "last_updated": "2027-01-01",
     "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (PR #108). www.ranmaul.com redirects to ranmaul.com (301 rule in Cloudflare).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the nine ideas (npm run bank -- next). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "Randy: add the deploy hook secret CF_DEPLOY_HOOK_URL (docs/agent/workflows/publish-mdx-article.md), before the first scheduled article. Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the nine ideas (npm run bank -- next). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
@@ -176,6 +176,13 @@
       "status": "completed",
       "reason": "Randy asked for a place to store article ideas and three planned articles per niche. The data is docs/planning/article-bank.json and the commands are npm run bank. Duplicates and bad data are rejected, and no bank text reaches the site. Design: docs/planning/2027-01-01-article-content-bank.md. How to use it: docs/agent/workflows/article-bank.md.",
       "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 350 pages, smoke OK, 12 bank tests pass, 9 ideas valid, no bank text in out/). Seven rules were disabled one at a time and the tests failed each time. Not tested: the new CI step on GitHub, Windows."
+    },
+    {
+      "id": "25",
+      "title": "Scheduled publishing by publishedAt",
+      "status": "completed",
+      "reason": "Randy wants to merge articles early and let each one go live on its date. The build leaves out future articles. A GitHub workflow starts a Cloudflare build when an article is due. Design: docs/planning/2027-01-01-scheduled-publishing.md.",
+      "verification": "10 unit tests pass. Real builds with two test articles dated 2027-01-11: hidden now and at 23:59 WIB the day before, live at 00:00 WIB, shown in a preview build. With the filter removed, the smoke check fails. schedule:check finds all published articles in the live sitemap. Not tested: a real deploy hook and the scheduled run (the secret does not exist yet), Windows."
     }
   ]
 }

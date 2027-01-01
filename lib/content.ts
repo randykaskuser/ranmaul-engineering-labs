@@ -4,6 +4,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { cache } from "react";
+import { isPublic } from "@/lib/schedule.mjs";
 
 // For Edge runtime compatibility when not running generation
 export const CONTENT_ROOT = typeof process !== 'undefined' && process.cwd
@@ -39,6 +40,13 @@ export type Article = ArticleFrontmatter & {
   body: string;
   readingMinutes: number;
 };
+
+/** Drafts and articles with a future publishedAt are not public. next.config.ts sets both values. */
+function isPublicNow(article: ArticleFrontmatter): boolean {
+  const now = new Date(process.env.BUILD_NOW ?? "");
+  if (Number.isNaN(now.getTime())) throw new Error("BUILD_NOW is not set. See next.config.ts.");
+  return isPublic(article, { now, showScheduled: process.env.BUILD_SHOWS_SCHEDULED === "1" });
+}
 
 function assertSlug(value: string, filePath: string) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) {
@@ -186,7 +194,7 @@ export const getAllArticles = cache(async (): Promise<Article[]> => {
 
 export async function getPublishedArticles(): Promise<Article[]> {
   const all = await getAllArticles();
-  return all.filter((article) => !article.draft);
+  return all.filter(isPublicNow);
 }
 
 export async function getArticleByRoute(locale: Locale, domain: Domain, slug: string): Promise<Article | null> {
@@ -196,7 +204,7 @@ export async function getArticleByRoute(locale: Locale, domain: Domain, slug: st
     const raw = await fs.readFile(filePath, "utf8");
     const parsed = matter(raw);
     const frontmatter = assertFrontmatter(parsed.data, filePath);
-    if (frontmatter.draft) {
+    if (!isPublicNow(frontmatter)) {
       return null;
     }
 

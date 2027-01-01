@@ -17,6 +17,8 @@
     "preview": "npm run build && wrangler pages dev out",
     "deploy": "npm run build && wrangler pages deploy out --project-name website-elabs",
     "bank": "node ./scripts/article-bank.mjs",
+    "schedule:check": "node ./scripts/publish-due.mjs --check",
+    "schedule:test": "node --test ./scripts/schedule.test.mjs",
     "bank:test": "node --test ./scripts/article-bank.test.mjs"
   },
   "dependencies": {

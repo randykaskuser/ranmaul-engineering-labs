@@ -77,6 +77,11 @@ build writes `out/{locale}/feed.xml`. Items are summary-only (frontmatter
 `description`). `createPageMetadata` adds the feed autodiscovery `<link>` for the
 page's locale; the footer links to it.
 
+Scheduled articles: `lib/schedule.mjs` decides if an article is public. Drafts and articles with a
+future `publishedAt` are left out of the production build. Cloudflare previews include scheduled
+articles. `.github/workflows/publish-scheduled.yml` starts a build when an article is due. See
+`docs/planning/2027-01-01-scheduled-publishing.md`.
+
 Article images: files live in the R2 bucket `elabs-images` under `articles/<folder>/` and
 load from `https://img.ranmaul.com` (settings: `lib/image-host.json`). Each PNG or JPG cover
 has a `.cover.webp` copy (1600px wide at most) next to it. Pages show the copy through
