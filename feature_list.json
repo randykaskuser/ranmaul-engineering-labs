@@ -182,7 +182,7 @@
       "title": "Scheduled publishing by publishedAt",
       "status": "completed",
       "reason": "Randy wants to merge articles early and let each one go live on its date. The build leaves out future articles. A GitHub workflow starts a Cloudflare build when an article is due. Design: docs/planning/2027-01-01-scheduled-publishing.md.",
-      "verification": "10 unit tests pass. Real builds with two test articles dated 2027-01-11: hidden now and at 23:59 WIB the day before, live at 00:00 WIB, shown in a preview build. With the filter removed, the smoke check fails. schedule:check finds all published articles in the live sitemap. Not tested: a real deploy hook and the scheduled run (the secret does not exist yet), Windows."
+      "verification": "10 unit tests pass. Real builds with two test articles dated 2027-01-11: hidden now and at 23:59 WIB the day before, live at 00:00 WIB, shown in a preview build. With the filter removed, the smoke check fails. schedule:check finds all published articles in the live sitemap. The workflow was run by hand on GitHub: the first run failed with 403 from ranmaul.com, so the script now reads website-elabs.pages.dev. Not tested: a real deploy hook and a scheduled run (the secret does not exist yet), Windows."
     }
   ]
 }
