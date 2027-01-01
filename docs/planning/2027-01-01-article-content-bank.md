@@ -47,6 +47,19 @@ IntoFPV, Hacker News, and release pages. Each idea stores its evidence in `whyNo
 - Reddit and some forums could not be read, so they are not part of the evidence.
 - Each topic also has a use that lasts longer than the trend.
 
+## The seven-day plan (11 to 17 January 2027)
+
+Randy wants three articles a day for seven days: one drone, one fish, one tech. Twelve ideas were
+added on 2027-01-01, and all 21 ideas got a date in that week. `npm run bank -- list` shows the plan.
+
+- **Trends evidence:** Google Trends for Indonesia, last 90 days, read on 2027-01-01. A percentage is
+  the growth of a related query. It is not a search volume.
+- **Weak signals:** white spot, analog video on DJI goggles, and Stryker have no search figure from
+  Indonesia. Their `whyNow` says so.
+- **Rules:** the key articles in PM 63/2021, UU 21/2025 and Permen KP 19/2020 were checked in the
+  official PDF files.
+- **Link order:** an article must not link to an article with a later date. The smoke check fails on that.
+
 ## Not included
 
 Image upload, reminders, automatic publishing, and any page on the site.
