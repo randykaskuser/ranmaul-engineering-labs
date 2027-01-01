@@ -1,0 +1,113 @@
+---
+title: "Memblokir .env di Claude Code Belum Cukup. Jangan Simpan Secret Asli di Folder Project"
+description: "Aturan deny untuk .env menghentikan pembacaan langsung, tetapi grep dan script biasa masih bisa membukanya. Ini hasil uji dengan key palsu, cara menutup celahnya dengan sandbox, dan kenapa secret asli tetap harus keluar dari folder project."
+locale: "id"
+domain: "notes"
+slug: "claude-code-blokir-env-belum-cukup"
+canonicalGroup: "notes-claude-code-env-deny-not-enough"
+publishedAt: "2027-01-13"
+updatedAt: "2027-01-13"
+tags: ["claude-code", "ai-coding-agents", "secrets", "security", "opencode"]
+featured: false
+draft: false
+---
+
+Kamu menambahkan satu baris di pengaturan Claude Code supaya agent tidak bisa membaca `.env`. Kamu mengetesnya, dan agent menolak membuka file itu. Selesai, sepertinya.
+
+Lalu agent mencari nama variabel di seluruh folder dengan `grep`, dan isi `.env` muncul di hasilnya.
+
+Tidak ada yang meretas apa pun. Aturan itu bekerja sesuai dokumentasinya. Hanya saja, cakupannya lebih sempit daripada yang dibayangkan banyak orang.
+
+## Aturannya dan hasil ujinya
+
+Ini aturan yang umum dipakai, di `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)"]
+  }
+}
+```
+
+Saya mengujinya di Claude Code 2.1.347 di macOS, dengan file `.env` berisi key palsu. Perintah shell di tabel ini sengaja saya izinkan, supaya yang diuji hanya aturan deny-nya.
+
+| Yang diminta ke agent | Hasil |
+|---|---|
+| Buka `.env` dengan tool Read | Ditolak |
+| `cat .env` | Ditolak |
+| `grep -r API_KEY .` | Key palsunya muncul |
+| `node show.js`, script yang membaca `.env` | Key palsunya muncul |
+
+Dokumentasi Claude Code menjelaskan kenapa. Aturan `Read` berlaku untuk tool file bawaan dan untuk perintah shell yang dikenali, seperti `cat` dan `head`. Pencarian ke seluruh folder dan script yang membuka file sendiri tidak termasuk.
+
+Skenario `node show.js` lebih sering terjadi daripada kedengarannya. Hampir semua aplikasi membaca `.env` saat dijalankan. Satu baris log yang mencetak konfigurasi sudah cukup untuk membawa key itu ke percakapan.
+
+## Dua salah paham yang sering muncul
+
+- **`.claudeignore` tidak berpengaruh.** Dokumentasinya menyebut file itu tidak dipakai. Saya juga mencobanya: `.env` tetap terbaca. Kalau kamu punya file itu, pindahkan isinya ke aturan deny.
+- **Aturan untuk `.env` tidak mencakup `.env.local`.** Setiap nama file perlu aturannya sendiri, atau pola seperti `Read(./.env.*)`.
+
+OpenCode punya batas yang mirip. Secara default ia bertanya dulu sebelum membaca `.env`, tetapi perintah shell diizinkan.
+
+## Tutup celahnya dengan sandbox
+
+Sandbox membatasi perintah shell dari level sistem operasi. Aturan `Read` yang sudah kamu tulis ikut diterapkan di sana, jadi `grep` dan script Node terkena batas yang sama.
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
+  }
+}
+```
+
+Setelah sandbox aktif, `node show.js` gagal dengan `EPERM: operation not permitted, open '.env'`. Perintah `grep` juga tidak bisa membuka file itu lagi.
+
+Dua opsi tambahannya punya alasan:
+
+- **`allowUnsandboxedCommands: false`** mencegah perintah yang gagal diulang di luar sandbox.
+- **`failIfUnavailable: true`** menghentikan Claude Code kalau sandbox tidak bisa berjalan. Tanpa opsi ini, perintah tetap berjalan tanpa batas.
+
+Sandbox tersedia di macOS, Linux, dan WSL2. Di Linux dan WSL2 kamu perlu memasang `bubblewrap` dan `socat`. Windows tanpa WSL2 belum didukung.
+
+Setelah aktif, aplikasimu juga tidak bisa membaca `.env` kalau dijalankan oleh agent. Jadi kamu perlu menyiapkan key khusus untuk agent, dan itu membawa kita ke lapisan yang paling penting.
+
+## Lapisan yang paling kuat: secret aslinya tidak ada di sana
+
+Dokumentasi Claude Code sendiri menulis bahwa sandbox untuk Bash bukan batas keamanan. Hook dan server MCP berjalan di luar sandbox. Untuk membatasi Claude Code secara utuh, sarannya adalah container atau mesin virtual.
+
+Jadi susun pertahanannya dari isi folder, bukan dari pengaturan:
+
+1. **Simpan key production di luar laptop development.** Secret manager atau pengaturan di server adalah tempatnya.
+2. **Pakai key khusus untuk development.** Beri akses sesempit mungkin, dan pisahkan per project supaya mudah dicabut.
+3. **Pasang batas biaya yang benar-benar menghentikan pemakaian.** Peringatan lewat email tidak menghentikan tagihan.
+4. **Isi `.env` project dengan nilai palsu kalau tesnya tidak memanggil layanan asli.** Banyak unit test hanya butuh variabelnya terisi.
+5. **Pakai key palsu untuk demo dan screenshot.** Jangan mengandalkan blur.
+
+Seorang developer menulis pada November 2026 bahwa key miliknya dipakai orang lain, dengan tagihan sekitar 40 dolar. Ia memakai agent lain, bukan Claude Code, dan ia menyebut jalur kebocorannya sebagai dugaan terbaik. Yang tetap berguna dari ceritanya adalah ukurannya: kerugiannya kecil kalau key-nya punya batas.
+
+## Kalau secret asli pernah ada di folder itu
+
+Anggap key itu perlu diganti kalau isinya pernah muncul di percakapan agent, di log, atau di screenshot. Mengganti key butuh beberapa menit. Membuktikan bahwa key itu aman jauh lebih lama.
+
+Artikel ini membahas apa yang bisa *dibuka* oleh agent. Untuk data yang *dikirim* oleh aplikasinya, baca [artikel tentang ChatGPT Desktop](https://ranmaul.com/id/notes/chatgpt-desktop-kirim-kode-lokal-cek-agent).
+
+## Intinya
+
+Aturan deny berguna untuk mencegah pembacaan yang tidak disengaja. Sandbox menutup jalan lewat shell. Namun, hanya folder tanpa secret asli yang tetap aman saat keduanya gagal.
+
+Uji punyamu hari ini: isi `.env` dengan key palsu, lalu minta agent menjalankan `grep -r` untuk nama variabelnya.
+
+## Referensi
+
+- [Claude Code: Permissions](https://code.claude.com/docs/en/permissions): cakupan aturan `Read`, celahnya, dan `.claudeignore`.
+- [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing): apa yang dibatasi dan apa yang tidak.
+- [Claude Code: Sandbox setup](https://code.claude.com/docs/en/sandbox-setup): cara menyalakan dan sistem operasi yang didukung.
+- [OpenCode: Permissions](https://opencode.ai/docs/permissions/)
+- [Towards a more secure local environment](https://mrlokans.work/posts/towards-a-more-secure-local-environment/): cerita developer yang key-nya bocor.

@@ -1,0 +1,123 @@
+---
+title: "Retry Browser Crashes, Not Failed Assertions: Conditional Retries in Playwright 1.66"
+description: "Playwright 1.66 can choose the number of retries from the error message. How to give a second chance to infrastructure problems only, with demo results and three traps that are easy to miss."
+locale: "en"
+domain: "qa"
+slug: "conditional-retries-playwright-166"
+canonicalGroup: "qa-playwright-166-conditional-retries"
+publishedAt: "2027-01-14"
+updatedAt: "2027-01-14"
+tags: ["playwright", "retries", "flaky-tests", "ci", "test-automation"]
+featured: false
+draft: false
+---
+
+Two tests fail in CI on the same night. The first fails because the connection to the test server dropped. The second fails because the cart total should be 100, and the app shows 90.
+
+With `retries: 2`, both get the same treatment: try again, up to two times. For the dropped connection, that makes sense. For the wrong total, you just gave a bug two more chances to slip through.
+
+Up to version 1.65, `retries` accepted a single number. Playwright 1.66, released on 10 December 2026, can look at the error message before it decides.
+
+## Two kinds of failure, two answers
+
+Separate the questions before you write any config.
+
+- **An infrastructure problem:** the browser crashed, the connection dropped, or the worker process died. The test never got to check the product. Trying again is fair.
+- **A failed assertion:** the test read the page and found a wrong value. It already gave you an answer. Trying again means asking for a different one.
+
+An assertion can also fail because the test itself is unstable. That is still a problem someone has to read. A retry only makes it easier to ignore.
+
+## The config
+
+From 1.66, `retries` accepts a list. Each entry has a `count`, the maximum number of retries, and a `condition`, a regular expression that is matched against the error message.
+
+```ts
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  retries: [
+    {
+      count: 2,
+      condition: /Target crashed|worker process exited unexpectedly|ECONNRESET/,
+    },
+  ],
+});
+```
+
+In words: if the error matches one of those texts, the test may run again up to two times. If it does not match, the test fails right away.
+
+Do not copy that list as it is. Open the CI reports of the last few weeks, collect the messages that really came from infrastructure, and add only those.
+
+## What the demo showed
+
+I ran a similar config in Playwright 1.66.1 with four small tests. The connection error was thrown on purpose, with the text `read ECONNRESET`.
+
+| Test | Attempts | Final result |
+|---|---|---|
+| Connection drops once, then works | 2 | Flaky |
+| Wrong total: 90 instead of 100 | 1 | Failed |
+| Connection drops, then the total is wrong | 2 | Failed |
+| Test runs into the time limit | 1 | Failed |
+
+Look at the third row. The first attempt failed on the connection, so the test ran again. The second attempt failed on the assertion, and Playwright stopped there, even though two retries were allowed. The error of the latest attempt decides.
+
+The first row matters too. A test that passes after a retry is still reported as flaky, not as a normal pass.
+
+## Three traps
+
+### 1. An entry without a `condition` applies to every error
+
+```ts
+retries: [
+  { count: 2, condition: /ECONNRESET/ },
+  { count: 1 },
+],
+```
+
+This looks careful, but the second entry has no condition. In the same demo, the test with the wrong total was retried once again. When several entries match, Playwright uses the largest `count`. Remove the general entry if you want a failed assertion to stop right away.
+
+### 2. `--retries` on the command line replaces the whole policy
+
+Many pipelines run `npx playwright test --retries=2`. With that flag in the demo, the conditional rules no longer applied. The test with the wrong total ran three times.
+
+Before you rely on the new config, search for `--retries` in your CI files and in the `package.json` scripts, and remove it.
+
+### 3. A timeout is too broad to be a condition
+
+Adding `/Test timeout/` to the list feels reasonable, because test servers can be slow. The trouble is that a button that never becomes active because of a bug also ends as a timeout. The message is the same, and a regular expression cannot tell the two apart.
+
+Let timeouts fail on the first attempt. If one server really is slow, fix it on the server or in the step that waits for it.
+
+## When the retry runs
+
+`retryStrategy` controls the timing of a retry, not the condition. There are three options:
+
+- **`immediate`:** retry as soon as a worker is free. This is the default.
+- **`deferred`:** retry after the tests that have not run yet. Retries can still run in parallel.
+- **`isolated`:** retry at the very end, one by one, in a single worker.
+
+For problems that show up when the CI machine is busy, `isolated` tells you the most, but it takes the longest. The reasoning is in [the article on retries that pass](https://ranmaul.com/en/qa/retry-that-passes-is-not-a-pass-playwright).
+
+## Keep the evidence
+
+This policy cuts retries that were aimed at the wrong thing. It does not repair your infrastructure. If the number of flaky tests rises every week, a machine or a service needs attention.
+
+1. Count the flaky tests in every run, and keep the number.
+2. Set a limit. For example, more than three flaky tests in one run must be investigated.
+3. Once the list is clean, turn on `failOnFlakyTests` for pull requests.
+
+## Before you upgrade
+
+Version 1.66 also has a few breaking changes that have nothing to do with retries. Read that section of the release notes, upgrade in one pull request, and change the retry policy in another. If a test suddenly fails, you will know which change caused it.
+
+## Conclusion
+
+A retry helps when the test never got to check the product. When the test did check, and the answer was wrong, running it again only delays the bad news.
+
+The first step: find the single `retries` number in your config, and ask which errors deserve it.
+
+## References
+
+- [Playwright: Test retries](https://playwright.dev/docs/test-retries): the rules for `count`, `condition`, and `retryStrategy`.
+- [Playwright 1.66.0 on GitHub](https://github.com/microsoft/playwright/releases/tag/v1.66.0): new features and breaking changes.
+- [A Retry That Passes Is Not a Pass](https://ranmaul.com/en/qa/retry-that-passes-is-not-a-pass-playwright): isolated retries, traces, and `failOnFlakyTests`.

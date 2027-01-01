@@ -1,0 +1,129 @@
+---
+title: "Mau Mapping Pakai Drone DJI Kecil? Cek Ini Dulu Sebelum Bayar DroneDeploy"
+description: "Mini 5 Pro dan Air 3S tidak bisa diterbangkan lewat DroneDeploy, tetapi fotonya tetap bisa diproses. Ini cara mengecek dukungannya, jalur murah dengan foto berjangka dan WebODM, serta batas akurasinya."
+locale: "id"
+domain: "fpv"
+slug: "mapping-drone-dji-kecil-sebelum-dronedeploy"
+canonicalGroup: "fpv-mapping-with-small-dji-before-dronedeploy"
+publishedAt: "2027-01-17"
+updatedAt: "2027-01-17"
+tags: ["drone-mapping", "dronedeploy", "webodm", "fotogrametri", "dji"]
+featured: false
+draft: false
+---
+
+Kamu punya drone DJI kecil dan ingin membuat peta sebidang lahan. Semua tutorial menyebut DroneDeploy, jadi kamu sudah siap memasukkan kartu kredit.
+
+Sebelum itu, buka satu halaman: daftar drone yang didukung. Kalau drone-mu Mini 5 Pro atau Air 3S, kamu akan menemukan hal yang jarang disebut di video. DroneDeploy bisa memproses fotonya, tetapi tidak bisa menerbangkan drone-nya.
+
+Mapping sebenarnya terdiri dari dua pekerjaan. Setelah kamu memisahkan keduanya, pilihannya jauh lebih mudah.
+
+## Dua pekerjaan yang berbeda
+
+1. **Mengambil foto.** Drone terbang dalam garis-garis sejajar, dan setiap foto tumpang tindih dengan foto di sebelahnya.
+2. **Mengolah foto.** Software mencari titik yang sama di banyak foto, lalu menyusunnya menjadi satu peta.
+
+Platform berbayar bisa melakukan keduanya. Kamu juga bisa memakai alat berbeda untuk setiap pekerjaan, dan di sinilah biayanya bisa turun.
+
+## Cek dukungan untuk drone-mu
+
+Ini isi daftar DroneDeploy saat saya baca pada 1 Januari 2027:
+
+| Drone | Terbang otomatis | Olah foto |
+|---|---|---|
+| Mini 4 Pro | Ya, dengan RC-N2 di Android | Ya |
+| Air 2S | Ya, hanya di iOS | Ya |
+| Mini 5 Pro | Tidak | Ya |
+| Air 3S dan Air 3 | Tidak | Ya |
+| Lito 1 dan Lito X1 | Tidak tercantum | Tidak tercantum |
+
+Periksa juga controller dan HP-mu, bukan hanya drone-nya. Kombinasi yang salah bisa membuat drone yang didukung tetap tidak bisa dipakai. Daftar ini sering berubah, jadi buka halaman aslinya sebelum memutuskan.
+
+Soal biaya, paket Flight & Analysis tercantum 4.188 dolar Amerika per tahun. Ada uji coba 14 hari tanpa kartu kredit. Kalau kamu mencobanya, siapkan fotonya dulu supaya waktu uji cobanya tidak habis untuk menunggu cuaca.
+
+## Jalur murah: terbang manual dengan foto berjangka
+
+Mini 5 Pro, Air 3S, dan Mini 4 Pro punya mode foto berjangka. Pada 12 MP, jeda tercepatnya 2 detik. Pada 48 atau 50 MP, jeda tercepatnya 5 detik.
+
+Jeda itu menentukan seberapa cepat kamu boleh terbang. Ini hitungan saya untuk kamera 24 mm dengan foto 4:3, terbang di 60 meter:
+
+- Satu foto mencakup kira-kira 86 × 65 meter di tanah.
+- Supaya foto berurutan tumpang tindih 80 persen, jaraknya sekitar 13 meter.
+- Dengan jeda 2 detik, kecepatan paling tinggi sekitar 6,5 meter per detik.
+- Dengan jeda 5 detik, kecepatannya turun menjadi sekitar 2,6 meter per detik.
+
+Untuk lahan kecil, 12 MP dengan jeda 2 detik sering lebih praktis.
+
+Langkahnya:
+
+1. Arahkan kamera lurus ke bawah.
+2. Kunci eksposur dan white balance, supaya warna antarfoto tidak berubah.
+3. Atur tinggi yang tetap, lalu nyalakan foto berjangka.
+4. Terbang lurus dengan kecepatan tetap. Beri jarak antargaris sekitar 25 meter untuk contoh 60 meter tadi, supaya sisinya tumpang tindih sekitar 70 persen.
+5. Lebihkan satu garis di setiap sisi, karena tepi peta biasanya paling buruk.
+
+Garis manual tidak akan serapi terbang otomatis. Untuk lahan kecil, tumpang tindih yang lebih banyak bisa menutup kekurangannya. Untuk lahan luas, cara ini melelahkan dan mudah meninggalkan celah.
+
+## Olah fotonya dengan WebODM
+
+WebODM adalah software open source yang berjalan di komputermu sendiri. Installer-nya gratis.
+
+Yang perlu diperhatikan adalah memorinya. Dokumentasinya memberi patokan ini:
+
+| Jumlah foto | RAM |
+|---|---|
+| 40 | 4 GB |
+| 250 | 16 GB |
+| 500 | 32 GB |
+
+Siapkan juga ruang disk 100 GB untuk pemasangan yang nyaman. Mulai dengan 40 foto dari satu area kecil. Kalau hasilnya baik, baru tambah luasnya.
+
+Keuntungan lainnya, fotomu tetap di komputermu. Itu penting kalau lahannya milik orang lain.
+
+## Peta yang tajam belum tentu akurat
+
+Ini bagian yang paling sering disalahpahami.
+
+Peta bisa terlihat sangat tajam dan tetap bergeser beberapa meter dari posisi aslinya, karena GPS di drone biasa tidak presisi. Sebuah penelitian pada 2020 menguji 14 drone tanpa titik kontrol di tanah. Drone kelas konsumen meleset lebih dari 1 meter, dan dua di antaranya lebih dari 3 meter secara horizontal.
+
+| Kebutuhanmu | Cukup tanpa titik kontrol? |
+|---|---|
+| Melihat kondisi lahan | Ya |
+| Membandingkan perubahan secara kasar | Mungkin, dengan hati-hati |
+| Mengukur panjang atau luas perkiraan | Periksa dengan satu jarak yang kamu ukur di tanah |
+| Batas tanah, desain, atau pekerjaan hukum | Tidak. Pakai surveyor. |
+
+Untuk posisi yang akurat, kamu butuh titik kontrol yang diukur di tanah, atau drone dengan RTK atau PPK.
+
+Saya tidak menemukan uji akurasi independen untuk Mini 5 Pro, Air 3S, atau Lito. Jadi jangan menjanjikan angka sentimeter ke klien berdasarkan brosur.
+
+## Izin untuk pemetaan berbeda
+
+Terbang untuk memetakan bukan sekadar terbang santai. PM 37 Tahun 2020 menyebut bahwa survei, pemetaan, dan foto udara di wilayah tertentu membutuhkan security clearance. Permohonan persetujuan untuk pemetaan juga meminta surat dari pemilik atau pengelola objek di bawahnya.
+
+UU 21 Tahun 2025 menambahkan pidana untuk kegiatan seperti pemetaan udara tanpa izin yang diwajibkan. Saya tidak menemukan penjelasan tentang penerapannya pada drone kecil. Tanyakan dulu kalau lahannya bukan milikmu, dekat fasilitas penting, atau pekerjaannya dibayar.
+
+Aturan umumnya ada di [artikel aturan drone 249 gram](https://ranmaul.com/id/fpv/aturan-drone-di-bawah-250-gram-indonesia).
+
+## Kapan DroneDeploy layak dibayar
+
+- drone dan controller-mu didukung untuk terbang otomatis
+- kamu memetakan lahan secara rutin, bukan sekali
+- tim atau klienmu butuh melihat hasilnya lewat browser
+- waktu yang dihemat lebih mahal daripada langganannya
+
+Kalau baru satu yang cocok, coba jalur murahnya dulu.
+
+## Intinya
+
+Cek dukungan drone dulu, baru lihat harganya. Untuk Mini 5 Pro dan Air 3S, DroneDeploy hanya mengolah foto, dan pekerjaan itu juga bisa dilakukan WebODM di komputermu.
+
+Coba akhir pekan ini: ambil 40 foto dari satu lahan kecil yang boleh kamu terbangi, lalu olah di WebODM. Setelah itu kamu tahu apa yang sebenarnya kamu bayar.
+
+## Referensi
+
+- [DroneDeploy: drone yang didukung](https://help.dronedeploy.com/hc/en-us/articles/1500004964842-Recommended-and-Supported-Drones) dan [harga](https://www.dronedeploy.com/pricing)
+- [WebODM: instalasi](https://docs.webodm.org/installation/) dan [unduhan](https://webodm.org/download)
+- [Kalacska dkk. 2020: akurasi 14 drone tanpa titik kontrol](https://www.mdpi.com/2504-446X/4/2/13)
+- [DJI Mini 5 Pro: spesifikasi](https://www.dji.com/global/mini-5-pro/specs) dan [Air 3S](https://www.dji.com/global/air-3s/specs)
+- [PM 37/2020 (PDF)](https://peraturan.go.id/files/bn579-2020.pdf) dan [UU 21/2025 (PDF)](https://www.peraturan.go.id/files/uu-no-21-tahun-2025.pdf)

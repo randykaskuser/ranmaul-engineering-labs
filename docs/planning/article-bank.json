@@ -144,17 +144,17 @@
       "domain": "fishkeeping",
       "titleEn": "Channa Maru Turning Dark and Dull? Hold Off on the Ketapang",
       "titleId": "Warna Channa Maru Jadi Gosong? Jangan Buru-Buru Tambah Ketapang",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-12",
       "angle": "The yellow fades, someone in the group says ketapang, and the tank turns brown while the fish stays dark. Start with what is easy to rule out instead: the water, the light and background, stress, then food. After that, be honest about ketapang. It lowers pH and tints the water, and nobody seems to have tested what it does for colour in snakeheads.",
       "reader": "Indonesian keepers of Channa marulioides whose fish turned dark or dull. Search intent: channa maru gosong, cara mengembalikan warna channa maru.",
       "whyNow": "Channa maru had the highest Google Trends average in Indonesia of three predator fish terms (7, against 6 for arwana super red and 2 for channa auranti, last 90 days). Search volume is low, so treat this as a weak signal. Colour loss, mental drop and ketapang return in recent hobby guides.",
       "keyPoints": [
         "Change one thing at a time and take a photo in the same light each time.",
-        "Ketapang lowers pH. In a Betta trial of 30 days, the highest dose (625 ppm) gave the lowest pH, 5.05.",
+        "In a Betta trial of 30 days with leaf extract, only the highest dose (625 ppm) clearly lowered pH, to 5.05. Extract doses do not convert to a number of leaves.",
         "Seriously Fish gives pH 6.0 to 8.0 and 22 to 30 C for this species. A hobby target of pH 5 is outside that range.",
         "Test KH first. Soft water changes pH faster.",
-        "The adult size is 65 cm and Seriously Fish asks for a tank of at least 2 m. Say this plainly.",
+        "The adult size is 65 cm. Seriously Fish calls it suitable only for public installations or the very largest private aquariums. It gives no tank size.",
         "Link to the water parameter article and the chloramine article."
       ],
       "unverified": [
@@ -190,14 +190,15 @@
           "title": "Google Trends Indonesia: three predator fish terms",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-channa-maru-pale-colour-ketapang"
     },
     {
       "id": "notes-npm-12-install-scripts-allowlist",
       "domain": "notes",
       "titleEn": "npm 12 Install Succeeds but the Build Breaks? Check the Blocked Scripts",
       "titleId": "Install di npm 12 Sukses, tapi Build-nya Rusak? Cek Script yang Diblokir",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-12",
       "angle": "The install ends green, so you look for the bug everywhere except there. npm 12 skipped the install scripts of your dependencies, and the missing piece only shows up in the build or at run time. Get ahead of it by putting the allowlist in the repo and reviewing it like code. The same list also limits what a coding agent can run when it adds a package.",
       "reader": "Developers and QA engineers who maintain Node projects and CI. Search intent: npm 12 allowScripts, postinstall not running.",
@@ -246,14 +247,15 @@
           "title": "Node.js: new release schedule",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-npm-12-install-scripts-allowlist"
     },
     {
       "id": "fpv-indonesia-drone-rules-under-250-gram",
       "domain": "fpv",
       "titleEn": "Your Drone Weighs 249 Grams. Which Indonesian Rules Still Apply?",
       "titleId": "Drone-mu Cuma 249 Gram. Aturan Mana yang Tetap Berlaku?",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-12",
       "angle": "The shop says that a drone under 250 grams is free of rules. In the regulation, 250 grams shows up in the registration part. Height, daylight, line of sight and crowds are separate rules, and they do not mention a light drone. Read the text together with the reader and end with a short check before each flight.",
       "reader": "New owners of a DJI Mini, Lito or Neo in Indonesia. Search intent: izin drone, aturan drone di bawah 250 gram.",
@@ -303,14 +305,15 @@
           "title": "Google Trends Indonesia: five drone terms",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-indonesia-drone-rules-under-250-gram"
     },
     {
       "id": "notes-claude-code-env-deny-not-enough",
       "domain": "notes",
       "titleEn": "Blocking .env in Claude Code Is Not Enough. Keep Real Secrets Out of the Project",
       "titleId": "Memblokir .env di Claude Code Belum Cukup. Jangan Simpan Secret Asli di Folder Project",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-13",
       "angle": "You add a deny rule for .env and feel safe. The rule stops the obvious read, but the docs themselves list ways around it, such as a grep over the whole folder or a small script. Show the rule, show its gaps, then build the layers that hold: no real keys in the project, keys with a spending limit, and a sandbox.",
       "reader": "Developers and QA engineers who run Claude Code or OpenCode in a project with API keys. Search intent: claude code env file, stop ai agent reading secrets.",
@@ -352,14 +355,15 @@
           "title": "Claude Code docs: Sandboxing",
           "checked": "not-read"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-claude-code-env-deny-not-enough"
     },
     {
       "id": "fpv-analog-on-dji-goggles-check-firmware",
       "domain": "fpv",
       "titleEn": "Want Analog Video on DJI Goggles 3 or N3? Check the Firmware Before You Update",
       "titleId": "Mau Pakai Video Analog di DJI Goggles 3 atau N3? Cek Firmware Sebelum Update",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-13",
       "angle": "DJI goggles can now receive analog video without an external receiver, thanks to community mods. The catch is the firmware: each mod works on a few versions only, and one routine update can close the door. Match the goggles, the firmware and the mod first, then be honest about the risk of a dead pair of goggles.",
       "reader": "Owners of DJI goggles who want to fly a cheap analog whoop. Search intent: dji goggles 3 analog, dji goggles n3 analog.",
@@ -367,7 +371,7 @@
       "keyPoints": [
         "Write down the firmware version before you touch the update button.",
         "Oscar Liang lists Goggles 3 on 01.00.1600 and N3 on 01.00.0900 as working.",
-        "The updates of 24 December (01.00.1700 and 01.00.1500) are not on his list of supported versions.",
+        "Goggles 3 on 01.00.1700 is not supported by Tinkerglass. Tinkerglass added N3 01.00.1500 on 30 December. OpenN3Display needs N3 on 01.00.0900.",
         "The Tinkerglass page already calls N3 01.00.1500 new, so lists change within days.",
         "Do not count on a downgrade.",
         "A mod can brick the goggles and can end the warranty."
@@ -401,21 +405,22 @@
           "title": "DroneXL: Visor against Tinkerglass",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-analog-on-dji-goggles-check-firmware"
     },
     {
       "id": "fishkeeping-filter-media-order",
       "domain": "fishkeeping",
       "titleEn": "What Order Should Aquarium Filter Media Go In? Catch the Dirt First, Then Feed the Bacteria",
       "titleId": "Susunan Media Filter Aquarium: Saring Kotoran Dulu, Baru Media Bakteri",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-13",
       "angle": "Ask three shops about filter order and you get three answers, mostly about where the carbon goes. Follow the water instead. Each layer has one job, and the job decides its place. Then apply it to a predator tank, where the solid waste is the real problem.",
       "reader": "Beginners who set up a top filter, canister or sump. Search intent: susunan filter aquarium, urutan media filter.",
       "whyNow": "A query that starts with susunan filter aquarium was up 400% on Google Trends Indonesia (last 90 days, read on 1 January 2027). The question comes back every year.",
       "keyPoints": [
         "Mechanical media first, so the rest does not clog. The guides that were read agree on this.",
-        "Biological media next, where the water is already clean.",
+        "Biological media after the mechanical stage. The guides disagree on whether carbon goes before it or after it.",
         "Chemical media is optional. Explain when it helps.",
         "Show where guides disagree, and say that no controlled test was found.",
         "Dirt in the sponge still rots in the water until you rinse it.",
@@ -449,14 +454,15 @@
           "title": "Google Trends Indonesia: rising queries for aquarium",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-filter-media-order"
     },
     {
       "id": "qa-playwright-166-conditional-retries",
       "domain": "qa",
       "titleEn": "Retry Browser Crashes, Not Failed Assertions: Conditional Retries in Playwright 1.66",
       "titleId": "Browser Crash Boleh Di-retry, Assertion Gagal Jangan: Retry Bersyarat di Playwright 1.66",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-14",
       "angle": "With retries set to 2, a browser crash and a real bug get the same second chance, and the report cannot tell you which one you just forgave. Playwright 1.66 can decide from the error message. Build a small policy around that: infrastructure errors get another try, failed assertions get none, and every flaky pass stays visible.",
       "reader": "QA engineers who own a Playwright suite in CI. Search intent: playwright retry only on specific error, playwright 1.66 retries.",
@@ -493,14 +499,15 @@
           "title": "Playwright release notes, section 1.66",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "qa-playwright-166-conditional-retries"
     },
     {
       "id": "fpv-elrs-4-flash-no-bind",
       "domain": "fpv",
       "titleEn": "ELRS Flashed Fine but Won't Bind? Compare the Radio and Receiver Versions First",
       "titleId": "ELRS Sudah Di-flash tapi Tidak Mau Bind? Cocokkan Dulu Versi Radio dan Receiver",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-14",
       "angle": "The flash succeeded, the bind phrase matches, and the receiver still ignores the radio. Most guides send you back to retype the phrase. Look at the version first, because a 3.x receiver and a 4.x radio will never talk to each other. If the versions match, work down from there: regulatory domain and band, bind phrase, the LED, then the UART that may be holding the receiver in bootloader.",
       "reader": "Beginners with a new radio on 4.x and an older receiver on 3.x, or the reverse. Search intent: elrs not binding after flash, elrs 4 bind.",
@@ -543,14 +550,15 @@
           "title": "IntoFPV: ELRS Flash and Bind",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-elrs-4-flash-no-bind"
     },
     {
       "id": "fishkeeping-white-spot-comes-back",
       "domain": "fishkeeping",
       "titleEn": "White Spot on a Predator Fish: Why the Spots Disappear and Then Come Back",
       "titleId": "White Spot pada Ikan Predator: Kenapa Bintiknya Hilang lalu Muncul Lagi",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-14",
       "angle": "The spots are gone, the treatment stops, and a week later they are back. The parasite never left. It was in a stage that you cannot see and that treatment does not reach. Explain the cycle, then look honestly at the advice to turn up the heater, because the temperature that kills it is too hot for some predators. No doses in this one.",
       "reader": "Keepers with a sick fish who need to understand the next days. Search intent: white spot ikan, bintik putih pada ikan.",
@@ -598,14 +606,15 @@
           "title": "ANTARA: rainy season forecast",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-white-spot-comes-back"
     },
     {
       "id": "fishkeeping-channa-auranti-seasonal-temperature",
       "domain": "fishkeeping",
       "titleEn": "Want a Channa Auranti? Find Out How Hot Your Room Gets First",
       "titleId": "Mau Beli Channa Auranti? Cek Dulu Sepanas Apa Ruanganmu",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-15",
       "angle": "Everyone posts the orange colour. Hardly anyone mentions that this fish comes from Assam, where the year has a cool season. In a hot lowland city that matters more than the price tag. Help the reader answer one thing before paying: can this room keep the water in range, and can it give the fish a cooler part of the year?",
       "reader": "Buyers in hot Indonesian cities who see Channa auranti on social media. Search intent: cara merawat channa auranti, suhu channa auranti.",
@@ -648,14 +657,15 @@
           "title": "Akuarium.my: Channa auranti care",
           "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-channa-auranti-seasonal-temperature"
     },
     {
       "id": "notes-claude-code-to-opencode-checklist",
       "domain": "notes",
       "titleEn": "Moving From Claude Code to OpenCode: What Carries Over and What You Must Set Up Again",
       "titleId": "Pindah dari Claude Code ke OpenCode: Apa yang Ikut, Apa yang Harus Diatur Ulang",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-15",
       "angle": "The instructions mostly survive the move. The safety rules do not, and that is the part people notice too late. Treat this as a moving checklist, not a fight about which tool is better, and end with a setup that works in both.",
       "reader": "Claude Code users who want to try OpenCode without losing their setup. Search intent: opencode vs claude code, migrate claude code to opencode.",
@@ -706,14 +716,15 @@
           "title": "Google Trends Indonesia: opencode against other terms",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-claude-code-to-opencode-checklist"
     },
     {
       "id": "fpv-dji-mini-5-pro-or-air-3s",
       "domain": "fpv",
       "titleEn": "DJI Mini 5 Pro or Air 3S? The Main Sensor Is the Same Size, So Compare the Rest",
       "titleId": "DJI Mini 5 Pro atau Air 3S? Ukuran Sensor Utamanya Sama, Jadi Bandingkan yang Lain",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-15",
       "angle": "People compare the main cameras for weeks, and on paper they are nearly the same. The real choice is somewhere else: a second camera with a longer lens, or a drone that weighs about 470 grams less. Ask how the reader travels and what they film, and the answer comes quickly.",
       "reader": "Buyers who have narrowed it down to these two. Search intent: dji mini 5 pro vs air 3s, drone dji terbaik untuk traveling.",
@@ -756,14 +767,15 @@
           "title": "Google Trends Indonesia: rising topics for drone",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-dji-mini-5-pro-or-air-3s"
     },
     {
       "id": "notes-coding-test-full-disk-access",
       "domain": "notes",
       "titleEn": "A Coding Test Asked for Full Disk Access. Don't Run It on Your Main Laptop",
       "titleId": "Tes Coding Minta Full Disk Access? Jangan Dikerjakan di Laptop Utama",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-16",
       "angle": "You need the job, so saying no feels risky. But a take-home test is still code from a stranger, even when the company is real. Show a way to say yes without handing over your whole laptop: a throwaway machine with no credentials on it, a quick look at the project before the first install, and a polite reply for when the request goes too far.",
       "reader": "Developers and QA engineers who apply for jobs and cannot easily refuse a test. Search intent: is this coding test safe, full disk access interview.",
@@ -817,14 +829,15 @@
           "title": "Pluto Security: code runs before the trust prompt in AI editors",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-coding-test-full-disk-access"
     },
     {
       "id": "fpv-first-whoop-three-lock-ins",
       "domain": "fpv",
       "titleEn": "Buying Your First Whoop? Choose the Radio, Video System and Battery Before the Drone",
       "titleId": "Beli Whoop Pertama? Tentukan Dulu Radio, Sistem Video, dan Baterainya, Baru Pilih Drone-nya",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-16",
       "angle": "Beginners spend weeks comparing drones, and the drone is the part they will crash and replace. The radio, the goggles and the batteries are what stay, and they decide which drones can come next. Settle those three first, and the list of whoops that fit gets short on its own.",
       "reader": "Beginners who finished some simulator hours and want a first real FPV drone. Search intent: first tiny whoop, drone fpv untuk pemula.",
@@ -833,8 +846,8 @@
         "Radio: check the ExpressLRS major version of the radio and the receiver. Versions 3 and 4 do not connect.",
         "Video: analog, DJI, Walksnail and HDZero need matching goggles. Link to the O4 comparison article.",
         "Battery: a 1S pack for a 75 mm whoop is typically 450 to 580 mAh. Count packs, charger and connector in the budget.",
-        "Compare listed weight with measured weight. One O4 whoop is listed at 41.5 g, and a review measured 58.5 g with its battery.",
-        "Indonesian rule PM 63/2021 limits small drones to 120 m. Check how it applies to hobby flights.",
+        "Shop weights are without the battery. One O4 whoop is listed at 41.5 g, measured 42.2 g, and weighs 58.5 g with a 680 mAh battery.",
+        "PM 63/2021 section 107.2 makes the height, daylight, sight and crowd rules apply to hobby flights.",
         "End with a one-page decision table, not with a best drone."
       ],
       "unverified": [
@@ -873,21 +886,22 @@
           "title": "Oscar Liang: Meteor75 Pro with O4 Wide",
           "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-first-whoop-three-lock-ins"
     },
     {
       "id": "fishkeeping-channa-marulius-ban-list",
       "domain": "fishkeeping",
       "titleEn": "Channa Marulius Is on Indonesia's List of Banned Fish. Is That Really What the Shop Is Selling?",
       "titleId": "Channa Marulius Masuk Daftar Ikan yang Dilarang. Apakah yang Dijual di Toko Benar Marulius?",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-16",
       "angle": "People search this name before they buy, and the same name is in the annex of a ministry ban. But shops use marulius loosely, and the Indonesian fish that looks like it is another species, Channa marulioides, the one sold as maru. Read the rule, untangle the two names, and give the reader questions for the seller.",
       "reader": "Channa buyers who search the name before they pay. Search intent: channa marulius, ikan yang dilarang dipelihara.",
       "whyNow": "channa marulius was up 350% on Google Trends Indonesia (last 90 days, read on 1 January 2027). In April 2026 the ministry said that the rule was under revision, so check for a new version first.",
       "keyPoints": [
         "Permen KP 19/2020, article 3: nobody may farm, keep or distribute the listed harmful fish.",
-        "Number 22 in the annex is Channa marulius. Number 21 is Channa argus.",
+        "The annex has two lists: dangerous fish and harmful fish. Channa marulius is number 22 and Channa argus number 21 on the harmful list. The penalty is in UU 31/2004, article 88, not in the regulation.",
         "Seriously Fish says that marulius and marulioides are often confused, and that the spot on the tail is not a safe way to tell them apart.",
         "Questions for the seller: scientific name, origin and papers.",
         "Officers destroyed 63 predator fish from one Jakarta shop in February 2025.",
@@ -933,14 +947,15 @@
           "title": "Google Trends Indonesia: rising queries for channa",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-channa-marulius-ban-list"
     },
     {
       "id": "fishkeeping-arowana-hobby-permit-sipji",
       "domain": "fishkeeping",
       "titleEn": "Your Super Red Has a Chip and a Certificate. Does It Need a Permit Too?",
       "titleId": "Arwana Super Red Sudah Ber-chip dan Bersertifikat. Masih Perlu Izin?",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-17",
       "angle": "The seller shows a chip and a certificate, and the buyer assumes the paperwork is done. The ministry rule also describes a permit for people who keep a protected fish for pleasure, and few hobby pages mention it. Read the rule together with the reader, list what to ask before paying, and say clearly where only the ministry can answer.",
       "reader": "Indonesian buyers of a first super red arowana. Search intent: izin pelihara arwana super red, SIPJI arwana.",
@@ -985,14 +1000,15 @@
           "title": "Permen KP 44/2019, abstract",
           "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-arowana-hobby-permit-sipji"
     },
     {
       "id": "qa-stryker-check-agent-written-tests",
       "domain": "qa",
       "titleEn": "Your AI Agent Wrote the Unit Tests. Use Stryker to See Which Bugs They Miss",
       "titleId": "Unit Test-mu Ditulis AI Agent? Pakai Stryker untuk Melihat Bug yang Lolos",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-17",
       "angle": "Coverage tells you that a line ran. It does not tell you that a test would notice if the line broke. Stryker breaks the code on purpose and shows you which changes no test caught. Run it on one important file, read the survivors, and ask the agent to fix only those.",
       "reader": "Developers and QA engineers who review tests written by an AI agent. Search intent: mutation testing javascript, are ai generated tests good.",
@@ -1033,14 +1049,15 @@
           "title": "Hacker News: What is mutation testing?",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "qa-stryker-check-agent-written-tests"
     },
     {
       "id": "fpv-mapping-with-small-dji-before-dronedeploy",
       "domain": "fpv",
       "titleEn": "Mapping With a Small DJI Drone? Check These Things Before You Pay for DroneDeploy",
       "titleId": "Mau Mapping Pakai Drone DJI Kecil? Cek Ini Dulu Sebelum Bayar DroneDeploy",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-17",
       "angle": "Mapping is two jobs: flying a neat grid, and turning the photos into a map. A paid platform can do both, but only if it supports your drone and your controller. Check that first. Then show the cheap route with timed photos and WebODM, and be clear about how accurate the result can be.",
       "reader": "Students, hobby pilots and small survey teams with a consumer drone. Search intent: drone mapping murah, dronedeploy alternative.",
@@ -1048,14 +1065,14 @@
       "keyPoints": [
         "Look up your drone and your controller in the support list before you start a trial.",
         "DroneDeploy lists its Flight & Analysis plan at 4,188 US dollars a year, with a 14-day trial.",
-        "Without an app you can fly lines by hand and let the camera take a photo every 2 seconds.",
+        "Without an app you can fly lines by hand with timed photos: every 2 seconds at 12 MP, every 5 seconds at 48 or 50 MP.",
         "WebODM asks for about 16 GB of memory for 250 images.",
         "A map that looks sharp can still be metres off. Absolute accuracy needs ground control points or RTK.",
         "Mapping some areas needs security clearance (PM 37/2020)."
       ],
       "unverified": [
-        "DroneDeploy support for the Mini 5 Pro and Air 3S. Sources conflict. Open the support list in a browser before you write.",
-        "Accuracy figures come from a software vendor. No independent test was found."
+        "DroneDeploy only processes photos of the Mini 5 Pro and Air 3S and does not fly them (list read on 1 January 2027). Read the list again before publishing.",
+        "Kalacska et al. 2020 tested 14 drones without ground control. No accuracy test was found for the Mini 5 Pro, Air 3S or Lito."
       ],
       "ownerInput": [
         "One small dataset of your own: number of photos, height, processing time, computer and result.",
@@ -1087,7 +1104,8 @@
           "title": "DroneDeploy: supported drones",
           "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-mapping-with-small-dji-before-dronedeploy"
     }
   ]
 }

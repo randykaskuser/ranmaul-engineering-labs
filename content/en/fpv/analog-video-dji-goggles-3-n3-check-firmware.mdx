@@ -1,0 +1,99 @@
+---
+title: "Want Analog Video on DJI Goggles 3 or N3? Check the Firmware Before You Update"
+description: "Community mods let DJI Goggles 3 and N3 receive analog video without an extra receiver. Each mod only fits certain firmware. A compatibility table, the risks, and the order in which to check."
+locale: "en"
+domain: "fpv"
+slug: "analog-video-dji-goggles-3-n3-check-firmware"
+canonicalGroup: "fpv-analog-on-dji-goggles-check-firmware"
+publishedAt: "2027-01-13"
+updatedAt: "2027-01-13"
+tags: ["dji-goggles", "analog", "firmware", "tiny-whoop", "fpv"]
+featured: false
+draft: false
+---
+
+You have DJI Goggles 3 and want to try a cheap analog whoop. There is good news: the goggles can now receive analog video without an extra receiver, through mods made by the community.
+
+Then an update notice from DJI appears. You press Update, because that is usually the right thing to do.
+
+This time, wait. Those mods only work on certain firmware versions. One routine update can leave your goggles unsupported.
+
+This article is a compatibility guide based on the pages of the mod makers, not a test on my own goggles. I read the data on 1 January 2027, and lists like these can change within days.
+
+## What makes this confusing
+
+DJI released new firmware on 24 December 2026: version 01.00.1700 for Goggles 3 and 01.00.1500 for the N3. The release notes only mention fixes for known issues and say nothing about mods.
+
+A few days later, the mod makers released versions of their own. The result is not the same for both goggles:
+
+| Mod | Goggles 3 | Goggles N3 |
+|---|---|---|
+| Tinkerglass | 01.00.1600 | 01.00.0900, or 01.00.1500 with support that is still new |
+| OpenN3Display | Not supported | 01.00.0900 only |
+
+Two things follow from that table:
+
+- **Goggles 3 on 01.00.1700 is not supported by Tinkerglass yet.** If you are still on 01.00.1600, do not update for now.
+- **The N3 has two routes.** Tinkerglass has added 01.00.1500. OpenN3Display still asks for 01.00.0900, and its maker writes that 01.00.1000 and later close the access that the app needs.
+
+So the answer to "can I update?" depends on your goggles and on the mod you choose.
+
+## The order in which to check
+
+1. **Write down your current firmware version.** Open the About menu in the goggles and take a photo of the screen.
+2. **Choose the mod first.** Look at the supported goggles and the computer that it needs.
+3. **Open the page of that mod today.** Compare the version numbers one by one. Do not use the table from an old video, and do not rely on the table above alone.
+4. **Read the safety section.** If you are not ready for the risk, stop here.
+5. **Only then decide about the update.** Until you are sure, leave the goggles on their current version.
+
+Be careful with DJI Fly. According to a user report on the Tinkerglass page, the app installs the newest version. So it does not help when you need a specific one.
+
+## They install differently
+
+- **Tinkerglass** installs from Chrome or Edge, over a USB cable. Check that the analog module is selected, because it is not always on by default.
+- **OpenN3Display** uses an app on Windows 10 or 11. The goggles need at least 40 percent battery.
+
+For both, use a cable that carries data, charge the battery fully, and do not move the cable during the process.
+
+## The risk, in the makers' own words
+
+The Tinkerglass safety page is honest about this. DJI goggles have no recovery partition, and the makers know of no way to flash goggles again once they are broken. If the process fails at the wrong moment, the goggles can be completely dead.
+
+Oscar Liang, an FPV writer who tests a lot of gear, adds a point about the warranty: DJI does not cover damage from unofficial modifications. I found no information on how official sellers in Indonesia handle this, so ask if yours is still under warranty.
+
+Do not count on a downgrade either. There is a report that DJI Assistant 2 still offers 01.00.1600 for Goggles 3. Oscar Liang advises against relying on that, and the DJI release notes do not promise it.
+
+## Do not compare latency numbers blindly
+
+You will see numbers such as 12 ms for one mod and 29 ms for another. That does not mean that the first is twice as fast.
+
+The first number measures the time until the first pixel appears. The second measures from a movement in front of the camera until you can see it on the screen. They measure different things, so you cannot compare them.
+
+If latency matters to you, find one tester who measured every mod in the same way.
+
+## When the mod makes no sense
+
+The mod is attractive if you already own DJI goggles and want to try analog now and then. In three cases, another choice is better:
+
+- **These are your only goggles and you use them for work.** The risk is not worth it.
+- **You will fly analog often.** Separate analog goggles are simpler and do not depend on DJI updates.
+- **You are not comfortable with losing the warranty.** That is reason enough.
+
+Analog box goggles for beginners also give you a spare that a friend can use to watch.
+
+If you are still choosing a video system, read [the comparison of DJI O4 Wide, Pro, and Lite](https://ranmaul.com/en/fpv/dji-o4-wide-vs-pro-vs-lite-which-air-unit-to-buy).
+
+## The short version
+
+Match three things before you press any button: the goggles, the firmware version, and the mod. If even one does not fit, wait.
+
+Right now, open the About menu and take a photo of the version number. That photo will help you, whatever you decide later.
+
+## References
+
+- [Tinkerglass: analog module](https://github.com/tinkerglass-org/tinkerglass-mod-analog) and [its safety page](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/safety.md)
+- [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display)
+- [Oscar Liang: mods for DJI goggles](https://oscarliang.com/dji-goggles-mods/)
+- [DJI Goggles 3: downloads and release notes](https://www.dji.com/global/goggles-3/downloads)
+- [DJI Goggles N3: downloads and release notes](https://www.dji.com/global/goggles-n3/downloads)
+- [DroneXL: latency test on Goggles 3](https://dronexl.co/2026/12/25/bardwell-visor-vs-tinkerglass-dji-goggles-3-analog-shootout/)

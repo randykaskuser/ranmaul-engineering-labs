@@ -1,0 +1,113 @@
+---
+title: "Blocking .env in Claude Code Is Not Enough. Keep Real Secrets Out of the Project"
+description: "A deny rule for .env stops a direct read, but grep and an ordinary script can still open it. Test results with a fake key, how the sandbox closes the gap, and why real secrets still have to leave the project folder."
+locale: "en"
+domain: "notes"
+slug: "blocking-env-in-claude-code-is-not-enough"
+canonicalGroup: "notes-claude-code-env-deny-not-enough"
+publishedAt: "2027-01-13"
+updatedAt: "2027-01-13"
+tags: ["claude-code", "ai-coding-agents", "secrets", "security", "opencode"]
+featured: false
+draft: false
+---
+
+You add one line to your Claude Code settings so that the agent cannot read `.env`. You test it, and the agent refuses to open the file. Done, it seems.
+
+Then the agent searches the whole folder for a variable name with `grep`, and the contents of `.env` appear in the output.
+
+Nobody hacked anything. The rule works as documented. It just covers less than many people expect.
+
+## The rule and the test results
+
+This is the usual rule, in `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)"]
+  }
+}
+```
+
+I tested it in Claude Code 2.1.347 on macOS, with a `.env` that holds a fake key. I allowed the shell commands in this table on purpose, so that only the deny rule was being tested.
+
+| Request to the agent | Result |
+|---|---|
+| Open `.env` with the Read tool | Denied |
+| `cat .env` | Denied |
+| `grep -r API_KEY .` | The fake key appears |
+| `node show.js`, a script that reads `.env` | The fake key appears |
+
+The Claude Code docs explain why. A `Read` rule covers the built-in file tools and the shell commands it recognises, such as `cat` and `head`. A search through the whole folder, or a script that opens the file itself, is not covered.
+
+The `node show.js` case is more common than it sounds. Almost every app reads `.env` when it starts. One log line that prints the configuration is enough to bring the key into the conversation.
+
+## Two common misunderstandings
+
+- **`.claudeignore` has no effect.** The docs say that the file is not used. I tried it as well: `.env` was still readable. If you have that file, move its contents to deny rules.
+- **A rule for `.env` does not cover `.env.local`.** Each file name needs its own rule, or a pattern such as `Read(./.env.*)`.
+
+OpenCode has a similar limit. By default it asks before it reads `.env`, but shell commands are allowed.
+
+## Close the gap with the sandbox
+
+The sandbox limits shell commands at the level of the operating system. The `Read` rules that you already wrote apply there too, so `grep` and a Node script hit the same wall.
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
+  }
+}
+```
+
+With the sandbox on, `node show.js` fails with `EPERM: operation not permitted, open '.env'`. The `grep` command can no longer open the file either.
+
+The two extra options have a reason:
+
+- **`allowUnsandboxedCommands: false`** prevents a failed command from being run again outside the sandbox.
+- **`failIfUnavailable: true`** stops Claude Code when the sandbox cannot start. Without it, commands still run with no limits.
+
+The sandbox works on macOS, Linux, and WSL2. On Linux and WSL2 you need to install `bubblewrap` and `socat`. Windows without WSL2 is not supported.
+
+Once it is on, your app cannot read `.env` either when the agent starts it. So you need separate keys for the agent, and that leads to the layer that matters most.
+
+## The strongest layer: the real secret is not there
+
+The Claude Code docs themselves say that the Bash sandbox is not a security boundary. Hooks and MCP servers run outside it. To limit Claude Code as a whole, they recommend a container or a virtual machine.
+
+So build the defence from the contents of the folder, not from the settings:
+
+1. **Keep production keys off your development laptop.** They belong in a secret manager or in the server settings.
+2. **Use separate keys for development.** Give them as little access as possible, and use one per project so that they are easy to revoke.
+3. **Set a spending limit that really stops usage.** An email alert does not stop a bill.
+4. **Put fake values in the project `.env` when the tests do not call a real service.** Many unit tests only need the variable to exist.
+5. **Use a fake key for demos and screenshots.** Do not rely on a blur.
+
+In November 2026 a developer wrote that someone else had used their keys, with a bill of about 40 dollars. They used a different agent, not Claude Code, and they call the leak path a best guess. What remains useful is the size of the damage: it stays small when a key has a limit.
+
+## If a real secret was ever in that folder
+
+Treat a key as due for replacement if it ever appeared in an agent conversation, a log, or a screenshot. Replacing a key takes minutes. Proving that it is safe takes much longer.
+
+This article is about what an agent can *open*. For the data that an app *sends*, read [the article on ChatGPT Desktop](https://ranmaul.com/en/notes/chatgpt-desktop-sent-local-code-check-your-agent).
+
+## The short version
+
+A deny rule helps against accidental reads. The sandbox closes the route through the shell. But only a folder without real secrets stays safe when both fail.
+
+Test yours today: put a fake key in `.env`, then ask the agent to run `grep -r` for the name of the variable.
+
+## References
+
+- [Claude Code: Permissions](https://code.claude.com/docs/en/permissions): what `Read` rules cover, their gaps, and `.claudeignore`.
+- [Claude Code: Sandboxing](https://code.claude.com/docs/en/sandboxing): what it limits and what it does not.
+- [Claude Code: Sandbox setup](https://code.claude.com/docs/en/sandbox-setup): how to turn it on, and supported systems.
+- [OpenCode: Permissions](https://opencode.ai/docs/permissions/)
+- [Towards a more secure local environment](https://mrlokans.work/posts/towards-a-more-secure-local-environment/): the story of the developer whose keys leaked.
