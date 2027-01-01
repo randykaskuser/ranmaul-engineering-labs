@@ -27,11 +27,13 @@ The two dashes after `bank` are required. Without them npm keeps the options for
 
 1. **Add the idea.** `add` needs a niche and both titles. It rejects a title that is the
    same as, or close to, another idea or an existing article. If the angle is really
-   different, repeat the command with `--allow-similar`.
+   different, repeat the command with `--allow-similar`. Write titles the way a reader talks,
+   as in the published articles, not as a manual.
 2. **Plan it.** Open the JSON file and add `plannedDate`, `angle`, `reader`, `whyNow`,
    `keyPoints` and `sources`. Then run `status <id> planned`.
 3. **Write it.** Run `show <id>`. Check each line under "Not verified", and supply the
-   facts and photos under "Randy must supply". Then write in Notion as usual and run
+   facts and photos under "Randy must supply". Write with the
+   `technical-blogger` skill, in Notion as usual, and run
    `status <id> drafted --group <canonicalGroup>`.
 4. **Publish it** with `publish-mdx-article.md`. When the article is in `content/`, run
    `status <id> published`. This fails if the article does not exist or is a draft.
