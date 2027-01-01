@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "23",
+    "current_feature_id": "24",
     "last_updated": "2027-01-01",
     "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (PR #108). www.ranmaul.com redirects to ranmaul.com (301 rule in Cloudflare).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Merge the article images move (branch feat/article-images-r2), then run npm run images:check and open one live article. Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the nine ideas (npm run bank -- next). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
@@ -169,6 +169,13 @@
       "status": "completed",
       "reason": "70 article images and 68 WebP copies moved from public/assets to the R2 bucket elabs-images, at https://img.ranmaul.com/articles/. Old /assets/<folder>/ addresses redirect. npm run images:upload moves new images, npm run images:check proves that hosted images load. See docs/planning/2027-01-01-article-images-r2.md.",
       "verification": "All 138 hosted files have the same bytes as the local files. Lint 0 errors, build OK, smoke OK (350 pages). In out/, all 68 articles show the WebP copy and keep the original in og:image and JSON-LD. All 70 old addresses redirect to an image (wrangler pages dev). Chrome at 390 and 1440px: images load on 6 pages, no page errors, no sideways scroll. images:check fails on a wrong file name. Not tested: live site, other networks, real phones."
+    },
+    {
+      "id": "24",
+      "title": "Article content bank with nine planned ideas",
+      "status": "completed",
+      "reason": "Randy asked for a place to store article ideas and three planned articles per niche. The data is docs/planning/article-bank.json and the commands are npm run bank. Duplicates and bad data are rejected, and no bank text reaches the site. Design: docs/planning/2027-01-01-article-content-bank.md. How to use it: docs/agent/workflows/article-bank.md.",
+      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 350 pages, smoke OK, 12 bank tests pass, 9 ideas valid, no bank text in out/). Seven rules were disabled one at a time and the tests failed each time. Not tested: the new CI step on GitHub, Windows."
     }
   ]
 }

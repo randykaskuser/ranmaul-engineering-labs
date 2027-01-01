@@ -32,11 +32,12 @@ invent features to fill the list.
 | Lint | `npm run lint` (0 errors required; warnings allowed) |
 | Build + typecheck | `npm run build` (static export to `out/`; `next build` runs TypeScript) |
 | Smoke check | `node scripts/smoke.mjs` (needs `out/`; key routes, internal links, `lang="id"`, SEO guards) |
+| Article bank | `npm run bank -- next` (also `list`, `show`, `add`, `date`, `status`, `check`); tests: `npm run bank:test` |
 | Dev server | `npm run dev` (http://localhost:3000) |
 | Preview static build | `npm run preview` (wrangler, serves `out/` with `_redirects`) |
 | Notion sync (dry run) | `npm run notion:sync:dry` (needs Notion env vars) |
 
-There is no unit or e2e test suite. For UI changes, add a visual check
+Only the article bank script has unit tests. There is no e2e test suite. For UI changes, add a visual check
 (Playwright screenshot at 1440px and 390px) and record it as evidence.
 
 ## Working Rules
@@ -176,6 +177,7 @@ These are user-global rules that apply across all projects (maintained locally, 
   - `docs/agent/workflows/bilingual-article-pair-workflow.md`
   - `docs/agent/workflows/content-update-maintenance.md`
   - `docs/agent/workflows/docs-sync-and-roadmap-alignment.md`
+  - `docs/agent/workflows/article-bank.md`
 
 Repo documentation (explanatory reference; not enforcement text):
 
@@ -269,6 +271,12 @@ Key reminders:
 - Keep writing technical: no fluff, no marketing tone.
 - If updating an existing article, update `updatedAt`.
 - Ensure internal links are not orphaning the content.
+
+### B2) When planning articles or storing ideas
+
+Follow:
+
+- `docs/agent/workflows/article-bank.md`
 
 ### C) When handling EN ↔ ID equivalents
 

@@ -15,7 +15,9 @@
     "notion:sync:dry": "node ./scripts/notion-sync.mjs --dry-run --verbose",
     "notion:sync:check": "node ./scripts/notion-sync.mjs --check --verbose",
     "preview": "npm run build && wrangler pages dev out",
-    "deploy": "npm run build && wrangler pages deploy out --project-name website-elabs"
+    "deploy": "npm run build && wrangler pages deploy out --project-name website-elabs",
+    "bank": "node ./scripts/article-bank.mjs",
+    "bank:test": "node --test ./scripts/article-bank.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
