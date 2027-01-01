@@ -38,6 +38,9 @@ static export: key routes exist, internal links resolve, `/id` pages have
 Article ideas are in `docs/planning/article-bank.json`. Run `npm run bank -- next` to see
 the next ones. See `docs/agent/workflows/article-bank.md`.
 
+An article with a future `publishedAt` goes live on that date. Run `npm run schedule:check` to see
+what waits. See `docs/agent/workflows/publish-mdx-article.md`.
+
 ## Deployment (Cloudflare Pages)
 
 The project is built as a **pure Static HTML Export** and deployed via Cloudflare Pages. 

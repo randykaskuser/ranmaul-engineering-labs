@@ -33,6 +33,15 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Publish schedule tests
+        run: npm run schedule:test
+
+      # An article with an error must fail here, not on the day it goes live.
+      - name: Build and smoke check with scheduled articles
+        env:
+          SHOW_SCHEDULED: "1"
+        run: npm run build && node scripts/smoke.mjs
+
       - name: Build (includes TypeScript)
         run: npm run build
 

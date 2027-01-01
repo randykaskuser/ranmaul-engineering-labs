@@ -37,6 +37,7 @@ INSTALL_CMD=(npm install)
 LINT_CMD=(npm run lint)
 VERIFY_CMD=(npm run build) # next build (incl. TypeScript) + postbuild (sets lang="id" on out/id/**)
 SMOKE_CMD=(node scripts/smoke.mjs) # key routes, internal links, lang="id" on out/
+SCHEDULE_TEST_CMD=(npm run schedule:test) # when an article goes live
 BANK_TEST_CMD=(npm run bank:test) # rules of the article bank
 BANK_CHECK_CMD=(npm run bank -- check) # docs/planning/article-bank.json is valid and not in out/
 START_CMD=(npm run dev)
@@ -61,6 +62,9 @@ echo "==> Running baseline verification (static export to out/)"
 
 echo "==> Smoke check on out/"
 "${SMOKE_CMD[@]}"
+
+echo "==> Publish schedule"
+"${SCHEDULE_TEST_CMD[@]}"
 
 echo "==> Article bank"
 "${BANK_TEST_CMD[@]}"

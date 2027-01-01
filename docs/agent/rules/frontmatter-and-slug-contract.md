@@ -52,6 +52,11 @@ Optional fields:
 - `translationOf`
 - `relatedCanonicalGroups`
 
+## Publish date (Randy, 2027-01-01)
+
+`publishedAt` decides when an article goes live. Write `YYYY-MM-DD` (00:00 WIB) or a full time with
+its offset. A future date keeps the article off the site. Any other format stops the build.
+
 ## Slug stability rule (locked)
 
 Published slugs should be treated as permanent.

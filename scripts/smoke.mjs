@@ -7,15 +7,17 @@
 // stay in the article's language, the authoring guide is noindex and About is not, no page links to
 // the www host, share images are not WebP, and ads.txt
 // and the AdSense tag on every page use the same publisher ID.
+// Drafts and scheduled articles (future publishedAt) must not appear anywhere in out/.
+// SITE_NOW and SHOW_SCHEDULED must have the same values as in the build (lib/schedule.mjs).
 // Exits 1 and lists every failure. No dependencies.
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { isPublic, releaseSettings, releaseTime } from '../lib/schedule.mjs';
+import { DOMAINS, LOCALES, readArticleFiles } from './article-files.mjs';
 
 const OUT = path.resolve(process.cwd(), 'out');
 const CONTENT_ROOT = path.resolve(process.cwd(), 'content');
-const LOCALES = ['en', 'id'];
-const DOMAINS = ['qa', 'fpv', 'fishkeeping', 'notes'];
 
 if (!fs.existsSync(OUT)) {
   console.error('smoke: out/ not found. Run `npm run build` first.');
@@ -73,25 +75,51 @@ if (!publisherId) failures.push('ads.txt has no valid google.com line');
 // `en-…`/`id-…` while the page renderer resolves `${slug}.mdx`, so both article
 // pages prerendered as Next.js 404 fallbacks while the build exited 0. The
 // filename must always match the frontmatter slug exactly.
-const articleMeta = new Map(); // "locale/domain/slug" -> { file, title }
-if (fs.existsSync(CONTENT_ROOT)) {
-  for (const file of walk(CONTENT_ROOT).filter((f) => f.endsWith('.mdx'))) {
-    const rel = path.relative(CONTENT_ROOT, file);
-    const parts = rel.split(path.sep);
-    if (parts.length !== 3) continue;
-    const [locale, domain, name] = parts;
-    if (!LOCALES.includes(locale) || !DOMAINS.includes(domain)) continue;
-    const fm = fs.readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
-    const field = (key) => fm && fm[1].match(new RegExp(`^${key}:\\s*["']?(.+?)["']?\\s*$`, 'm'))?.[1];
-    const slug = field('slug');
-    if (!slug) {
-      failures.push(`mdx missing slug frontmatter: ${rel}`);
-      continue;
+const articleMeta = new Map(); // public articles: "locale/domain/slug" -> { file, title }
+const hidden = []; // drafts and scheduled articles
+const release = releaseSettings(process.env);
+const sources = new Map();
+for (const article of readArticleFiles(CONTENT_ROOT)) {
+  const { file, name, locale, domain, slug } = article;
+  if (!slug) {
+    failures.push(`mdx missing slug frontmatter: ${file}`);
+    continue;
+  }
+  if (name !== `${slug}.mdx`) {
+    failures.push(`mdx filename does not match slug "${slug}": ${file} (rename to ${locale}/${domain}/${slug}.mdx)`);
+  }
+  const key = `${locale}/${domain}/${slug}`;
+  try {
+    if (isPublic(article, release)) articleMeta.set(key, { file, title: article.title });
+    else hidden.push({ key, article });
+    sources.set(key, article);
+  } catch (error) {
+    failures.push(`${file}: ${error.message}`);
+  }
+}
+
+// A link to an article that goes live later is broken until that day.
+for (const [key, article] of sources) {
+  if (article.draft) continue;
+  for (const [, target] of article.body.matchAll(/\/((?:en|id)\/[a-z]+\/[a-z0-9-]+)/g)) {
+    const other = sources.get(target);
+    if (other && !other.draft && releaseTime(other.publishedAt) > releaseTime(article.publishedAt) && releaseTime(other.publishedAt) > release.now.getTime()) {
+      failures.push(`${key} links to ${target}, which goes live later (${other.publishedAt})`);
     }
-    if (name !== `${slug}.mdx`) {
-      failures.push(`mdx filename does not match slug "${slug}": ${rel} (rename to ${locale}/${domain}/${slug}.mdx)`);
+  }
+}
+
+// Hidden articles leave no trace: no page, and no address in any page, feed, sitemap or script.
+if (hidden.length > 0) {
+  const texts = walk(OUT).filter((f) => /\.(?:html|txt|xml|js|json)$/.test(f));
+  for (const file of texts) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const { key } of hidden) {
+      if (text.includes(key)) failures.push(`hidden article ${key} appears in ${path.relative(OUT, file)}`);
     }
-    articleMeta.set(`${locale}/${domain}/${slug}`, { file: rel, title: field('title') });
+  }
+  for (const { key } of hidden) {
+    if (resolveUrl(`/${key}`)) failures.push(`hidden article has a page: ${key}`);
   }
 }
 
@@ -222,4 +250,4 @@ if (failures.length) {
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log('smoke: OK');
+console.log(`smoke: OK (${articleMeta.size} public articles, ${hidden.length} drafts or scheduled)`);
