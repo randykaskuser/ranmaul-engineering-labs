@@ -1,0 +1,129 @@
+---
+title: "npm 12 Install Succeeds but the Build Breaks? Check the Blocked Scripts"
+description: "npm 12 no longer runs the install scripts of your dependencies by default, and the install still reports success. How to read the warning, build an allowlist, and test the change before it hits your CI."
+locale: "en"
+domain: "notes"
+slug: "npm-12-blocked-install-scripts-allowlist"
+canonicalGroup: "notes-npm-12-install-scripts-allowlist"
+publishedAt: "2027-01-02"
+updatedAt: "2027-01-02"
+tags: ["npm", "nodejs", "supply-chain", "ci", "engineering-workflow"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/npm-12-blocked-scripts/thumbnail-en.png"
+coverAlt: "Illustration of a passed INSTALL card, a package held at a locked gate, and a cracked BUILD card"
+---
+
+`npm install` finishes without an error. A few minutes later the build fails because a file is missing. You check the code, the Node version, and the cache, because the install clearly worked.
+
+If you just moved to npm 12, look at the end of that install output again. A package may have had its script blocked. npm tells you in a warning, and then it still exits with success.
+
+## What changed
+
+Some packages run a script when they are installed, such as `postinstall`. The script may download a binary, compile a module, or prepare files. npm used to run these automatically, with the same access as your own account.
+
+That is convenient, and it is also an entry point that malware likes. A compromised package only has to wait until you type `npm install`.
+
+From npm 12, scripts of your dependencies do not run unless you allow them. Scripts in your own project are not affected, so `npm run build` still works as before.
+
+Dependencies from Git and from outside URLs are blocked by default too. If your `package.json` pulls a package straight from a Git repo, a different setting applies: `allow-git`.
+
+## What the warning looks like
+
+I tried it with npm 12.2.3 in an empty project with two packages, `esbuild` and `core-js`:
+
+```text
+added 3 packages in 3s
+npm warn install-scripts 2 packages had install scripts blocked
+because they are not covered by allowScripts:
+npm warn install-scripts   core-js@3.40.0 (postinstall: ...)
+npm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)
+```
+
+The exit code is 0. `npm ci` gave the same result: a warning, but a success status. That is why a CI pipeline stays green at the install step and then fails at a step that looks unrelated.
+
+Not every blocked script breaks something. Some packages only print a message. Others are incomplete without it.
+
+## Build the allowlist
+
+First see which packages are waiting for a decision:
+
+```bash
+npm install-scripts ls
+```
+
+Ask one question for each package: does this project really need that script? If it does, allow it:
+
+```bash
+npm install-scripts approve esbuild
+```
+
+If it does not, deny it explicitly so that the warning stops coming back:
+
+```bash
+npm install-scripts deny core-js
+```
+
+Both commands write to `package.json`:
+
+```json
+{
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "core-js": false
+  }
+}
+```
+
+Note the difference. An approval includes the version number, while a denial applies to every version. When `esbuild` moves to a new version, you have to approve it again. That is on purpose, because the script in the new version may be different.
+
+An approval does not run the script. Run this afterwards:
+
+```bash
+npm rebuild
+```
+
+You may also see `npm approve-scripts` and `npm deny-scripts` in the docs. Those are other names for the same commands.
+
+## Turn the warning into a failure in CI
+
+Few people read warnings in a CI log. Add this line to the `.npmrc` in your repo:
+
+```ini
+strict-allow-scripts=true
+```
+
+With this setting, a package that you have not decided on makes the install fail with the code `ESTRICTALLOWSCRIPTS` and the name of the package. A package that you denied does not make it fail.
+
+This helps in review. When a pull request adds a package with an install script, the change to `allowScripts` shows up in the diff. That also covers packages added by a coding agent.
+
+## Test it before you have to
+
+You may not be on npm 12 today. Node 24 and 26 still come with npm 11, and Node 22 comes with npm 10. The Node 27 alpha already includes npm 12. The stable release is planned for 22 April 2027, but I have not found an official statement on which npm version it will include.
+
+Try it early, in one branch:
+
+1. If you have npm 11.16 or newer, run `npm approve-scripts --allow-scripts-pending`. It only shows a list and changes nothing.
+2. Decide on each package: approve or deny.
+3. Use npm 12 in that branch, delete `node_modules`, and run `npm ci`.
+4. Run the build and all tests. A successful install does not prove anything yet.
+
+Do not settle it all with `npm install-scripts approve --all`. That allows every script at once, including the ones you never read.
+
+## What this does not protect
+
+The allowlist only controls scripts at install time. The code in a package still runs when you import it, in tests, and during a build. A malicious package without an install script is still dangerous.
+
+Think of it as one door that is now locked. You still need to check new packages, and you still need to keep real secrets out of the project folder.
+
+## The short version
+
+If a build breaks after the move to npm 12, start with `npm install-scripts ls` before you take anything else apart. Then keep the decisions in `package.json`, and let CI fail clearly when a package has no decision yet.
+
+## References
+
+- [npm 12.0.0 release](https://github.com/npm/cli/releases/tag/v12.0.0)
+- [npm docs: install-scripts](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts): `ls`, `approve`, `deny`, and `prune`.
+- [npm docs: config](https://docs.npmjs.com/cli/v12/using-npm/config): `strict-allow-scripts`, `allow-git`, and `allow-remote`.
+- [GitHub: breaking changes in npm 12](https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/)
+- [Node.js release schedule](https://github.com/nodejs/Release)

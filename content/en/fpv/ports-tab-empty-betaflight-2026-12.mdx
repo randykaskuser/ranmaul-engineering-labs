@@ -1,0 +1,125 @@
+---
+title: "Ports Tab Empty After Betaflight 2026.12? Your Flight Controller Is Probably Fine"
+description: "Betaflight 2026.12 resets serial port settings to their defaults, and older apps show every port as unassigned. Here is how to check, restore, and bench-test your receiver, GPS, and VTX."
+locale: "en"
+domain: "fpv"
+slug: "ports-tab-empty-betaflight-2026-12"
+canonicalGroup: "fpv-betaflight-2026-12-ports-empty"
+publishedAt: "2027-01-01"
+updatedAt: "2027-01-01"
+tags: ["betaflight", "fpv", "flight-controller", "serial-ports", "troubleshooting"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/betaflight-2026-12-ports/thumbnail-en.png"
+coverAlt: "Illustration of a flight controller with a lit LED beside a settings screen with an empty table"
+---
+
+The flash worked. You plug in USB, open the Ports tab, and every port looks empty. The receiver does nothing, the GPS is gone, and the VTX cannot be configured. The natural first thought is that the flight controller (FC) is dead.
+
+Hold off on ordering a new one. Betaflight 2026.12 changed how the firmware stores port settings, so your old ones were not loaded. Two different causes look almost the same on screen, and you can check both without touching a soldering iron.
+
+This article is based on the official Betaflight 2026.12 release notes, not on a flash log from my own quad. Menu names and commands follow that document.
+
+## Why the ports look empty
+
+A UART is a serial connection on the FC, where the receiver, GPS, and VTX are wired. In older firmware you opened the Ports tab and gave each UART a job. In 2026.12 it works the other way round: each feature has its own port setting. The receiver uses `rx_uart`, the GPS uses `gps_uart`, and the VTX uses `vtx_uart`.
+
+That change causes two separate problems.
+
+**Cause one: the settings really did go back to default.** The storage format changed, so the new firmware does not load the values that 2026.6 saved. Serial ports are not the only thing affected. PID profiles, telemetry, and OSD element positions go back to default too.
+
+**Cause two: your app is too old.** An older Betaflight App does not understand the new port model, so it shows every port as unassigned. In this case the ports may already be correct, and only the display is wrong.
+
+The Ports tab also has a new role in the 2026.12 app. It is now an overview. If you are looking for a way to edit ports there and cannot find it, nothing is broken. Editing moved to other tabs.
+
+## Check first, change later
+
+Take all propellers off. Then do these three things in order.
+
+1. Open the web app at [app.betaflight.com](https://app.betaflight.com) and make sure it is version 2026.12. If the ports now look right, the old app was the only problem.
+2. Open the CLI tab, type `peripherals`, and press Enter. This new command lists each serial port and the features that claim it. A star marks the feature that has the port.
+3. Compare the list with the wiring on your quad. A receiver soldered to UART1 should appear on UART1.
+
+The output decides what you do next. If a feature does not appear on any port, its setting is gone and you need to restore it. If the feature is on the right port but the device stays silent, look at the wiring, the power, and the protocol instead.
+
+## If you have a backup from 2026.6
+
+The backup is the output of `diff all` from the CLI, or a backup file from the app, saved before you flashed.
+
+1. Open the `diff all` file in a text editor.
+2. Delete every line that starts with `set trust_mag`. That setting no longer exists in 2026.12.
+3. Paste the rest into the CLI. Make sure `save` is the last line.
+4. When the FC is back up, run `peripherals` again.
+
+Old-style `serial` lines are still accepted. The firmware converts them to the new settings and prints a deprecation warning. That warning is not an error.
+
+There is one important limit. These steps are for a backup from 2026.6. If you jumped from something older, such as 4.5, do not paste the whole backup. Some PID values changed meaning in 2026.6, for the reasons in my [Betaflight 2026.6 upgrade article](https://ranmaul.com/en/fpv/dont-fly-old-tune-betaflight-2026-6-upgrade). In that case, set the ports one by one as shown below.
+
+## If you have no backup
+
+You only need to know which device is soldered to which UART. Read the labels on the FC, or look at a photo from the build.
+
+Then set each port from the tab of its feature:
+
+| Device | Tab in the app | Name in the CLI |
+|---|---|---|
+| Serial receiver, such as ELRS | Receiver | `rx_uart` |
+| GPS | GPS | `gps_uart`, `gps_baud` |
+| VTX | VTX | `vtx_type`, `vtx_uart` |
+| OSD for DJI, HDZero, or Walksnail | OSD | `osd_uart` |
+| ESC telemetry | Motors | `esc_sensor_uart` |
+
+From the CLI, a GPS on UART3 looks like this:
+
+```bash
+set gps_uart = UART3
+set gps_baud = 115200
+save
+```
+
+Replace `UART3` and `115200` with the port and speed that your GPS uses.
+
+Two things that often confuse people:
+
+- **CRSF telemetry does not need its own port.** ELRS and Crossfire receivers that use the CRSF protocol send telemetry over the receiver port. Setting `rx_uart` is enough.
+- **A digital VTX follows the OSD port.** For DJI, HDZero, and Walksnail, set `osd_uart` and `vtx_type = MSP`. If you leave `vtx_uart` unset, the VTX uses the OSD port.
+
+A port change takes effect after the FC reboots. That is why the save button in the app changes to "Save and Reboot".
+
+## Prove each one on the bench
+
+A port that looks right on screen may still not work. Test every device with the propellers still off.
+
+- **Receiver:** open the Receiver tab and move each stick. The matching channel bar should move.
+- **GPS:** confirm that the GPS is detected, then take the quad outside and wait for the satellite count to rise.
+- **VTX:** change the channel from the app and see if the picture in your goggles follows. Fit the antenna first, and do not leave the VTX running for long without airflow.
+- **Failsafe:** turn the radio off and confirm that the FC detects the lost signal.
+
+Then check the other settings that went back to default: PIDs and OSD element positions. If the battery voltage is missing from your OSD, you want to find out now and not in the air.
+
+## If your quad has a compass
+
+`trust_mag` is removed in 2026.12. A compass that is enabled and calibrated is now used right away. If you had turned `trust_mag` off on purpose because the compass caused trouble, that compass becomes active again after the upgrade.
+
+To keep it out of use, run this:
+
+```bash
+set mag_hardware = NONE
+save
+```
+
+GPS Rescue changed in this version too. Test it in an open area with the default settings first. Do not start with a return speed above 15 m/s, because the release notes ask for a test flight before you go that high.
+
+## When to suspect the FC
+
+Suspect the hardware once three things are true: the app is version 2026.12, `peripherals` shows the feature on the right port, and the device still does not respond. Go from cheapest to most expensive: check the wires and solder joints, check that the device has power, then move the device to another UART. If it works there, the problem is most likely the first UART and not the whole FC.
+
+## Before your next flash
+
+Save two things: the output of `diff all`, and a note of which device is on which UART. The UART note stays useful even if the settings format changes again, because your wiring does not change with it.
+
+## References
+
+- [Betaflight 2026.12 Release Notes](https://betaflight.com/docs/wiki/release/Betaflight-2026-12-Release-Notes): the settings that go back to default, the new port model, `peripherals`, and `trust_mag`.
+- [Betaflight 2026.12.2 on GitHub](https://github.com/betaflight/betaflight/releases/tag/2026.12.2): the fix release from 10 December 2026.
+- [Don't Fly Your Old Tune: the Betaflight 2026.6 upgrade](https://ranmaul.com/en/fpv/dont-fly-old-tune-betaflight-2026-6-upgrade): why PIDs from an older version are not safe to reuse.

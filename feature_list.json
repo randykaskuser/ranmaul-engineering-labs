@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "25",
+    "current_feature_id": "30",
     "last_updated": "2027-01-01",
     "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (PR #108). www.ranmaul.com redirects to ranmaul.com (301 rule in Cloudflare).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Randy: add the deploy hook secret CF_DEPLOY_HOOK_URL (docs/agent/workflows/publish-mdx-article.md), before the first scheduled article. Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the nine ideas (npm run bank -- next). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "On 2027-01-02, check that the three articles of that day went live without a merge (the deploy hook secret is set and was tested on 2027-01-01). Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the 21 ideas for 1 to 7 January (npm run bank -- list) and supply the facts in ownerInput. All 21 articles for 1 to 7 January are written and have covers. Shortly before each date, read the version lists and the rules again (DJI goggles mods, ExpressLRS, DroneDeploy, KKP). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
@@ -182,7 +182,42 @@
       "title": "Scheduled publishing by publishedAt",
       "status": "completed",
       "reason": "Randy wants to merge articles early and let each one go live on its date. The build leaves out future articles. A GitHub workflow starts a Cloudflare build when an article is due. Design: docs/planning/2027-01-01-scheduled-publishing.md.",
-      "verification": "10 unit tests pass. Real builds with two test articles dated 2027-01-11: hidden now and at 23:59 WIB the day before, live at 00:00 WIB, shown in a preview build. With the filter removed, the smoke check fails. schedule:check finds all published articles in the live sitemap. Not tested: a real deploy hook and the scheduled run (the secret does not exist yet), Windows."
+      "verification": "10 unit tests pass. Real builds with two test articles dated 2027-01-11: hidden now and at 23:59 WIB the day before, live at 00:00 WIB, shown in a preview build. With the filter removed, the smoke check fails. schedule:check finds all published articles in the live sitemap. The workflow was run by hand on GitHub: the first run failed with 403 from ranmaul.com, so the script now reads website-elabs.pages.dev. Not tested: a real deploy hook and a scheduled run (the secret does not exist yet), Windows."
+    },
+    {
+      "id": "26",
+      "title": "Seven-day article plan: 21 ideas for 11 to 17 January 2027",
+      "status": "completed",
+      "reason": "Randy wants three articles a day for seven days, one for each niche. Twelve researched ideas were added and all 21 ideas got a date. No article was written.",
+      "verification": "bank check OK (21 ideas), 12 bank tests pass, each day has one drone, one fish and one tech idea. Key claims were checked in the official regulation PDFs and the product docs. Not verified: the points that each idea lists under unverified."
+    },
+    {
+      "id": "27",
+      "title": "Articles for 11 January 2027: Betaflight ports, ChatGPT Desktop privacy, superworms",
+      "status": "completed",
+      "reason": "First day of the seven-day plan. Three articles in Indonesian and English, scheduled with publishedAt 2027-01-11. Covers are not made yet.",
+      "verification": "./init.sh exits 0 and the six pages are not in out/. A build with SHOW_SCHEDULED=1 contains the six pages and passes the smoke check. Claims were reread in the release notes, the Mooth report, the ministry page and the study abstracts. The Git commands were run in a test repo. Not verified: a flash of Betaflight 2026.12 on a real flight controller."
+    },
+    {
+      "id": "28",
+      "title": "Articles for 12 to 17 January 2027: 18 articles in Indonesian and English",
+      "status": "completed",
+      "reason": "Days two to seven of the seven-day plan. Six drone, six fish and six tech or QA articles, each in both languages (36 files), scheduled with publishedAt. Covers are not made yet. Wrong lines in the bank were corrected after the sources were read again.",
+      "verification": "./init.sh exits 0 and the 36 pages are not in out/. A build with SHOW_SCHEDULED=1 contains them and passes the smoke check. All 36 pages were opened at 390 and 1440 px: no sideways scroll. Every outside link was requested: all answer except the DroneDeploy list, which blocks bots. The npm 12, .env, Playwright and Stryker results were run in demo projects. Not verified: hardware steps for drones, the OpenCode move, and how officials apply the fish and drone rules."
+    },
+    {
+      "id": "29",
+      "title": "Covers for the 21 articles of 11 to 17 January 2027",
+      "status": "completed",
+      "reason": "42 covers (Indonesian and English) made by Randy's Muse agent, uploaded to R2 and linked with coverImage and coverAlt. In six covers the small line hid letter tails of the headline. They were repaired and use a -v2 file name (channa-marulius-ban-list ID, filter-media-order ID, channa-maru-dark-colour ID, white-spot-comes-back ID and EN, arowana-super-red-permit EN).",
+      "verification": "All 84 files on R2 match the local bytes, and npm run images:check loads all hosted files. ./init.sh exits 0. A build with SHOW_SCHEDULED=1 passes the smoke check and all 42 pages contain their cover. Two articles were opened at 390 and 1440 px."
+    },
+    {
+      "id": "30",
+      "title": "Start the seven-day article schedule on 1 January 2027",
+      "status": "completed",
+      "reason": "Randy asked on 2027-01-01 to start that day. publishedAt, updatedAt and the planned dates of the 21 articles moved ten days earlier: 11 to 17 January became 1 to 7 January. The older entries keep the old dates.",
+      "verification": "./init.sh exits 0. The build shows exactly the three articles of 1 January (six pages) and hides the other 36 pages. The bank check passes."
     }
   ]
 }

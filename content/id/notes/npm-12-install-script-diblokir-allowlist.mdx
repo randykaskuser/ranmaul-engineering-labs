@@ -1,0 +1,129 @@
+---
+title: "Install di npm 12 Sukses, tapi Build-nya Rusak? Cek Script yang Diblokir"
+description: "npm 12 tidak lagi menjalankan install script milik dependency secara otomatis, dan install-nya tetap dilaporkan sukses. Ini cara membaca peringatannya, membuat allowlist, dan menguji perubahan ini sebelum CI-mu kena."
+locale: "id"
+domain: "notes"
+slug: "npm-12-install-script-diblokir-allowlist"
+canonicalGroup: "notes-npm-12-install-scripts-allowlist"
+publishedAt: "2027-01-02"
+updatedAt: "2027-01-02"
+tags: ["npm", "nodejs", "supply-chain", "ci", "engineering-workflow"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/npm-12-blocked-scripts/thumbnail-id.png"
+coverAlt: "Ilustrasi kartu INSTALL yang sukses, paket yang tertahan gerbang terkunci, dan kartu BUILD yang retak"
+---
+
+`npm install` selesai tanpa error. Beberapa menit kemudian build-nya gagal karena ada file yang tidak ditemukan. Kamu memeriksa kode, versi Node, dan cache, karena install-nya tadi jelas-jelas sukses.
+
+Kalau kamu baru pindah ke npm 12, lihat lagi bagian akhir output install tadi. Kemungkinan ada paket yang script-nya diblokir. npm memberi tahu lewat peringatan, lalu tetap selesai dengan status sukses.
+
+## Apa yang berubah
+
+Sebagian paket menjalankan script saat dipasang, misalnya `postinstall`. Script itu bisa mengunduh binary, meng-compile modul, atau menyiapkan file. Sejak dulu npm menjalankannya otomatis, dengan akses yang sama seperti akunmu.
+
+Itu praktis, dan juga menjadi jalan masuk yang disukai malware. Satu paket yang disusupi cukup menunggu kamu mengetik `npm install`.
+
+Mulai npm 12, script milik dependency tidak berjalan kecuali kamu mengizinkannya. Script di project-mu sendiri tidak termasuk, jadi `npm run build` tetap berjalan seperti biasa.
+
+Dependency dari Git dan dari URL luar juga diblokir secara default. Jadi kalau `package.json`-mu mengambil paket langsung dari sebuah repo Git, masalahnya ada di aturan lain, yaitu `allow-git`.
+
+## Seperti apa peringatannya
+
+Saya mencobanya dengan npm 12.2.3 di project kosong yang memakai dua paket, `esbuild` dan `core-js`:
+
+```text
+added 3 packages in 3s
+npm warn install-scripts 2 packages had install scripts blocked
+because they are not covered by allowScripts:
+npm warn install-scripts   core-js@3.40.0 (postinstall: ...)
+npm warn install-scripts   esbuild@0.28.1 (postinstall: node install.js)
+```
+
+Exit code-nya 0. Hasil `npm ci` juga sama: ada peringatan, tetapi statusnya sukses. Karena itu pipeline CI tetap hijau di langkah install, lalu gagal di langkah yang tidak berhubungan.
+
+Tidak semua script yang diblokir membuat sesuatu rusak. Ada paket yang script-nya hanya menampilkan pesan. Ada juga paket yang tidak lengkap tanpa script itu.
+
+## Buat daftar izinnya
+
+Lihat dulu paket apa saja yang menunggu keputusan:
+
+```bash
+npm install-scripts ls
+```
+
+Untuk setiap paket, tanyakan satu hal: apakah project ini benar-benar membutuhkan script itu? Kalau ya, izinkan:
+
+```bash
+npm install-scripts approve esbuild
+```
+
+Kalau tidak, tolak secara jelas supaya peringatannya tidak muncul terus:
+
+```bash
+npm install-scripts deny core-js
+```
+
+Dua perintah itu menulis ke `package.json`:
+
+```json
+{
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "core-js": false
+  }
+}
+```
+
+Perhatikan perbedaannya. Izin ditulis bersama nomor versinya, sedangkan penolakan berlaku untuk semua versi. Saat `esbuild` naik versi, kamu harus menyetujuinya lagi. Itu disengaja, karena script di versi baru bisa berbeda.
+
+Memberi izin tidak langsung menjalankan script-nya. Jalankan ini setelahnya:
+
+```bash
+npm rebuild
+```
+
+Di dokumentasi kamu mungkin juga melihat `npm approve-scripts` dan `npm deny-scripts`. Itu nama lain untuk perintah yang sama.
+
+## Jadikan peringatan sebagai kegagalan di CI
+
+Peringatan di log CI jarang dibaca. Tambahkan baris ini ke `.npmrc` di repo:
+
+```ini
+strict-allow-scripts=true
+```
+
+Dengan pengaturan ini, paket yang belum kamu putuskan membuat install gagal dengan kode `ESTRICTALLOWSCRIPTS`, lengkap dengan nama paketnya. Paket yang sudah kamu tolak tidak membuatnya gagal.
+
+Efeknya bagus untuk review. Kalau sebuah pull request menambahkan paket yang membawa install script, perubahan di `allowScripts` ikut terlihat di diff. Ini berlaku juga untuk paket yang ditambahkan oleh coding agent.
+
+## Uji sebelum terpaksa
+
+Kamu belum tentu memakai npm 12 hari ini. Node 24 dan 26 masih membawa npm 11, dan Node 22 membawa npm 10. Versi alpha Node 27 sudah membawa npm 12. Rilis stabilnya dijadwalkan pada 22 April 2027, tetapi saya belum menemukan pernyataan resmi tentang versi npm di dalamnya.
+
+Coba lebih awal di satu branch:
+
+1. Kalau npm-mu 11.16 atau lebih baru, jalankan `npm approve-scripts --allow-scripts-pending`. Perintah ini hanya menampilkan daftar dan tidak mengubah apa pun.
+2. Putuskan setiap paket: izinkan atau tolak.
+3. Pakai npm 12 di branch itu, hapus `node_modules`, lalu jalankan `npm ci`.
+4. Jalankan build dan semua tes. Install yang sukses belum membuktikan apa pun.
+
+Jangan menyelesaikan semuanya dengan `npm install-scripts approve --all`. Perintah itu mengizinkan semua script sekaligus, termasuk yang belum pernah kamu baca.
+
+## Apa yang tidak dilindungi
+
+Allowlist ini hanya mengatur script saat install. Kode di dalam paket tetap berjalan saat kamu meng-import paket itu, saat tes, dan saat build. Paket jahat tanpa install script tetap berbahaya.
+
+Jadi anggap ini sebagai satu pintu yang sekarang terkunci. Kamu masih perlu memeriksa paket baru dan menyimpan secret asli di luar folder project.
+
+## Intinya
+
+Kalau build rusak setelah naik ke npm 12, mulai dari `npm install-scripts ls` sebelum membongkar yang lain. Setelah itu simpan keputusannya di `package.json`, dan buat CI gagal dengan jelas saat ada paket yang belum diputuskan.
+
+## Referensi
+
+- [Rilis npm 12.0.0](https://github.com/npm/cli/releases/tag/v12.0.0)
+- [npm docs: install-scripts](https://docs.npmjs.com/cli/v12/commands/npm-install-scripts): `ls`, `approve`, `deny`, dan `prune`.
+- [npm docs: config](https://docs.npmjs.com/cli/v12/using-npm/config): `strict-allow-scripts`, `allow-git`, dan `allow-remote`.
+- [GitHub: breaking changes di npm 12](https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/)
+- [Jadwal rilis Node.js](https://github.com/nodejs/Release)

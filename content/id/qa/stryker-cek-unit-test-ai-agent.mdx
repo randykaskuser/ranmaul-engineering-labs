@@ -1,0 +1,151 @@
+---
+title: "Unit Test-mu Ditulis AI Agent? Pakai Stryker untuk Melihat Bug yang Lolos"
+description: "Coverage 100% tidak berarti tes akan gagal saat kodenya rusak. Stryker merusak kode dengan sengaja dan menunjukkan perubahan mana yang tidak disadari tes, lengkap dengan contoh dari skor 57% ke 100%."
+locale: "id"
+domain: "qa"
+slug: "stryker-cek-unit-test-ai-agent"
+canonicalGroup: "qa-stryker-check-agent-written-tests"
+publishedAt: "2027-01-07"
+updatedAt: "2027-01-07"
+tags: ["mutation-testing", "stryker", "unit-testing", "ai-coding-agents", "test-quality"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/stryker-agent-tests/thumbnail-id.png"
+coverAlt: "Ilustrasi deretan kartu test hijau dengan satu bug lewat di celahnya, di bawah kaca pembesar"
+---
+
+Kamu meminta agent menulis unit test untuk fungsi ongkos kirim. Semenit kemudian ada tiga tes, semuanya hijau, dan setiap baris kode tersentuh. Pull request-nya terlihat siap.
+
+Lalu seseorang mengubah `>=` menjadi `>`, dan pelanggan yang belanja tepat Rp200.000 tidak lagi mendapat ongkir gratis. Ketiga tes tetap hijau.
+
+Coverage memberi tahu bahwa sebuah baris dijalankan. Coverage tidak memberi tahu apakah ada tes yang akan sadar kalau baris itu rusak. Untuk pertanyaan kedua, kamu perlu merusak kodenya.
+
+## Apa itu mutation testing
+
+Di artikel [Sengaja Rusak Tesmu Sebelum Memercayainya](https://ranmaul.com/id/qa/sengaja-rusak-tes-sebelum-percaya), caranya manual: ubah satu hal, jalankan tes, dan harapkan merah. Mutation testing melakukan hal yang sama secara otomatis, puluhan atau ratusan kali.
+
+Setiap perubahan kecil disebut *mutant*. Contohnya `>=` menjadi `>`, atau sebuah kondisi menjadi selalu `true`. Setelah setiap perubahan, tesnya dijalankan lagi. Ada dua hasil yang paling penting:
+
+- **Killed:** minimal satu tes gagal. Tesmu menyadari kerusakan itu.
+- **Survived:** semua tes lolos padahal kodenya sudah berubah. Di sinilah celahnya.
+
+Stryker adalah alat untuk melakukan ini di JavaScript dan TypeScript.
+
+## Contoh: tiga tes hijau dengan celah
+
+Ini fungsinya:
+
+```js
+export function shippingCost(total, isMember) {
+  if (total >= 200000) return 0;
+  if (isMember) return 10000;
+  return 20000;
+}
+```
+
+Dan ini tiga tes yang sengaja saya tulis dengan gaya yang sering muncul pada tes buatan agent:
+
+```js
+test('free shipping for a large order', () => {
+  expect(shippingCost(500000, false)).toBe(0);
+});
+
+test('member pays less', () => {
+  expect(shippingCost(50000, true)).toBeLessThan(20000);
+});
+
+test('regular customer pays shipping', () => {
+  expect(shippingCost(50000, false)).toBeDefined();
+});
+```
+
+Semua baris dijalankan dan semua tes lolos. Nama tesnya juga meyakinkan. Namun, tes ketiga hanya memeriksa bahwa fungsinya mengembalikan sesuatu. Nilai apa pun selain `undefined` akan lolos.
+
+## Jalankan Stryker di satu file
+
+Di project sungguhan, mulai dari perintah ini. Stryker akan menanyakan test runner yang kamu pakai:
+
+```bash
+npm init stryker@latest
+```
+
+Lalu batasi ke satu file yang penting. Konfigurasi demo saya memakai Vitest:
+
+```json
+{
+  "testRunner": "vitest",
+  "mutate": ["src/shipping.js"],
+  "reporters": ["clear-text", "html"]
+}
+```
+
+```bash
+npx stryker run
+```
+
+Pada demo ini, Stryker 10.3 membuat 7 mutant. Empat killed dan tiga survived. Skornya 57,14%, dari tes yang semuanya hijau.
+
+## Baca mutant yang lolos
+
+Angkanya tidak terlalu penting. Yang berguna adalah daftar mutant yang survived:
+
+| Perubahan | Kenapa tidak ada tes yang gagal |
+|---|---|
+| `total >= 200000` menjadi `total > 200000` | Tidak ada tes di angka tepat 200.000 |
+| `total >= 200000` menjadi `true` | Semua orang dapat ongkir gratis, dan tetap lolos |
+| `isMember` menjadi `true` | Semua orang membayar harga member, dan tetap lolos |
+
+Baris kedua adalah bug yang mahal: semua pesanan gratis ongkir. Tesnya tetap hijau karena 0 lebih kecil dari 20.000, dan 0 juga bukan `undefined`.
+
+Setiap baris bisa langsung diubah menjadi kalimat tes. Itu lebih berguna daripada permintaan "tolong tambah coverage".
+
+## Perbaiki tesnya, bukan skornya
+
+Dua tes ini menggantikan tiga tes sebelumnya:
+
+```js
+test('free shipping starts at exactly 200000', () => {
+  expect(shippingCost(200000, false)).toBe(0);
+  expect(shippingCost(199999, false)).toBe(20000);
+});
+
+test('member pays 10000', () => {
+  expect(shippingCost(50000, true)).toBe(10000);
+});
+```
+
+Hasilnya 7 dari 7 mutant killed. Jumlah tesnya berkurang, tetapi yang diperiksa lebih banyak. Perbedaannya ada di dua hal: nilai yang pasti, dan angka tepat di batasnya.
+
+## Cara memintanya ke agent
+
+Jangan meminta agent menaikkan skor. Agent bisa memenuhi target itu dengan tes yang menyalin perilaku kode saat ini, termasuk bug-nya. Beri daftar mutant dan aturannya:
+
+```text
+Mutant berikut lolos di src/shipping.js: [tempel daftarnya].
+Untuk setiap mutant, jelaskan aturan bisnis yang tidak diuji.
+Tambahkan satu assertion dengan nilai pasti untuk aturan itu.
+Jangan mengubah src/shipping.js.
+Kalau aturannya tidak jelas, tanyakan. Jangan menebak dari kodenya.
+```
+
+Baris terakhir yang paling penting. Apakah ongkir gratis dimulai tepat di 200.000 atau di atasnya? Kode tidak bisa menjawab itu. Pemilik produknya yang bisa.
+
+## Batasnya
+
+- **Waktunya bisa lama.** Tes dijalankan berkali-kali. Demo ini selesai dalam hitungan detik karena hanya ada satu file kecil. Di project besar, mulai dari satu file yang berisi aturan penting.
+- **Mode incremental punya celah.** `npx stryker run --incremental` memakai lagi hasil sebelumnya. Dokumentasinya menyebut bahwa mode ini tidak menyadari perubahan di luar file kode dan tes, misalnya versi dependency. Jalankan versi penuh secara berkala.
+- **Sebagian mutant tidak bisa dibunuh.** Ada perubahan yang menghasilkan perilaku yang sama persis. Jadi 100% bukan target yang masuk akal untuk semua file.
+- **Ini untuk unit test.** Menjalankan tes browser ratusan kali terlalu lambat. Untuk tes end-to-end, merusak satu hal dengan tangan masih lebih praktis.
+
+## Kesimpulan
+
+Tes buatan agent biasanya rapi, dan justru itu yang membuatnya mudah disetujui. Stryker memberi pertanyaan yang lebih jujur: kalau kode ini rusak, apakah ada yang sadar?
+
+Pilih satu file yang menghitung uang, izin, atau batas. Jalankan Stryker hanya di file itu, lalu baca tiga mutant pertama yang lolos.
+
+## Referensi
+
+- [StrykerJS: Getting started](https://stryker-mutator.io/docs/stryker-js/getting-started/)
+- [Stryker: Mutant states and metrics](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/): arti killed, survived, dan cara menghitung skor.
+- [StrykerJS: Incremental mode](https://stryker-mutator.io/docs/stryker-js/incremental/): cara kerja dan batasnya.
+- [Sengaja Rusak Tesmu Sebelum Memercayainya](https://ranmaul.com/id/qa/sengaja-rusak-tes-sebelum-percaya): versi manual untuk tes end-to-end.

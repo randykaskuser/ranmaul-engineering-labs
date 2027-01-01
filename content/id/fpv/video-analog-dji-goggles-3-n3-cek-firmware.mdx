@@ -1,0 +1,101 @@
+---
+title: "Mau Pakai Video Analog di DJI Goggles 3 atau N3? Cek Firmware Sebelum Update"
+description: "Mod komunitas membuat DJI Goggles 3 dan N3 bisa menerima video analog tanpa receiver tambahan. Setiap mod hanya cocok dengan firmware tertentu. Ini tabel kecocokannya, risikonya, dan urutan memeriksanya."
+locale: "id"
+domain: "fpv"
+slug: "video-analog-dji-goggles-3-n3-cek-firmware"
+canonicalGroup: "fpv-analog-on-dji-goggles-check-firmware"
+publishedAt: "2027-01-03"
+updatedAt: "2027-01-03"
+tags: ["dji-goggles", "analog", "firmware", "tiny-whoop", "fpv"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/dji-goggles-analog-firmware/thumbnail-id.png"
+coverAlt: "Ilustrasi goggles dengan gambar analog di satu lensa, di samping ikon update yang dijeda"
+---
+
+Kamu punya DJI Goggles 3 dan ingin mencoba whoop analog yang murah. Ada kabar bagus: sekarang goggles-nya bisa menerima video analog tanpa receiver tambahan, lewat mod buatan komunitas.
+
+Lalu muncul notifikasi update dari DJI. Kamu menekan Update, karena biasanya itu hal yang benar.
+
+Kali ini, tahan dulu. Mod-mod itu hanya bekerja di versi firmware tertentu. Satu update rutin bisa membuat goggles-mu tidak lagi didukung.
+
+Artikel ini adalah panduan kecocokan dari halaman pembuat mod, bukan hasil uji di goggles saya. Datanya saya baca pada 1 Januari 2027, dan daftar seperti ini bisa berubah dalam hitungan hari.
+
+## Yang membuat ini membingungkan
+
+DJI merilis firmware baru pada 24 Desember 2026: versi 01.00.1700 untuk Goggles 3 dan 01.00.1500 untuk N3. Catatan rilisnya hanya menyebut perbaikan masalah yang sudah diketahui, tanpa penjelasan soal mod.
+
+Beberapa hari setelahnya, para pembuat mod merilis versi mereka sendiri. Hasilnya tidak sama untuk kedua goggles:
+
+| Mod | Goggles 3 | Goggles N3 |
+|---|---|---|
+| Tinkerglass | 01.00.1600 | 01.00.0900, atau 01.00.1500 yang dukungannya masih baru |
+| OpenN3Display | Tidak didukung | Hanya 01.00.0900 |
+
+Dua kesimpulan penting dari tabel itu:
+
+- **Goggles 3 di 01.00.1700 belum didukung Tinkerglass.** Kalau kamu masih di 01.00.1600, jangan update dulu.
+- **N3 punya dua jalur.** Tinkerglass sudah menambahkan 01.00.1500. OpenN3Display tetap meminta 01.00.0900, dan pembuatnya menulis bahwa versi 01.00.1000 ke atas menutup akses yang dibutuhkan aplikasinya.
+
+Jadi jawaban "boleh update atau tidak" bergantung pada goggles dan mod yang kamu pilih.
+
+## Urutan memeriksanya
+
+1. **Catat versi firmware-mu sekarang.** Buka menu About di goggles, lalu foto layarnya.
+2. **Pilih mod-nya dulu.** Lihat goggles yang didukung dan komputer yang dibutuhkan.
+3. **Buka halaman mod itu hari ini.** Cocokkan nomor versinya satu per satu. Jangan memakai tabel dari video lama, dan jangan hanya memakai tabel di atas.
+4. **Baca bagian keselamatannya.** Kalau kamu tidak siap dengan risikonya, berhenti di sini.
+5. **Baru putuskan soal update.** Selama belum yakin, biarkan goggles di versi sekarang.
+
+Hati-hati dengan DJI Fly. Menurut laporan pengguna di halaman Tinkerglass, aplikasi itu memasang versi terbaru. Jadi ia tidak cocok kalau kamu mengejar versi tertentu.
+
+## Cara pasangnya berbeda
+
+- **Tinkerglass** dipasang dari browser Chrome atau Edge, lewat kabel USB. Periksa bahwa modul analog-nya terpilih, karena tidak selalu aktif dari awal.
+- **OpenN3Display** memakai aplikasi di Windows 10 atau 11. Baterai goggles minimal 40 persen.
+
+Untuk keduanya, pakai kabel yang bisa mengirim data, isi baterai sampai penuh, dan jangan menggerakkan kabelnya saat proses berjalan.
+
+## Risiko yang ditulis pembuatnya sendiri
+
+Halaman keselamatan Tinkerglass jujur soal ini. Goggles DJI tidak punya partisi pemulihan, dan mereka tidak mengetahui cara untuk mem-flash ulang goggles yang rusak. Kalau prosesnya gagal di saat yang salah, goggles-nya bisa mati total.
+
+Oscar Liang, penulis FPV yang menguji banyak perangkat, menambahkan soal garansi: kerusakan akibat modifikasi tidak resmi tidak ditanggung DJI. Saya tidak menemukan informasi tentang sikap penjual resmi di Indonesia, jadi tanyakan kalau garansimu masih berlaku.
+
+Jangan juga mengandalkan downgrade. Ada laporan bahwa DJI Assistant 2 masih menawarkan 01.00.1600 untuk Goggles 3. Oscar Liang menyarankan untuk tidak bergantung pada cara itu, dan catatan rilis DJI tidak menjanjikannya.
+
+## Jangan membandingkan angka latensi sembarangan
+
+Kamu akan melihat angka seperti 12 ms untuk satu mod dan 29 ms untuk mod lain. Itu bukan berarti yang pertama dua kali lebih cepat.
+
+Angka pertama mengukur waktu sampai piksel pertama muncul. Angka kedua mengukur dari gerakan di depan kamera sampai terlihat di layar. Karena yang diukur berbeda, keduanya tidak bisa dibandingkan.
+
+Kalau latensi penting untukmu, cari satu penguji yang mengukur semua mod dengan cara yang sama.
+
+## Kapan mod ini tidak masuk akal
+
+Mod ini menarik kalau kamu sudah punya goggles DJI dan ingin mencoba analog sesekali. Ada tiga keadaan ketika pilihan lain lebih baik:
+
+- **Ini satu-satunya goggles-mu dan kamu memakainya untuk pekerjaan.** Risikonya tidak sebanding.
+- **Kamu akan sering terbang analog.** Goggles analog terpisah lebih sederhana, dan tidak bergantung pada update DJI.
+- **Kamu tidak nyaman kehilangan garansi.** Itu alasan yang cukup.
+
+Goggles box analog untuk pemula juga memberi cadangan yang bisa dipakai teman untuk menonton.
+
+Kalau kamu masih memilih sistem video, baca juga [perbandingan DJI O4 Wide, Pro, dan Lite](https://ranmaul.com/id/fpv/dji-o4-wide-vs-pro-vs-lite-air-unit-mana-dibeli).
+
+## Intinya
+
+Cocokkan tiga hal sebelum menekan tombol apa pun: goggles-nya, versi firmware-nya, dan mod-nya. Kalau satu saja tidak cocok, tunggu.
+
+Sekarang juga, buka menu About dan foto nomor versinya. Foto itu akan berguna apa pun keputusanmu nanti.
+
+## Referensi
+
+- [Tinkerglass: modul analog](https://github.com/tinkerglass-org/tinkerglass-mod-analog) dan [halaman keselamatannya](https://github.com/tinkerglass-org/tinkerglass/blob/main/docs/safety.md)
+- [OpenN3Display](https://github.com/nitinbngowda/OpenN3Display)
+- [Oscar Liang: mod untuk DJI goggles](https://oscarliang.com/dji-goggles-mods/)
+- [DJI Goggles 3: unduhan dan catatan rilis](https://www.dji.com/global/goggles-3/downloads)
+- [DJI Goggles N3: unduhan dan catatan rilis](https://www.dji.com/global/goggles-n3/downloads)
+- [DroneXL: uji latensi di Goggles 3](https://dronexl.co/2026/12/25/bardwell-visor-vs-tinkerglass-dji-goggles-3-analog-shootout/)

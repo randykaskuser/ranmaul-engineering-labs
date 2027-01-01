@@ -1,0 +1,125 @@
+---
+title: "Browser Crash Boleh Di-retry, Assertion Gagal Jangan: Retry Bersyarat di Playwright 1.66"
+description: "Playwright 1.66 bisa memilih jumlah retry dari pesan error-nya. Ini cara memberi kesempatan kedua hanya untuk gangguan infrastruktur, dengan hasil demo dan tiga jebakan yang mudah terlewat."
+locale: "id"
+domain: "qa"
+slug: "retry-bersyarat-playwright-166"
+canonicalGroup: "qa-playwright-166-conditional-retries"
+publishedAt: "2027-01-04"
+updatedAt: "2027-01-04"
+tags: ["playwright", "retries", "flaky-tests", "ci", "test-automation"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/playwright-166-conditional-retries/thumbnail-id.png"
+coverAlt: "Dua kartu: browser crash boleh retry, assertion gagal tidak boleh retry"
+---
+
+Di CI, dua tes gagal pada malam yang sama. Yang pertama gagal karena koneksi ke server tes terputus. Yang kedua gagal karena total belanja seharusnya 100, tetapi aplikasinya menampilkan 90.
+
+Dengan `retries: 2`, keduanya mendapat perlakuan yang sama: coba lagi, maksimal dua kali. Untuk koneksi yang terputus, itu masuk akal. Untuk total belanja yang salah, kamu baru saja memberi bug dua kesempatan tambahan untuk lolos.
+
+Sampai versi 1.65, `retries` hanya menerima satu angka. Playwright 1.66, yang rilis pada 10 Desember 2026, bisa melihat pesan error-nya dulu sebelum memutuskan.
+
+## Dua jenis kegagalan, dua jawaban
+
+Sebelum menulis konfigurasi, pisahkan dulu pertanyaannya.
+
+- **Gangguan infrastruktur:** browser crash, koneksi terputus, atau proses worker mati. Tes belum sempat memeriksa produknya. Mencoba lagi wajar.
+- **Assertion gagal:** tes berhasil membaca halaman, lalu menemukan nilai yang salah. Tes sudah memberi jawaban. Mencoba lagi berarti meminta jawaban yang berbeda.
+
+Assertion juga bisa gagal karena tesnya tidak stabil. Namun, itu tetap masalah yang harus dibaca seseorang. Retry hanya membuatnya lebih mudah diabaikan.
+
+## Konfigurasinya
+
+Mulai 1.66, `retries` menerima daftar. Setiap entri punya `count`, yaitu jumlah retry maksimal, dan `condition`, yaitu regular expression yang dicocokkan dengan pesan error.
+
+```ts
+import { defineConfig } from '@playwright/test';
+
+export default defineConfig({
+  retries: [
+    {
+      count: 2,
+      condition: /Target crashed|worker process exited unexpectedly|ECONNRESET/,
+    },
+  ],
+});
+```
+
+Artinya: kalau error-nya cocok dengan salah satu teks itu, tes boleh diulang sampai dua kali. Kalau tidak cocok, tes langsung gagal.
+
+Jangan menyalin daftar teks itu mentah-mentah. Buka laporan CI beberapa minggu terakhir, kumpulkan pesan error yang benar-benar berasal dari infrastruktur, lalu masukkan hanya pesan itu.
+
+## Hasil demo
+
+Saya menjalankan konfigurasi serupa di Playwright 1.66.1 dengan empat tes kecil. Error koneksinya dibuat dengan sengaja, memakai teks `read ECONNRESET`.
+
+| Tes | Percobaan | Hasil akhir |
+|---|---|---|
+| Koneksi terputus sekali, lalu normal | 2 | Flaky |
+| Total salah: 90, seharusnya 100 | 1 | Gagal |
+| Koneksi terputus, lalu total salah | 2 | Gagal |
+| Tes melewati batas waktu | 1 | Gagal |
+
+Perhatikan baris ketiga. Percobaan pertama gagal karena koneksi, jadi tes diulang. Percobaan kedua gagal karena assertion, dan Playwright berhenti di situ walaupun jatah dua retry belum habis. Yang menentukan adalah error dari percobaan terakhir.
+
+Baris pertama juga penting. Tes yang lolos setelah diulang tetap dilaporkan sebagai flaky, bukan lolos biasa.
+
+## Tiga jebakan
+
+### 1. Entri tanpa `condition` berlaku untuk semua error
+
+```ts
+retries: [
+  { count: 2, condition: /ECONNRESET/ },
+  { count: 1 },
+],
+```
+
+Konfigurasi ini terlihat hati-hati, tetapi entri kedua tidak punya syarat. Di demo yang sama, tes dengan total salah kembali diulang satu kali. Kalau beberapa entri cocok, Playwright memakai `count` yang paling besar. Jadi hapus entri umum itu kalau kamu ingin assertion gagal langsung berhenti.
+
+### 2. `--retries` di command line mengganti seluruh aturan
+
+Banyak pipeline menjalankan `npx playwright test --retries=2`. Saat flag itu dipakai di demo, aturan bersyaratnya tidak berlaku lagi. Tes dengan total salah berjalan tiga kali.
+
+Jadi sebelum mengandalkan konfigurasi baru, cari `--retries` di file CI dan di script `package.json`, lalu hapus.
+
+### 3. Timeout terlalu umum untuk dijadikan syarat
+
+Menambahkan `/Test timeout/` ke daftar terasa wajar, karena server tes memang kadang lambat. Masalahnya, tombol yang tidak pernah aktif karena bug juga berakhir sebagai timeout. Pesan error-nya sama, dan regular expression tidak bisa membedakannya.
+
+Biarkan timeout gagal pada percobaan pertama. Kalau satu server memang lambat, perbaiki dari sisi server atau dari langkah yang menunggunya.
+
+## Kapan retry-nya dijalankan
+
+`retryStrategy` mengatur waktu retry, bukan syaratnya. Ada tiga pilihan:
+
+- **`immediate`:** diulang begitu ada worker yang kosong. Ini nilai bawaan.
+- **`deferred`:** diulang setelah tes yang belum sempat berjalan. Retry tetap bisa berjalan paralel.
+- **`isolated`:** diulang paling akhir, satu per satu, dalam satu worker.
+
+Untuk gangguan yang muncul saat mesin CI sibuk, `isolated` memberi informasi paling jelas, tetapi waktunya paling lama. Alasannya ada di [artikel tentang retry yang lolos](https://ranmaul.com/id/qa/lolos-retry-bukan-lolos-playwright).
+
+## Jangan hilangkan jejaknya
+
+Kebijakan ini mengurangi retry yang salah sasaran. Ia tidak memperbaiki infrastrukturnya. Kalau jumlah tes flaky naik setiap minggu, ada mesin atau layanan yang perlu dilihat.
+
+1. Hitung tes flaky di setiap run, dan simpan angkanya.
+2. Tentukan batas. Misalnya, lebih dari tiga tes flaky dalam satu run harus diselidiki.
+3. Kalau daftarnya sudah bersih, nyalakan `failOnFlakyTests` untuk pull request.
+
+## Sebelum upgrade
+
+Versi 1.66 juga membawa beberapa breaking change yang tidak berhubungan dengan retry. Baca bagian itu di release notes, lakukan upgrade di satu pull request, dan ubah kebijakan retry di pull request lain. Kalau ada tes yang tiba-tiba gagal, kamu tahu perubahan mana penyebabnya.
+
+## Kesimpulan
+
+Retry berguna saat tes tidak sempat memeriksa produk. Kalau tes sudah memeriksa dan jawabannya salah, mengulanginya hanya menunda kabar buruk.
+
+Langkah pertamanya: cari satu angka `retries` di konfigurasimu, lalu tanyakan error apa saja yang pantas mendapatkannya.
+
+## Referensi
+
+- [Playwright: Test retries](https://playwright.dev/docs/test-retries): aturan `count`, `condition`, dan `retryStrategy`.
+- [Playwright 1.66.0 di GitHub](https://github.com/microsoft/playwright/releases/tag/v1.66.0): fitur baru dan breaking change.
+- [Lolos di Retry Bukan Berarti Lolos](https://ranmaul.com/id/qa/lolos-retry-bukan-lolos-playwright): isolated retries, trace, dan `failOnFlakyTests`.

@@ -1,0 +1,119 @@
+---
+title: "Pindah dari Claude Code ke OpenCode: Apa yang Ikut, Apa yang Harus Diatur Ulang"
+description: "Instruksi dan skill sebagian besar ikut pindah. Aturan izin, hook, subagent, dan server MCP tidak. Ini checklist pindah dari dokumentasi resmi kedua alat, dimulai dari bagian yang paling berisiko."
+locale: "id"
+domain: "notes"
+slug: "pindah-claude-code-ke-opencode-checklist"
+canonicalGroup: "notes-claude-code-to-opencode-checklist"
+publishedAt: "2027-01-05"
+updatedAt: "2027-01-05"
+tags: ["opencode", "claude-code", "ai-coding-agents", "developer-tools", "engineering-workflow"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/claude-code-to-opencode/thumbnail-id.png"
+coverAlt: "Ilustrasi dua jendela terminal: satu dokumen menyeberang, ikon perisai tertinggal"
+---
+
+Kamu membuka OpenCode di repo yang selama ini dikerjakan dengan Claude Code. Agent langsung mengenali gaya kode, perintah tes, dan aturan commit-mu. Rasanya semua sudah ikut pindah.
+
+Lalu agent menjalankan perintah yang di Claude Code selalu ditolak. Tidak ada pertanyaan dan tidak ada peringatan.
+
+Inilah bagian yang sering terlambat disadari: instruksinya ikut, pagarnya tidak. Artikel ini bukan perbandingan alat mana yang lebih baik. Ini daftar barang yang harus kamu cek saat pindah, atau saat ingin memakai keduanya.
+
+Isinya disusun dari dokumentasi resmi OpenCode V2 dan Claude Code. Jalankan `opencode --version` dulu, karena nama pengaturan di V1 berbeda.
+
+## Ringkasannya
+
+| Bagian | Ikut pindah? | Yang perlu kamu lakukan |
+|---|---|---|
+| `CLAUDE.md` | Ya, kalau tidak ada `AGENTS.md` di folder yang sama | Cek isinya terbaca utuh |
+| Skill di `.claude/skills` | Ya | Coba satu skill |
+| Aturan izin | Tidak | Tulis ulang |
+| Hook | Tidak | Tulis ulang sebagai plugin |
+| Subagent | Tidak | Buat ulang di `.opencode/agents` |
+| Server MCP | Tidak | Daftarkan lagi di `opencode.jsonc` |
+
+Baris "tidak" untuk izin, hook, subagent, dan MCP juga cocok dengan uji pindahan yang diterbitkan Requesty. Perlu diketahui, perusahaan itu menjual layanan gateway untuk model AI.
+
+## Mulai dari izin, bukan dari instruksi
+
+Secara default, OpenCode V2 mengizinkan hampir semua tindakan. Pengecualian yang paling terlihat adalah file `.env`: OpenCode bertanya dulu sebelum membacanya. Perintah shell langsung berjalan.
+
+Cara membaca aturannya juga berbeda, dan ini mudah menjebak:
+
+- **Claude Code** memeriksa `deny` dulu, lalu `ask`, lalu `allow`. Larangan selalu menang.
+- **OpenCode** memakai aturan terakhir yang cocok. Urutan penulisannya menentukan hasil.
+
+Jadi larangan yang kamu tulis di baris atas bisa dibatalkan oleh izin umum di baris bawah. Tulis aturan umum lebih dulu, lalu pengecualiannya di bawah.
+
+Versi V2 juga lebih longgar untuk folder di luar project. Di V1, OpenCode bertanya sebelum mengaksesnya. Di V2, akses itu diizinkan. Untuk mengembalikan pertanyaannya, tambahkan aturan ini ke daftar `permissions` di `opencode.jsonc`:
+
+```json
+{
+  "action": "external_directory",
+  "resource": "*",
+  "effect": "ask"
+}
+```
+
+Setelah menulis aturan, uji dengan perintah yang aman. Minta agent menjalankan satu perintah yang seharusnya ditolak, misalnya `git push --dry-run`. Kalau perintah itu berjalan tanpa bertanya, aturannya belum benar.
+
+Celah `.env` berlaku di kedua alat. Aturan baca tidak menghentikan script yang membuka file itu sendiri. Penjelasannya ada di [artikel tentang .env di Claude Code](https://ranmaul.com/id/notes/claude-code-blokir-env-belum-cukup).
+
+## Satu file instruksi untuk dua alat
+
+Kalau kamu ingin memakai keduanya, hindari dua file instruksi yang isinya hampir sama. Dalam sebulan keduanya akan berbeda.
+
+Pilihan yang paling sederhana adalah menjadikan `AGENTS.md` sebagai sumber utama. OpenCode membacanya langsung. Claude Code versi 2.1.277 ke atas juga membacanya, tetapi secara default hanya kalau tidak ada `CLAUDE.md` atau `CLAUDE.local.md` di folder itu atau di atasnya.
+
+Kalau kamu masih butuh `CLAUDE.md`, isi dengan satu baris:
+
+```text
+@AGENTS.md
+```
+
+Hati-hati dengan arah sebaliknya. Menurut uji Requesty, OpenCode tidak membuka isi `@file` di dalam `CLAUDE.md`. Kalau `CLAUDE.md`-mu hanya berisi daftar tautan seperti itu, OpenCode hanya melihat nama filenya.
+
+## Bagian yang perlu dibuat ulang
+
+- **Subagent:** buat file di `.opencode/agents/`. Prompt-nya bisa disalin, tetapi bagian pengaturannya memakai nama yang berbeda, seperti `mode` dan `permissions`.
+- **Perintah kustom:** simpan di `.opencode/commands/`. `$ARGUMENTS` tetap bisa dipakai.
+- **Server MCP:** daftarkan di `opencode.jsonc`, di bawah `mcp.servers`. Perintahnya ditulis sebagai array, dan variabel lingkungannya ada di `environment`.
+- **Hook:** tulis ulang sebagai plugin JavaScript atau TypeScript di `.opencode/plugins/`.
+
+Dahulukan hook yang menjaga sesuatu, misalnya hook yang memblokir commit berisi secret. Hook yang hanya merapikan format bisa menyusul.
+
+## Bagaimana dengan langganan Claude
+
+Jangan menganggap langgananmu otomatis berlaku. Kedua pihak menulis hal yang berbeda tekanannya.
+
+Dokumentasi OpenCode menyediakan provider bernama "Claude Agent". Provider itu menjalankan Claude Code yang sudah terpasang dan sudah login di komputermu. Pengaturan Claude Code, hook, server MCP, dan skill-nya tidak ikut dimuat lewat jalur ini.
+
+Anthropic menulis bahwa login langganan ditujukan untuk pemakaian biasa Claude Code dan aplikasinya sendiri. Pengembang pihak ketiga tidak boleh menyalurkan permintaan lewat kredensial langganan milik penggunanya. Halaman yang sama menyebut bahwa aturan itu tidak melarang pengguna login ke Claude Code yang asli.
+
+Saya tidak menemukan halaman Anthropic yang membahas provider OpenCode itu secara khusus. Jadi baca ketentuan terbaru dari keduanya sebelum mengandalkannya. API key dengan batas biaya adalah jalur yang lebih jelas.
+
+## Urutan pindah yang aman
+
+1. Pilih satu repo kecil tanpa secret asli dan tanpa kode milik kantor.
+2. Tulis aturan izinnya dulu, lalu uji satu perintah yang harus ditolak.
+3. Minta agent menyebutkan aturan project-mu. Kalau ada yang hilang, periksa file instruksinya.
+4. Pindahkan server MCP dan subagent yang benar-benar kamu pakai.
+5. Kerjakan satu tugas nyata di branch, lalu baca diff-nya seperti biasa.
+
+Jangan menghapus folder `.claude` sampai kamu yakin. Keduanya bisa berada di repo yang sama.
+
+## Intinya
+
+Pindah alat itu mudah karena instruksinya ikut. Justru karena terasa mudah, aturan keamanannya gampang terlupa. Atur izin lebih dulu, lalu uji dengan satu perintah yang harus ditolak.
+
+## Referensi
+
+- [OpenCode: Instructions](https://opencode.ai/docs/instructions/)
+- [OpenCode: Permissions](https://opencode.ai/docs/permissions/)
+- [OpenCode: Migrasi dari V1](https://opencode.ai/docs/migrate-v1/)
+- [OpenCode: Claude Agent](https://opencode.ai/docs/claude-agent/)
+- [Claude Code: Memory](https://code.claude.com/docs/en/memory): aturan `CLAUDE.md` dan `AGENTS.md`.
+- [Claude Code: Permissions](https://code.claude.com/docs/en/permissions)
+- [Claude Code: Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
+- [Requesty: migrasi Claude Code ke OpenCode](https://www.requesty.ai/blog/claude-code-to-opencode-migration): uji pindahan dari vendor.

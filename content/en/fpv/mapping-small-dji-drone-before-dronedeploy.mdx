@@ -1,0 +1,131 @@
+---
+title: "Mapping With a Small DJI Drone? Check These Things Before You Pay for DroneDeploy"
+description: "DroneDeploy cannot fly a Mini 5 Pro or an Air 3S, but it can process their photos. How to check support, the cheap route with timed photos and WebODM, and the limits of the accuracy."
+locale: "en"
+domain: "fpv"
+slug: "mapping-small-dji-drone-before-dronedeploy"
+canonicalGroup: "fpv-mapping-with-small-dji-before-dronedeploy"
+publishedAt: "2027-01-07"
+updatedAt: "2027-01-07"
+tags: ["drone-mapping", "dronedeploy", "webodm", "photogrammetry", "dji"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/small-drone-mapping/thumbnail-en.png"
+coverAlt: "Illustration of a small drone with a flight path over fields, beside a map made of photo tiles"
+---
+
+You have a small DJI drone and want to make a map of a piece of land. Every tutorial mentions DroneDeploy, so your credit card is ready.
+
+Before that, open one page: the list of supported drones. If you own a Mini 5 Pro or an Air 3S, you will find something that videos rarely mention. DroneDeploy can process the photos, but it cannot fly the drone.
+
+Mapping is really two jobs. Once you separate them, the choice gets much easier.
+
+## Two different jobs
+
+1. **Taking the photos.** The drone flies in parallel lines, and each photo overlaps with the ones next to it.
+2. **Processing the photos.** Software finds the same points in many photos and builds one map from them.
+
+A paid platform can do both. You can also use a different tool for each job, and that is where the cost can come down.
+
+## Check the support for your drone
+
+This is what the DroneDeploy list said when I read it on 1 January 2027:
+
+| Drone | Automatic flight | Photo processing |
+|---|---|---|
+| Mini 4 Pro | Yes, with an RC-N2 on Android | Yes |
+| Air 2S | Yes, on iOS only | Yes |
+| Mini 5 Pro | No | Yes |
+| Air 3S and Air 3 | No | Yes |
+| Lito 1 and Lito X1 | Not listed | Not listed |
+
+Check your controller and phone as well, not only the drone. With the wrong combination, even a supported drone will not work. The list changes often, so open the original page before you decide.
+
+As for the cost, the Flight & Analysis plan is listed at 4,188 US dollars a year. There is a 14-day trial without a credit card. If you try it, have your photos ready first, so that you do not spend the trial waiting for good weather.
+
+## The cheap route: fly by hand with timed photos
+
+The Mini 5 Pro, Air 3S, and Mini 4 Pro have a timed photo mode. At 12 MP, the shortest interval is 2 seconds. At 48 or 50 MP, it is 5 seconds.
+
+That interval decides how fast you can fly. This is my own calculation for a 24 mm camera with 4:3 photos, flying at 60 metres:
+
+- One photo covers about 86 × 65 metres on the ground.
+- For an 80 percent overlap between photos in a row, they must be about 13 metres apart.
+- With an interval of 2 seconds, the top speed is about 6.5 metres per second.
+- With an interval of 5 seconds, it drops to about 2.6 metres per second.
+
+For a small area, 12 MP with a 2-second interval is often more practical.
+
+The steps:
+
+1. Point the camera straight down.
+2. Lock the exposure and the white balance, so that the colour does not change between photos.
+3. Hold one height, and start the timed photos.
+4. Fly straight at a steady speed. Keep the lines about 25 metres apart for the 60-metre example above, so that the sides overlap by about 70 percent.
+5. Add one extra line on each side, because the edge of a map is usually the worst part.
+
+Lines flown by hand will never be as neat as an automatic flight. On a small area, more overlap can make up for that. On a large area, this method is tiring and easily leaves gaps.
+
+## Process the photos with WebODM
+
+WebODM is open-source software that runs on your own computer. The installer is free.
+
+The thing to watch is memory. The docs give these guidelines:
+
+| Number of photos | RAM |
+|---|---|
+| 40 | 4 GB |
+| 250 | 16 GB |
+| 500 | 32 GB |
+
+Also keep 100 GB of disk space free for a comfortable setup. Start with 40 photos of one small area. If the result is good, make the area larger.
+
+Another advantage is that your photos stay on your computer. That matters if the land belongs to someone else.
+
+## A sharp map is not always an accurate map
+
+This is the part that people misunderstand most.
+
+A map can look very sharp and still be metres away from its real position, because the GPS in an ordinary drone is not precise. A 2020 study tested 14 drones without control points on the ground. Consumer drones were off by more than 1 metre, and two of them by more than 3 metres horizontally.
+
+| What you need | Good enough without control points? |
+|---|---|
+| To see the condition of the land | Yes |
+| To compare rough changes | Maybe, with care |
+| To estimate a length or an area | Check it against one distance that you measure on the ground |
+| Land boundaries, design, or legal work | No. Use a surveyor. |
+
+For an accurate position, you need control points measured on the ground, or a drone with RTK or PPK.
+
+I found no independent accuracy test of the Mini 5 Pro, the Air 3S, or the Lito. So do not promise a client centimetres based on a brochure.
+
+## Permission for mapping is different
+
+In Indonesia, flying to make a map is not the same as flying for fun. PM 37 of 2020 says that surveys, mapping, and aerial photography in certain areas need security clearance. An approval request for mapping also needs a letter from the owner or manager of what lies below.
+
+Law 21 of 2025 adds criminal penalties for activities such as aerial mapping without the required permit. I found no explanation of how it applies to small drones. Ask first if the land is not yours, if it is near an important facility, or if you are paid for the work.
+
+The general rules are in [the article on drones of 249 grams](https://ranmaul.com/en/fpv/indonesia-drone-rules-under-250-gram).
+
+## When DroneDeploy is worth the money
+
+- your drone and controller are supported for automatic flight
+- you map land regularly, not once
+- your team or client needs to see the result in a browser
+- the time you save is worth more than the subscription
+
+If only one of these fits, try the cheap route first.
+
+## The short version
+
+Check the support for your drone before you look at the price. For the Mini 5 Pro and Air 3S, DroneDeploy only processes photos, and WebODM can do that job on your own computer.
+
+Try this next weekend: take 40 photos of one small piece of land where you are allowed to fly, and process them in WebODM. After that, you will know what you would be paying for.
+
+## References
+
+- [DroneDeploy: supported drones](https://help.dronedeploy.com/hc/en-us/articles/1500004964842-Recommended-and-Supported-Drones) and [pricing](https://www.dronedeploy.com/pricing)
+- [WebODM: installation](https://docs.webodm.org/installation/) and [download](https://webodm.org/download)
+- [Kalacska et al. 2020: accuracy of 14 drones without control points](https://www.mdpi.com/2504-446X/4/2/13)
+- [DJI Mini 5 Pro: specifications](https://www.dji.com/global/mini-5-pro/specs) and [Air 3S](https://www.dji.com/global/air-3s/specs)
+- [PM 37/2020 (PDF, Indonesian)](https://peraturan.go.id/files/bn579-2020.pdf) and [Law 21/2025 (PDF, Indonesian)](https://www.peraturan.go.id/files/uu-no-21-tahun-2025.pdf)

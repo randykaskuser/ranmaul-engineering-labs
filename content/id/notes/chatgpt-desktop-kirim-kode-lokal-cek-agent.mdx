@@ -1,0 +1,128 @@
+---
+title: "ChatGPT Desktop Pernah Mengirim Kode Lokal Meski Analytics Dimatikan. Cek Apa yang Bisa Dilihat Agent-mu"
+description: "Bug di ChatGPT Desktop mengirim perubahan kode lokal ke server OpenAI walaupun analytics dimatikan. Ini yang terjadi, apa kata OpenAI, dan cara mengecek file mana di repo-mu yang ikut terlihat."
+locale: "id"
+domain: "notes"
+slug: "chatgpt-desktop-kirim-kode-lokal-cek-agent"
+canonicalGroup: "notes-chatgpt-desktop-local-code-privacy"
+publishedAt: "2027-01-01"
+updatedAt: "2027-01-01"
+tags: ["ai-coding-agents", "privacy", "git", "secrets", "engineering-workflow"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/chatgpt-desktop-local-code/thumbnail-id.png"
+coverAlt: "Ilustrasi file kode berjalan dari laptop ke cloud di belakang jendela chat dengan tombol yang mati"
+---
+
+Kamu mematikan izin training. Kamu juga mematikan analytics. Lalu kamu membuka sebuah repo di ChatGPT Desktop dan hanya mengetik "hi".
+
+Menurut laporan yang terbit pada 31 Desember 2026, itu sudah cukup untuk mengirim perubahan kode yang belum di-commit ke server OpenAI. File baru yang belum masuk `.gitignore` ikut terkirim, termasuk sebuah `.env.local` berisi key palsu yang dipasang penguji.
+
+OpenAI mengakui bug itu dan mengatakan sudah mematikannya. Jadi artikel ini bukan ajakan untuk panik atau pindah aplikasi. Pelajarannya lebih umum: tombol privasi adalah janji dari sebuah aplikasi, dan janji bisa gagal karena bug. Yang bisa kamu kendalikan sendiri adalah isi folder yang kamu buka.
+
+## Apa yang terjadi
+
+Laporan itu ditulis oleh Clark Holton di blog Mooth. Ia menguji ChatGPT Desktop versi 26.1218.102019 di macOS, di dalam mesin virtual yang hanya berisi file palsu, sambil merekam lalu lintas jaringannya.
+
+Hasilnya:
+
+- **Pemicunya adalah percakapan biasa.** Cukup satu pesan di dalam repo Git. Agent tidak diminta membaca file apa pun.
+- **Yang dikirim adalah diff.** Diff adalah teks yang berisi perubahan pada file. Isinya mencakup file yang sudah dilacak Git tetapi belum di-commit, dan file baru yang tidak ada di `.gitignore`.
+- **Batasnya 1 MiB per giliran**, dalam bentuk teks biasa di dalam koneksi HTTPS.
+- **Tidak ada penyaringan secret.** File dengan nama seperti `.env.local` diperlakukan sama seperti file lain.
+- **Perubahan dari editor lain ikut terbawa.** File yang dibuat dari terminal di antara dua pesan terkirim pada pesan berikutnya.
+
+Laporan yang sama menyebut tiga hal yang tidak terdampak: Codex CLI yang berdiri sendiri, mode API key di aplikasi desktop, dan akun Enterprise dengan Zero Data Retention.
+
+Ada batas dari bukti itu. Rekaman jaringan membuktikan bahwa data keluar dari laptop dan diterima server. Rekaman itu tidak bisa menunjukkan berapa lama data disimpan atau dipakai untuk apa.
+
+## Apa kata OpenAI
+
+Jawaban OpenAI datang dari Tibo, yang menulis atas nama tim Codex di X. Ringkasan di bawah memakai kutipannya di Hacker News, bukan posting aslinya:
+
+- Bug itu masuk pada bulan Juni. Kode yang mengurus diff memakai jalur berbeda dari analytics lain, sehingga pemeriksaan izinnya terlewat.
+- Fiturnya sudah dimatikan, dan server sekarang membuang data yang masuk lewat jalur itu.
+- Data tersebut tersimpan tetapi tidak diproses, dan tidak dipakai untuk training bagi pengguna yang mematikan izin training.
+- Datanya sedang dihapus, dan penghapusan itu dijanjikan selesai pada hari yang sama.
+- Pengguna tidak akan bisa melihat data apa yang terkirim dari komputernya, karena catatan tentang data itu juga tidak disimpan.
+
+Poin terakhir penting. Tidak ada cara bagimu untuk memastikan apakah repo-mu ikut terkirim. Sampai 1 Januari 2027, belum ada verifikasi independen atas penghapusannya yang bisa saya temukan.
+
+## Kalau kamu memakai ChatGPT Desktop sejak Juni
+
+Tanyakan satu hal: apakah pernah ada secret asli di file yang tidak masuk `.gitignore`, di repo yang kamu buka dengan aplikasi itu?
+
+Kalau jawabannya ya atau tidak yakin, ganti key tersebut. Biasanya itu lebih cepat daripada mencari kepastian yang memang tidak tersedia. Kalau repo-nya milik kantor atau klien, beri tahu orang yang bertanggung jawab atas keamanan di sana, dan biarkan mereka yang memutuskan.
+
+Perbarui juga aplikasinya. Menurut laporan Mooth, aplikasi menyimpan snapshot lokal selama tujuh hari di `~/.codex/turn-diff-snapshots/checkpoints/`. Folder itu ada di komputermu sendiri, dan kamu bisa memeriksa isinya.
+
+## Cek file yang terlihat di repo-mu
+
+Bagian ini berlaku untuk agent apa pun. Jalankan dari folder repo:
+
+```bash
+git status --short
+```
+
+Baris dengan tanda `M` adalah file yang sudah dilacak dan berubah. Baris dengan `??` adalah file baru yang tidak diabaikan Git. Untuk melihat daftar file baru saja, satu per satu:
+
+```bash
+git ls-files --others --exclude-standard
+```
+
+Contohnya, sebuah repo uji punya satu aturan di `.gitignore`, yaitu `.env`. Di dalamnya ada file `.env`, `.env.local`, dan `export.csv`. Hasil perintahnya:
+
+```text
+.env.local
+export.csv
+```
+
+File `.env` tidak muncul karena aturannya cocok. File `.env.local` muncul karena aturan `.env` tidak mencakup nama itu. Celah ini mudah terlewat, karena `.gitignore`-nya terlihat sudah benar.
+
+Aturan yang lebih lengkap:
+
+```text
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+```
+
+Baris dengan tanda seru membuat `.env.example` tetap bisa di-commit. Tambahkan juga folder untuk hasil ekspor data, log, dan file percobaan. Untuk memastikan satu file benar-benar diabaikan, tanyakan langsung ke Git:
+
+```bash
+git check-ignore -v .env.local
+```
+
+Kalau ada hasilnya, Git menampilkan aturan yang cocok. Kalau tidak ada hasil sama sekali, file itu tidak diabaikan.
+
+## Batas dari `.gitignore`
+
+`.gitignore` menolong pada bug ini karena aplikasinya mengikuti aturan Git. Jangan anggap itu sebagai pagar keamanan.
+
+- **Tidak berlaku untuk file yang sudah dilacak.** Kode sumber yang sedang kamu ubah tetap masuk diff. File secret yang pernah di-commit juga tetap dilacak walaupun kamu menambahkan aturannya belakangan.
+- **Tidak menghalangi agent membaca file.** Agent yang berjalan dengan akunmu bisa membuka file yang bisa kamu buka, kecuali ada sandbox atau aturan izin yang menahannya.
+
+Karena itu, urutan yang lebih kuat dimulai dari isi folder, bukan dari pengaturan.
+
+## Rutinitas untuk agent apa pun
+
+1. **Jangan simpan secret asli di folder project.** Pakai key khusus development dengan akses terbatas dan batas biaya. Simpan key production di secret manager.
+2. **Cek file yang tidak diabaikan sebelum membuka repo.** Perintah `git ls-files` di atas selesai dalam sekejap.
+3. **Pisahkan project sensitif.** Buka di mesin virtual, container, atau akun komputer lain yang tidak berisi project pribadimu. Kalau kontraknya melarang layanan pihak ketiga, jangan buka dengan agent.
+4. **Buka folder sekecil mungkin.** Buka satu repo, bukan folder induk yang berisi semua project-mu.
+5. **Tetap matikan analytics dan training kalau kamu tidak menginginkannya.** Pengaturan itu tetap berguna. Hanya saja, jangan jadikan itu satu-satunya lapisan.
+
+## Intinya
+
+Tombol privasi mengatur apa yang seharusnya dikirim. Isi folder menentukan apa yang bisa terkirim saat tombol itu gagal. Bug ini sudah ditutup menurut OpenAI, tetapi kebiasaan mengecek folder akan tetap berguna untuk agent berikutnya yang kamu coba.
+
+Mulai dari satu perintah: jalankan `git ls-files --others --exclude-standard` di repo yang paling sering kamu buka dengan agent, lalu baca setiap barisnya.
+
+## Referensi
+
+- [Mooth: ChatGPT Desktop uploads local code with training and analytics off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass): laporan aslinya, dengan rekaman jaringan dan daftar mode yang tidak terdampak.
+- [Hacker News: diskusi laporan dan kutipan jawaban OpenAI](https://news.ycombinator.com/item?id=51133672)
+- [Dokumentasi Git: gitignore](https://git-scm.com/docs/gitignore): cara aturan dicocokkan, dan kenapa file yang sudah dilacak tidak terpengaruh.
+- [Jangan Biarkan Agent Menilai Hasil Kerjanya Sendiri](https://ranmaul.com/id/notes/jangan-biarkan-agent-menilai-kerja-sendiri): alasan lain untuk tidak menyerahkan semua pemeriksaan ke agent.

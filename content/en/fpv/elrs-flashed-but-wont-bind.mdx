@@ -1,0 +1,123 @@
+---
+title: "ELRS Flashed Fine but Won't Bind? Compare the Radio and Receiver Versions First"
+description: "The flash succeeded and the bind phrase matches, but the receiver stays silent. Start with the ExpressLRS major version, then domain and band, bind phrase, LED pattern, and a UART that may hold the receiver in bootloader."
+locale: "en"
+domain: "fpv"
+slug: "elrs-flashed-but-wont-bind"
+canonicalGroup: "fpv-elrs-4-flash-no-bind"
+publishedAt: "2027-01-04"
+updatedAt: "2027-01-04"
+tags: ["expresslrs", "fpv", "receiver", "betaflight", "troubleshooting"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/elrs-version-mismatch/thumbnail-en.png"
+coverAlt: "Illustration of a radio labelled 4.x and a receiver labelled 3.x with a broken signal between them"
+---
+
+The flash ended with Success. You typed the bind phrase three times, letter by letter. The receiver still will not connect.
+
+Most guides will tell you to type the bind phrase again. Before you do that a fourth time, look at one number: the major version of ExpressLRS on the radio and on the receiver.
+
+If one is on 3.x and the other on 4.x, they will never connect. A correct bind phrase does not change that.
+
+## Step 1: compare the first number
+
+The release notes of ExpressLRS 4.0.0 say it clearly: that version is not compatible with 3.x, 2.x, or 1.x. Within 4.x, the versions may differ.
+
+| Radio | Receiver | Can they connect? |
+|---|---|---|
+| 4.1.0 | 4.0.0 | Yes |
+| 3.6.4 | 3.5.6 | Yes |
+| 4.1.0 | 3.5.6 | No |
+| 3.6.4 | 4.1.0 | No |
+
+Where to find the version:
+
+- **Radio:** open the ExpressLRS Lua script. The version is near the bottom, next to the name of the domain.
+- **Receiver:** power it without the radio and wait until it enters WiFi mode. Connect your phone to its WiFi with the password `expresslrs`, and open `http://10.0.0.1`.
+
+This happens easily with a new drone. One whoop reviewed by Oscar Liang, for example, came with ExpressLRS 3.5.6. A new radio on 4.x will not connect to it until one of the two changes.
+
+At the time of writing, the latest stable version is 4.1.0, and 4.2.0 is still a release candidate.
+
+## Step 2: make them match, but do not update blindly
+
+You can move the receiver up to 4.x, or keep the radio on 3.x. Decide with all your drones in mind, not only this one. A radio on 4.x means that every 3.x receiver you own has to move too.
+
+Check three things before you update:
+
+1. **Save `hardware.json` and `options.json`.** The move to 4.0.0 erases custom settings that you made.
+2. **Check whether your device uses STM32.** FrSky R9M, Happymodel PP, and ImmersionRC Ghost are no longer supported in 4.x. They stay on 3.x.
+3. **Check whether the receiver is an SPI type.** These are built into the flight controller, and you update them through Betaflight, not through the ExpressLRS Configurator. For 4.x you need Betaflight 2026.6 or newer, built with the `ELRSV4` option. A standard build only connects to 3.x.
+
+If you are updating Betaflight at the same time, read [the article on the empty Ports tab](https://ranmaul.com/en/fpv/ports-tab-empty-betaflight-2026-12) first.
+
+## Step 3: domain and band
+
+If the versions match, check two more things:
+
+- **The band must be the same.** A 2.4 GHz radio cannot connect to a 900 MHz receiver.
+- **The regulatory domain must be the same.** The ExpressLRS docs list it as a condition for binding. Choose the domain that fits the place where you fly, and use the same one on both sides.
+
+## Step 4: the bind phrase
+
+Now it is time for the bind phrase. Capital letters, spaces, and punctuation all count. Copy and paste it instead of typing it twice. The docs recommend at least 8 characters.
+
+Do not use one of your passwords. A bind phrase is not a security feature. It keeps your radio from connecting to someone else's receiver by accident, and the link is not encrypted.
+
+From version 4.1.0, you can also set it from the Lua script on the radio.
+
+## Step 5: read the LED
+
+For a receiver with a single-colour LED:
+
+| LED | Meaning |
+|---|---|
+| Slow blink, every 0.5 seconds | Waiting for the radio |
+| Two blinks, then a pause | Bind mode |
+| Three blinks, then a pause | Model Match does not fit |
+| Very fast blink | WiFi mode |
+| Fast blink, every 0.1 seconds | Radio chip not detected |
+| Solid | Connected, or in bootloader |
+
+The last row often misleads people. A solid LED while the radio is off is not a good sign. It means that the receiver is still in bootloader and is not running its firmware.
+
+Receivers with a multi-colour LED are different. In bootloader, their light is off.
+
+## Step 6: solid LED, check the UART
+
+The ExpressLRS docs know this problem. Some flight controllers pull the data line to a low voltage at power-up, and the receiver reads that as a command to enter bootloader.
+
+Take the propellers off, then test it like this:
+
+1. Turn the radio off and power the drone. Make sure that the boot pads on the receiver are not bridged.
+2. Disconnect the RX and TX wires of the receiver. Leave the power wires connected.
+3. Power it again. If the LED now blinks slowly, the UART is the cause.
+4. Move the receiver to another UART. The alternative is a resistor of 300 ohm to 1 kilo-ohm between 3.3 V and the RX pad on that flight controller.
+
+If the LED is still solid without the data wires, the firmware may be damaged. Follow the Unbricking page in the official docs.
+
+## Once it connects, do not fly right away
+
+Do this without propellers:
+
+1. Move all the sticks and watch the response in the Receiver tab.
+2. Check the arm switch and the modes.
+3. Arm, then turn the radio off. The motors must stop according to your failsafe settings.
+
+The third step is the most important. A radio that connects does not prove that the drone stops when the link drops.
+
+## The short version
+
+The order is: major version, domain and band, bind phrase, LED, and then the UART. Typing the bind phrase again belongs in the middle, not at the start.
+
+Open the Lua script on your radio now and write down the first number. That number alone can save you an evening.
+
+## References
+
+- [ExpressLRS 4.0.0 release](https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0) and [4.1.0](https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0)
+- [ExpressLRS: Binding](https://www.expresslrs.org/quick-start/binding/)
+- [ExpressLRS: LED status](https://www.expresslrs.org/quick-start/led-status/)
+- [ExpressLRS: Troubleshooting](https://www.expresslrs.org/quick-start/troubleshooting/)
+- [ExpressLRS: SPI receivers](https://www.expresslrs.org/hardware/spi-receivers/)
+- [ExpressLRS: FAQ](https://www.expresslrs.org/faq/)

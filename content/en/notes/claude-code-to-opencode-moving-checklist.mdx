@@ -1,0 +1,119 @@
+---
+title: "Moving From Claude Code to OpenCode: What Carries Over and What You Must Set Up Again"
+description: "Instructions and skills mostly carry over. Permission rules, hooks, subagents, and MCP servers do not. A moving checklist from the official docs of both tools, starting with the riskiest part."
+locale: "en"
+domain: "notes"
+slug: "claude-code-to-opencode-moving-checklist"
+canonicalGroup: "notes-claude-code-to-opencode-checklist"
+publishedAt: "2027-01-05"
+updatedAt: "2027-01-05"
+tags: ["opencode", "claude-code", "ai-coding-agents", "developer-tools", "engineering-workflow"]
+featured: false
+draft: false
+coverImage: "https://img.ranmaul.com/articles/claude-code-to-opencode/thumbnail-en.png"
+coverAlt: "Illustration of two terminal windows: a document crosses over, a shield icon stays behind"
+---
+
+You open OpenCode in a repo that you have always worked on with Claude Code. The agent knows your code style, your test command, and your commit rules right away. It feels like everything moved along.
+
+Then the agent runs a command that Claude Code always refused. No question, no warning.
+
+This is the part people notice too late: the instructions carry over, the fences do not. This article does not compare which tool is better. It is a list of things to check when you move, or when you want to use both.
+
+It is based on the official docs of OpenCode V2 and Claude Code. Run `opencode --version` first, because V1 uses different names for the settings.
+
+## The overview
+
+| Part | Carries over? | What you need to do |
+|---|---|---|
+| `CLAUDE.md` | Yes, if the same folder has no `AGENTS.md` | Check that all of it is read |
+| Skills in `.claude/skills` | Yes | Try one skill |
+| Permission rules | No | Write them again |
+| Hooks | No | Rewrite them as a plugin |
+| Subagents | No | Recreate them in `.opencode/agents` |
+| MCP servers | No | Register them again in `opencode.jsonc` |
+
+The "no" for permissions, hooks, subagents, and MCP also matches a migration test published by Requesty. Keep in mind that this company sells a gateway for AI models.
+
+## Start with permissions, not instructions
+
+By default, OpenCode V2 allows almost every action. The clearest exception is the `.env` file: OpenCode asks before it reads one. Shell commands simply run.
+
+The rules are also read differently, and this is an easy trap:
+
+- **Claude Code** checks `deny` first, then `ask`, then `allow`. A denial always wins.
+- **OpenCode** uses the last rule that matches. The order in which you write them decides the result.
+
+So a general permission further down can cancel a denial that you wrote at the top. Write the general rule first, and put the exceptions below it.
+
+V2 is also looser about folders outside the project. V1 asked before it accessed them. V2 allows it. To get the question back, add this rule to the `permissions` list in `opencode.jsonc`:
+
+```json
+{
+  "action": "external_directory",
+  "resource": "*",
+  "effect": "ask"
+}
+```
+
+After you write the rules, test them with something harmless. Ask the agent to run one command that should be refused, such as `git push --dry-run`. If it runs without a question, the rule is not right yet.
+
+The `.env` gap exists in both tools. A read rule does not stop a script that opens the file itself. The explanation is in [the article on .env in Claude Code](https://ranmaul.com/en/notes/blocking-env-in-claude-code-is-not-enough).
+
+## One instruction file for two tools
+
+If you want to use both, avoid two instruction files with nearly the same content. They will differ within a month.
+
+The simplest choice is to make `AGENTS.md` the main source. OpenCode reads it directly. Claude Code 2.1.277 and later reads it too, but by default only when there is no `CLAUDE.md` or `CLAUDE.local.md` in that folder or above it.
+
+If you still need a `CLAUDE.md`, give it one line:
+
+```text
+@AGENTS.md
+```
+
+Be careful in the other direction. In the Requesty test, OpenCode did not open `@file` references inside `CLAUDE.md`. If your `CLAUDE.md` is only a list of such references, OpenCode sees nothing but the file names.
+
+## The parts you need to recreate
+
+- **Subagents:** create files in `.opencode/agents/`. You can copy the prompt, but the settings use different names, such as `mode` and `permissions`.
+- **Custom commands:** save them in `.opencode/commands/`. `$ARGUMENTS` still works.
+- **MCP servers:** register them in `opencode.jsonc`, under `mcp.servers`. The command is written as an array, and the environment variables go in `environment`.
+- **Hooks:** rewrite them as a JavaScript or TypeScript plugin in `.opencode/plugins/`.
+
+Start with the hooks that protect something, such as one that blocks a commit with a secret in it. Hooks that only tidy the formatting can wait.
+
+## What about a Claude subscription
+
+Do not assume that your subscription simply works. The two sides put the emphasis in different places.
+
+The OpenCode docs offer a provider called "Claude Agent". It runs the Claude Code that is installed and signed in on your computer. Your Claude Code settings, hooks, MCP servers, and skills are not loaded on this route.
+
+Anthropic writes that subscription sign-in is meant for ordinary use of Claude Code and its own apps. Third-party developers may not route requests through the subscription credentials of their users. The same page says that this does not stop a user from signing in to the original Claude Code.
+
+I found no Anthropic page that discusses this OpenCode provider by name. So read the current terms of both before you depend on it. An API key with a spending limit is the clearer route.
+
+## A safe order for the move
+
+1. Pick one small repo with no real secrets and no code from your employer.
+2. Write the permission rules first, then test one command that must be refused.
+3. Ask the agent to state your project rules. If something is missing, check the instruction file.
+4. Move the MCP servers and subagents that you actually use.
+5. Do one real task in a branch, and read the diff as usual.
+
+Do not delete the `.claude` folder until you are sure. Both can live in the same repo.
+
+## The short version
+
+Moving is easy because the instructions come along. And because it feels easy, the safety rules are easy to forget. Set the permissions first, then test them with one command that must be refused.
+
+## References
+
+- [OpenCode: Instructions](https://opencode.ai/docs/instructions/)
+- [OpenCode: Permissions](https://opencode.ai/docs/permissions/)
+- [OpenCode: Migrating from V1](https://opencode.ai/docs/migrate-v1/)
+- [OpenCode: Claude Agent](https://opencode.ai/docs/claude-agent/)
+- [Claude Code: Memory](https://code.claude.com/docs/en/memory): the rules for `CLAUDE.md` and `AGENTS.md`.
+- [Claude Code: Permissions](https://code.claude.com/docs/en/permissions)
+- [Claude Code: Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)
+- [Requesty: Claude Code to OpenCode migration](https://www.requesty.ai/blog/claude-code-to-opencode-migration): a migration test from a vendor.

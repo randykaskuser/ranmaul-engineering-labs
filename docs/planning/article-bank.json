@@ -5,8 +5,8 @@
       "domain": "fpv",
       "titleEn": "Ports Tab Empty After Betaflight 2026.12? Your Flight Controller Is Probably Fine",
       "titleId": "Tab Ports Kosong Setelah Naik ke Betaflight 2026.12? FC-mu Belum Tentu Rusak",
-      "status": "planned",
-      "plannedDate": "2027-01-05",
+      "status": "published",
+      "plannedDate": "2027-01-01",
       "angle": "You flash, you plug in, and the receiver, GPS and VTX are all gone. It looks like a dead board, but it probably is not. 2026.12 changed how it stores port settings, so they went back to defaults. Calm the reader down first, then walk through the way back: what to save before the flash, what to restore, and how to prove each port works on the bench with the props off.",
       "reader": "Pilots who flash from 2026.6 or older and lose the receiver, GPS or video link. Search intent: betaflight 2026.12 ports, receiver not working after update.",
       "whyNow": "2026.12.1 is from 2 December 2026 and 2026.12.2 from 10 December 2026. On Google Trends Indonesia (last 90 days, read on 1 January 2027), betaflight averaged 19 against 3 for drone fpv, and Betaflight download searches were rising. The backup and verify method stays useful for later versions.",
@@ -19,8 +19,7 @@
         "Link to the 2026.6 upgrade article. Do not repeat its tuning advice."
       ],
       "unverified": [
-        "How common the lost-port problem is. The Betaflight board on IntoFPV is closed to guests.",
-        "The last part of the release notes was read only as a summary. Read the settings table again before writing."
+        "How common the lost-port problem is. The Betaflight board on IntoFPV is closed to guests."
       ],
       "ownerInput": [
         "Did you flash 2026.12? If yes: flight controller name, screenshots of the Ports tab before and after, and the output of peripherals.",
@@ -42,80 +41,120 @@
           "title": "Google Trends Indonesia: betaflight against other drone terms",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-betaflight-2026-12-ports-empty"
     },
     {
-      "id": "notes-coding-test-full-disk-access",
+      "id": "notes-chatgpt-desktop-local-code-privacy",
       "domain": "notes",
-      "titleEn": "A Coding Test Asked for Full Disk Access. Don't Run It on Your Main Laptop",
-      "titleId": "Tes Coding Minta Full Disk Access? Jangan Dikerjakan di Laptop Utama",
-      "status": "planned",
-      "plannedDate": "2027-01-08",
-      "angle": "You need the job, so saying no feels risky. But a take-home test is still code from a stranger, even when the company is real. Show a way to say yes without handing over your whole laptop: a throwaway machine with no credentials on it, a quick look at the project before the first install, and a polite reply for when the request goes too far.",
-      "reader": "Developers and QA engineers who apply for jobs and cannot easily refuse a test. Search intent: is this coding test safe, full disk access interview.",
-      "whyNow": "A Hacker News thread on this exact question had 1,179 points and 785 comments in late December 2026. A joint advisory of September 2026 describes fake interviews that infect developers. The isolation method does not depend on one tool or one campaign.",
+      "titleEn": "ChatGPT Desktop Sent Local Code Even With Analytics Off. Check What Your Coding Agent Can See",
+      "titleId": "ChatGPT Desktop Pernah Mengirim Kode Lokal Meski Analytics Dimatikan. Cek Apa yang Bisa Dilihat Agent-mu",
+      "status": "published",
+      "plannedDate": "2027-01-01",
+      "angle": "You turn the switch off and assume the code stays on your laptop. For a few months, in one popular app, it did not. Explain the bug calmly, including what OpenAI says it fixed, and skip the brand war. Then give a routine that works with any agent: keep secrets out of the folder, fix .gitignore, and keep sensitive projects somewhere the agent never opens.",
+      "reader": "People who use Codex or ChatGPT Desktop on real projects. Search intent: is my code safe with codex, chatgpt desktop privacy.",
+      "whyNow": "The report is from 31 December 2026 and its Hacker News thread had 1,368 points on 1 January 2027. In Indonesia, codex averaged about 70 of 100 on Google Trends, level with claude code. Interest in the incident can fade fast, so this one goes first.",
       "keyPoints": [
-        "Two different risks: a real platform that asks for broad permissions, and a fake recruiter who sends malware.",
-        "Microsoft advises an isolated environment for coding tests, such as a virtual machine that is discarded afterwards.",
-        "VS Code: keep an unknown project in Restricted Mode. Tasks and the terminal ask for trust first.",
-        "Read package.json scripts and .vscode/tasks.json before the first install.",
-        "Red flags: short links, new accounts, paste-and-run commands, requests to turn off protection.",
-        "Link to the 2026 developer job market article and the layoff article."
+        "The tester sent only \"hi\" in a Git repo. The app then sent a plaintext diff with changed and untracked files, up to 1 MiB.",
+        "Files listed in .gitignore were not sent. A .env.local file that was not ignored was sent.",
+        "Training and analytics were both off in the test.",
+        "OpenAI calls it a bug since June and says that the data was not used for training.",
+        "The report lists the standalone codex CLI as not affected.",
+        "End with a routine for any agent: ignore rules, no real secrets in the folder, separate sensitive projects."
       ],
       "unverified": [
-        "The Full Disk Access claim about HackerRank comes from one anonymous post. Do not present it as company practice. The HackerRank help article was not read.",
-        "The figure of 30,000 infected devices was seen only in search results. Read the advisory first.",
-        "The default of task.allowAutomaticTasks: the VS Code docs say off, another source says on. Test it in the current version.",
-        "The Apple page that explains Full Disk Access is still to be found."
+        "The OpenAI reply was read as a quote on Hacker News, not in the original post.",
+        "No independent proof that the stored data was deleted.",
+        "Whether users must update the app. Check the current OpenAI statement on the writing day."
       ],
       "ownerInput": [
-        "Did you ever get a coding test that asked for broad permissions? Only use it if it is true and you may share it.",
-        "Which setup do you prefer to show: virtual machine, second user account or old laptop?"
+        "Which coding agents do you use, and what is in your own .gitignore routine?"
       ],
       "sources": [
         {
-          "url": "https://news.ycombinator.com/item?id=51090202",
-          "title": "Hacker News: Is requiring Full Disk Access for a coding test normal now?",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "title": "Mooth: ChatGPT Desktop uploads local code with training and analytics off",
           "checked": "read"
         },
         {
-          "url": "https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/",
-          "title": "Microsoft: malware delivered through fake developer job interviews",
+          "url": "https://news.ycombinator.com/item?id=51133672",
+          "title": "Hacker News thread with the quoted OpenAI reply",
           "checked": "read"
         },
         {
-          "url": "https://code.visualstudio.com/docs/editor/workspace-trust",
-          "title": "VS Code: Workspace Trust",
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=claude%20code,playwright,cursor%20ai,qa%20engineer,codex",
+          "title": "Google Trends Indonesia: coding agents against Playwright",
           "checked": "read"
-        },
-        {
-          "url": "https://www.cyber.gov.au/advisory/north-korean-waterplum-commonly-referred-to-as-contagious-interview-cyber-actor-group-targeting-it-professionals",
-          "title": "Joint advisory on WaterPlum, 18 September 2026",
-          "checked": "snippet"
-        },
-        {
-          "url": "https://hackerrank-knowledge-base.help.usepylon.com/articles/5973590014",
-          "title": "HackerRank Desktop App Mode",
-          "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-chatgpt-desktop-local-code-privacy"
+    },
+    {
+      "id": "fishkeeping-superworm-snack-not-staple",
+      "domain": "fishkeeping",
+      "titleEn": "Superworms for Arowana and Channa: Fine as a Snack, Not as the Main Food",
+      "titleId": "Ulat Jerman untuk Arwana dan Channa: Boleh, tapi Jangan Jadi Pakan Utama",
+      "status": "published",
+      "plannedDate": "2027-01-01",
+      "angle": "The fish goes crazy for them, so it is easy to feed superworms every day. Look at what is inside first: a lot of protein, a lot of fat, and more phosphorus than calcium. Use the ministry table as a starting point, explain what the numbers can and cannot tell you, and show where the worm fits in a mixed diet.",
+      "reader": "Keepers who already feed superworms and wonder how often is too often. Search intent: ulat jerman untuk arwana, ulat jerman untuk channa.",
+      "whyNow": "Superworm is a Breakout topic next to channa on Google Trends Indonesia (last 90 days, read on 1 January 2027). The ministry ornamental fish centre published a page on superworms for arowana on 22 December 2026.",
+      "keyPoints": [
+        "The ministry page lists 45 to 55% protein, 30 to 40% fat and 55 to 65% water. These cannot all be wet weight.",
+        "It lists less calcium (0.3 to 0.6%) than phosphorus (0.6 to 1.0%). This matters less for fish, because fish can take up calcium from the water (FAO).",
+        "For an arowana above 40 cm it suggests feeding them 2 to 4 times a week.",
+        "It also advises other foods, such as shrimp, crickets and earthworms.",
+        "Say clearly which advice is from the ministry and which is hobby talk.",
+        "Link to the article about live feeder fish."
+      ],
+      "unverified": [
+        "The ministry page has a reference list, but does not say which source its tables use.",
+        "No feeding trial on channa or arowana was found.",
+        "Claims about bites, a hot stomach or a brighter colour come from hobby pages and sellers."
+      ],
+      "ownerInput": [
+        "Do you feed superworms? How often, and to which fish? Add photos if it is true."
+      ],
+      "sources": [
+        {
+          "url": "https://ppid.kkp.go.id/upt/balai-riset-budidaya-ikan-hias-depok/news/detail/ulat-jerman-sebagai-pakan-alami-untuk-ikan-arwana/",
+          "title": "Ministry ornamental fish centre: superworms for arowana, 22 December 2026",
+          "checked": "read"
+        },
+        {
+          "url": "https://gdm.id/manfaat-ulat-jerman-untuk-ikan-channa/",
+          "title": "GDM: superworms for channa (sells fish products)",
+          "checked": "read"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28140633/",
+          "title": "Diets and calcium in mealworms and superworms",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=channa",
+          "title": "Google Trends Indonesia: rising topics for channa",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fishkeeping-superworm-snack-not-staple"
     },
     {
       "id": "fishkeeping-channa-maru-pale-colour-ketapang",
       "domain": "fishkeeping",
       "titleEn": "Channa Maru Turning Dark and Dull? Hold Off on the Ketapang",
       "titleId": "Warna Channa Maru Jadi Gosong? Jangan Buru-Buru Tambah Ketapang",
-      "status": "planned",
-      "plannedDate": "2027-01-12",
+      "status": "published",
+      "plannedDate": "2027-01-02",
       "angle": "The yellow fades, someone in the group says ketapang, and the tank turns brown while the fish stays dark. Start with what is easy to rule out instead: the water, the light and background, stress, then food. After that, be honest about ketapang. It lowers pH and tints the water, and nobody seems to have tested what it does for colour in snakeheads.",
       "reader": "Indonesian keepers of Channa marulioides whose fish turned dark or dull. Search intent: channa maru gosong, cara mengembalikan warna channa maru.",
       "whyNow": "Channa maru had the highest Google Trends average in Indonesia of three predator fish terms (7, against 6 for arwana super red and 2 for channa auranti, last 90 days). Search volume is low, so treat this as a weak signal. Colour loss, mental drop and ketapang return in recent hobby guides.",
       "keyPoints": [
         "Change one thing at a time and take a photo in the same light each time.",
-        "Ketapang lowers pH. In a Betta trial of 30 days, the highest dose (625 ppm) gave the lowest pH, 5.05.",
+        "In a Betta trial of 30 days with leaf extract, only the highest dose (625 ppm) clearly lowered pH, to 5.05. Extract doses do not convert to a number of leaves.",
         "Seriously Fish gives pH 6.0 to 8.0 and 22 to 30 C for this species. A hobby target of pH 5 is outside that range.",
         "Test KH first. Soft water changes pH faster.",
-        "The adult size is 65 cm and Seriously Fish asks for a tank of at least 2 m. Say this plainly.",
+        "The adult size is 65 cm. Seriously Fish calls it suitable only for public installations or the very largest private aquariums. It gives no tank size.",
         "Link to the water parameter article and the chloramine article."
       ],
       "unverified": [
@@ -151,159 +190,16 @@
           "title": "Google Trends Indonesia: three predator fish terms",
           "checked": "read"
         }
-      ]
-    },
-    {
-      "id": "qa-playwright-166-conditional-retries",
-      "domain": "qa",
-      "titleEn": "Retry Browser Crashes, Not Failed Assertions: Conditional Retries in Playwright 1.66",
-      "titleId": "Browser Crash Boleh Di-retry, Assertion Gagal Jangan: Retry Bersyarat di Playwright 1.66",
-      "status": "planned",
-      "plannedDate": "2027-01-15",
-      "angle": "With retries set to 2, a browser crash and a real bug get the same second chance, and the report cannot tell you which one you just forgave. Playwright 1.66 can decide from the error message. Build a small policy around that: infrastructure errors get another try, failed assertions get none, and every flaky pass stays visible.",
-      "reader": "QA engineers who own a Playwright suite in CI. Search intent: playwright retry only on specific error, playwright 1.66 retries.",
-      "whyNow": "Playwright 1.66.0 is from 10 December 2026. Flaky suites are an old problem, so the policy outlives the version. It continues the earlier article on retries with a feature that did not exist then.",
-      "keyPoints": [
-        "retries accepts a list of count and condition entries. The largest count that matches the error applies.",
-        "The latest failed attempt decides. A crash followed by an assertion failure gets only the assertion retries.",
-        "An entry without a condition always applies, so a general entry brings back the old problem.",
-        "retryStrategy deferred moves retries to the end of the queue. They still run in parallel.",
-        "A pass on retry is still reported as flaky. Track that number.",
-        "Mention the four breaking changes of 1.66 in one short box with a link, not as the subject."
       ],
-      "unverified": [
-        "Whether the command line option --retries accepts the list form.",
-        "How a broad condition such as Timeout behaves. It can also match a real product bug. Test this in a small demo."
-      ],
-      "ownerInput": [
-        "Permission to build a small public demo with one crash, one timeout and one assertion failure.",
-        "No examples, names or numbers from your employer."
-      ],
-      "sources": [
-        {
-          "url": "https://playwright.dev/docs/test-retries",
-          "title": "Playwright docs: Retries",
-          "checked": "read"
-        },
-        {
-          "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
-          "title": "Playwright 1.66.0 release",
-          "checked": "read"
-        },
-        {
-          "url": "https://playwright.dev/docs/release-notes",
-          "title": "Playwright release notes, section 1.66",
-          "checked": "read"
-        }
-      ]
-    },
-    {
-      "id": "fpv-elrs-4-flash-no-bind",
-      "domain": "fpv",
-      "titleEn": "ELRS Flashed Fine but Won't Bind? Compare the Radio and Receiver Versions First",
-      "titleId": "ELRS Sudah Di-flash tapi Tidak Mau Bind? Cocokkan Dulu Versi Radio dan Receiver",
-      "status": "planned",
-      "plannedDate": "2027-01-19",
-      "angle": "The flash succeeded, the bind phrase matches, and the receiver still ignores the radio. Most guides send you back to retype the phrase. Look at the version first, because a 3.x receiver and a 4.x radio will never talk to each other. If the versions match, work down from there: regulatory domain and band, bind phrase, the LED, then the UART that may be holding the receiver in bootloader.",
-      "reader": "Beginners with a new radio on 4.x and an older receiver on 3.x, or the reverse. Search intent: elrs not binding after flash, elrs 4 bind.",
-      "whyNow": "A thread with this exact problem started on IntoFPV on 13 December 2026 and had 698 views and 10 replies at the time of research. Searches for elrs configurator were rising in Indonesia. 4.2.0-RC1 is from 17 December 2026, so more pilots will flash soon.",
-      "keyPoints": [
-        "4.0.0 states that it is not compatible with 3.x, 2.x or 1.x. Version 4.1.0 works with every 4.x version.",
-        "Before an update from 3.x, save hardware.json and options.json. The update erases custom values.",
-        "STM32 hardware such as FrSky R9 and the Happymodel PP stays on 3.x.",
-        "SPI receivers are updated through Betaflight, not through the ExpressLRS Configurator.",
-        "The bind phrase is not a password.",
-        "Test failsafe on the bench without props after each update."
-      ],
-      "unverified": [
-        "The forum thread has no confirmed fix. Do not present its answers as the solution.",
-        "The claim that a UART can hold the receiver in bootloader comes from a forum reply. Find it in the ExpressLRS docs.",
-        "Check whether 4.2.0 is final before publishing."
-      ],
-      "ownerInput": [
-        "Your radio and receiver names and their ExpressLRS versions, if you use ExpressLRS.",
-        "Photos of the LED states and the WebUI version page."
-      ],
-      "sources": [
-        {
-          "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0",
-          "title": "ExpressLRS 4.0.0 release",
-          "checked": "read"
-        },
-        {
-          "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0",
-          "title": "ExpressLRS 4.1.0 release",
-          "checked": "read"
-        },
-        {
-          "url": "https://www.expresslrs.org/faq/",
-          "title": "ExpressLRS FAQ",
-          "checked": "read"
-        },
-        {
-          "url": "https://intofpv.com/t-elrs-flash-and-bind",
-          "title": "IntoFPV: ELRS Flash and Bind",
-          "checked": "read"
-        }
-      ]
-    },
-    {
-      "id": "fishkeeping-channa-auranti-seasonal-temperature",
-      "domain": "fishkeeping",
-      "titleEn": "Want a Channa Auranti? Find Out How Hot Your Room Gets First",
-      "titleId": "Mau Beli Channa Auranti? Cek Dulu Sepanas Apa Ruanganmu",
-      "status": "planned",
-      "plannedDate": "2027-01-22",
-      "angle": "Everyone posts the orange colour. Hardly anyone mentions that this fish comes from Assam, where the year has a cool season. In a hot lowland city that matters more than the price tag. Help the reader answer one thing before paying: can this room keep the water in range, and can it give the fish a cooler part of the year?",
-      "reader": "Buyers in hot Indonesian cities who see Channa auranti on social media. Search intent: cara merawat channa auranti, suhu channa auranti.",
-      "whyNow": "Radar Blitar published several Channa auranti articles in one week of December 2026. The two care articles that were read give no temperature. This is one outlet, not proof of a wide trend. Google Trends shows the lowest volume of the three fish terms.",
-      "keyPoints": [
-        "Seriously Fish gives 10 to 28 C and says the species must not stay at a constant temperature.",
-        "Log room and water temperature for two weeks before you buy.",
-        "Compare a fan, a chiller and a cooler room by cost and risk. Do not promise a result.",
-        "The tank base is 150 x 60 cm for a fish of 40 cm. A shop article says 100 x 40 cm.",
-        "Close the lid tightly, but leave humid air above the water. Snakeheads breathe at the surface and jump.",
-        "Temperament: Seriously Fish calls it aggressive to its own kind. A shop article calls it calm."
-      ],
-      "unverified": [
-        "What happens at a constant 28 to 30 C over years. No study was found.",
-        "Another guide gives 24 to 27 C. Show the conflict.",
-        "Current prices. None of the sources that were read give one."
-      ],
-      "ownerInput": [
-        "Do you keep Channa auranti? If not, write it as research for a buyer.",
-        "A temperature log of your own room or of the 120 cm tank, if you want real data in the article."
-      ],
-      "sources": [
-        {
-          "url": "https://seriouslyfish.com/species/channa-aurantimaculata",
-          "title": "Seriously Fish: Channa aurantimaculata",
-          "checked": "read"
-        },
-        {
-          "url": "https://blitarkawentar.jawapos.com/lifestyle/2612070029/ikan-channa-auranti-punya-warna-eksotis-ini-cara-merawat-predator-air-tawar-agar-tetap-sehat",
-          "title": "Radar Blitar: Channa auranti care, 7 December 2026",
-          "checked": "read"
-        },
-        {
-          "url": "https://www.kompasiana.com/darwindarwin6183/6a8d2a1734777c7fcb07eeb3/channa-auranti-kenapa-ikan-predator-ini-jadi-rebutan-para-kolektor",
-          "title": "Kompasiana: article by a fish shop owner",
-          "checked": "read"
-        },
-        {
-          "url": "https://www.akuarium.my/guides/channa-auranti-care-malaysia/",
-          "title": "Akuarium.my: Channa auranti care",
-          "checked": "snippet"
-        }
-      ]
+      "canonicalGroup": "fishkeeping-channa-maru-pale-colour-ketapang"
     },
     {
       "id": "notes-npm-12-install-scripts-allowlist",
       "domain": "notes",
       "titleEn": "npm 12 Install Succeeds but the Build Breaks? Check the Blocked Scripts",
       "titleId": "Install di npm 12 Sukses, tapi Build-nya Rusak? Cek Script yang Diblokir",
-      "status": "planned",
-      "plannedDate": "2027-01-26",
+      "status": "published",
+      "plannedDate": "2027-01-02",
       "angle": "The install ends green, so you look for the bug everywhere except there. npm 12 skipped the install scripts of your dependencies, and the missing piece only shows up in the build or at run time. Get ahead of it by putting the allowlist in the repo and reviewing it like code. The same list also limits what a coding agent can run when it adds a package.",
       "reader": "Developers and QA engineers who maintain Node projects and CI. Search intent: npm 12 allowScripts, postinstall not running.",
       "whyNow": "npm 12.0.0 is from 8 July 2026, but Node 22, 24 and 26 still ship older npm versions. The Node 27 alpha already has npm 12.2.3, and Node 27 is due in April 2027. Many projects will meet the change then. Agents that install packages are a current security topic.",
@@ -351,15 +247,598 @@
           "title": "Node.js: new release schedule",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-npm-12-install-scripts-allowlist"
+    },
+    {
+      "id": "fpv-indonesia-drone-rules-under-250-gram",
+      "domain": "fpv",
+      "titleEn": "Your Drone Weighs 249 Grams. Which Indonesian Rules Still Apply?",
+      "titleId": "Drone-mu Cuma 249 Gram. Aturan Mana yang Tetap Berlaku?",
+      "status": "published",
+      "plannedDate": "2027-01-02",
+      "angle": "The shop says that a drone under 250 grams is free of rules. In the regulation, 250 grams shows up in the registration part. Height, daylight, line of sight and crowds are separate rules, and they do not mention a light drone. Read the text together with the reader and end with a short check before each flight.",
+      "reader": "New owners of a DJI Mini, Lito or Neo in Indonesia. Search intent: izin drone, aturan drone di bawah 250 gram.",
+      "whyNow": "DJI Mini 5 Pro was up 400% on Google Trends Indonesia (last 90 days, read on 1 January 2027), and dji neo was the most searched of five drone terms. Many of these drones are close to 250 grams. There is no new rule for small drones, so do not write that there is one.",
+      "keyPoints": [
+        "PM 63/2021, 107.89: registration is for drones of more than 250 grams, up to 25 kg.",
+        "DJI lists the Mini 5 Pro at 249.9 g with a tolerance of 4 g, so one unit can be over the line. A bigger battery adds weight too.",
+        "Fly between sunrise and sunset (107.29) and keep the drone in sight without a device (107.31). FPV goggles need an observer.",
+        "The limit is 120 m above ground. The rule has an exception close to tall buildings.",
+        "Controlled airspace and airport zones need approval, also below 120 m (PM 37/2020).",
+        "UU 21/2025 sets heavy penalties for prohibited and restricted airspace.",
+        "State clearly that this is not legal advice."
+      ],
+      "unverified": [
+        "No text that was read says that drones under 250 grams are exempt, and none says it in so many words the other way. Ask the DKPPU or AirNav.",
+        "How the hobby section 107.2 is applied in practice.",
+        "UU 21/2025 does not name drones in the part that was read. Its implementing rules were not found.",
+        "Whether PM 63/2021 was changed after 2021."
+      ],
+      "ownerInput": [
+        "Your drone on a scale, with a photo.",
+        "Have you ever used SIDOPI-GO? Only use it if it is true."
+      ],
+      "sources": [
+        {
+          "url": "https://www.peraturan.go.id/files/bn820-2021.pdf",
+          "title": "PM 63/2021, civil aviation safety rules part 107",
+          "checked": "read"
+        },
+        {
+          "url": "https://peraturan.go.id/files/bn579-2020.pdf",
+          "title": "PM 37/2020, drones in Indonesian airspace",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.peraturan.go.id/files/uu-no-21-tahun-2025.pdf",
+          "title": "UU 21/2025, airspace management",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.dji.com/global/mini-5-pro/specs",
+          "title": "DJI Mini 5 Pro specifications",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=dji%20mini%205%20pro,dji%20neo,dji%20air%203s,drone%20murah,izin%20drone",
+          "title": "Google Trends Indonesia: five drone terms",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fpv-indonesia-drone-rules-under-250-gram"
+    },
+    {
+      "id": "notes-claude-code-env-deny-not-enough",
+      "domain": "notes",
+      "titleEn": "Blocking .env in Claude Code Is Not Enough. Keep Real Secrets Out of the Project",
+      "titleId": "Memblokir .env di Claude Code Belum Cukup. Jangan Simpan Secret Asli di Folder Project",
+      "status": "published",
+      "plannedDate": "2027-01-03",
+      "angle": "You add a deny rule for .env and feel safe. The rule stops the obvious read, but the docs themselves list ways around it, such as a grep over the whole folder or a small script. Show the rule, show its gaps, then build the layers that hold: no real keys in the project, keys with a spending limit, and a sandbox.",
+      "reader": "Developers and QA engineers who run Claude Code or OpenCode in a project with API keys. Search intent: claude code env file, stop ai agent reading secrets.",
+      "whyNow": "claude code averaged about 70 of 100 on Google Trends Indonesia (last 90 days), and api key was a strong term too. A post by a developer whose keys leaked had 434 points on Hacker News in December 2026.",
+      "keyPoints": [
+        "Read(./.env) in permissions.deny blocks the file tools of Claude Code.",
+        "The docs say that grep -r in that folder, or a script that opens the file itself, can still read it. They point to the sandbox.",
+        "OpenCode asks before it reads .env by default, but allows most other actions.",
+        "A key with a hard spending limit turns a leak into a small problem.",
+        "Use a fake key for every demo and screenshot.",
+        "Link to the ChatGPT Desktop article: that one is about what an app sends, this one is about what an agent can open."
+      ],
+      "unverified": [
+        "The developer in the December post calls the leak path a best guess. Say so.",
+        "The claim that .claudeignore has no effect. Test it in the current version.",
+        "The sandbox page was not read. Read it before you write the steps."
+      ],
+      "ownerInput": [
+        "A demo with a fake key: the deny rule, a grep that gets past it, then the sandbox."
+      ],
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/permissions",
+          "title": "Claude Code docs: Permissions",
+          "checked": "read"
+        },
+        {
+          "url": "https://opencode.ai/docs/permissions/",
+          "title": "OpenCode docs: Permissions",
+          "checked": "read"
+        },
+        {
+          "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+          "title": "Towards a more secure local environment",
+          "checked": "read"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/sandboxing",
+          "title": "Claude Code docs: Sandboxing",
+          "checked": "not-read"
+        }
+      ],
+      "canonicalGroup": "notes-claude-code-env-deny-not-enough"
+    },
+    {
+      "id": "fpv-analog-on-dji-goggles-check-firmware",
+      "domain": "fpv",
+      "titleEn": "Want Analog Video on DJI Goggles 3 or N3? Check the Firmware Before You Update",
+      "titleId": "Mau Pakai Video Analog di DJI Goggles 3 atau N3? Cek Firmware Sebelum Update",
+      "status": "published",
+      "plannedDate": "2027-01-03",
+      "angle": "DJI goggles can now receive analog video without an external receiver, thanks to community mods. The catch is the firmware: each mod works on a few versions only, and one routine update can close the door. Match the goggles, the firmware and the mod first, then be honest about the risk of a dead pair of goggles.",
+      "reader": "Owners of DJI goggles who want to fly a cheap analog whoop. Search intent: dji goggles 3 analog, dji goggles n3 analog.",
+      "whyNow": "Oscar Liang compared these mods in late December 2026 and DroneXL covered a latency test on 25 December. This is global hobby news. There is no evidence of demand in Indonesia yet.",
+      "keyPoints": [
+        "Write down the firmware version before you touch the update button.",
+        "Oscar Liang lists Goggles 3 on 01.00.1600 and N3 on 01.00.0900 as working.",
+        "Goggles 3 on 01.00.1700 is not supported by Tinkerglass. Tinkerglass added N3 01.00.1500 on 30 December. OpenN3Display needs N3 on 01.00.0900.",
+        "The Tinkerglass page already calls N3 01.00.1500 new, so lists change within days.",
+        "Do not count on a downgrade.",
+        "A mod can brick the goggles and can end the warranty."
+      ],
+      "unverified": [
+        "All versions change weekly. Read both pages again on the writing day.",
+        "How Indonesian sellers handle the warranty after a mod.",
+        "Latency figures come from one tester."
+      ],
+      "ownerInput": [
+        "Which goggles and firmware do you have, and did you try a mod? If not, the article must say that it is a compatibility guide, not a test."
+      ],
+      "sources": [
+        {
+          "url": "https://oscarliang.com/dji-goggles-mods/",
+          "title": "Oscar Liang: every analog mod for DJI goggles",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/tinkerglass-org/tinkerglass-mod-analog",
+          "title": "Tinkerglass analog mod",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/nitinbngowda/OpenN3Display",
+          "title": "OpenN3Display",
+          "checked": "read"
+        },
+        {
+          "url": "https://dronexl.co/2026/12/25/bardwell-visor-vs-tinkerglass-dji-goggles-3-analog-shootout/",
+          "title": "DroneXL: Visor against Tinkerglass",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fpv-analog-on-dji-goggles-check-firmware"
+    },
+    {
+      "id": "fishkeeping-filter-media-order",
+      "domain": "fishkeeping",
+      "titleEn": "What Order Should Aquarium Filter Media Go In? Catch the Dirt First, Then Feed the Bacteria",
+      "titleId": "Susunan Media Filter Aquarium: Saring Kotoran Dulu, Baru Media Bakteri",
+      "status": "published",
+      "plannedDate": "2027-01-03",
+      "angle": "Ask three shops about filter order and you get three answers, mostly about where the carbon goes. Follow the water instead. Each layer has one job, and the job decides its place. Then apply it to a predator tank, where the solid waste is the real problem.",
+      "reader": "Beginners who set up a top filter, canister or sump. Search intent: susunan filter aquarium, urutan media filter.",
+      "whyNow": "A query that starts with susunan filter aquarium was up 400% on Google Trends Indonesia (last 90 days, read on 1 January 2027). The question comes back every year.",
+      "keyPoints": [
+        "Mechanical media first, so the rest does not clog. The guides that were read agree on this.",
+        "Biological media after the mechanical stage. The guides disagree on whether carbon goes before it or after it.",
+        "Chemical media is optional. Explain when it helps.",
+        "Show where guides disagree, and say that no controlled test was found.",
+        "Dirt in the sponge still rots in the water until you rinse it.",
+        "Link to the sump cleaning article and the filter reset article."
+      ],
+      "unverified": [
+        "No controlled test that compares media orders was found.",
+        "The claim that early carbon starves the bacteria has no source."
+      ],
+      "ownerInput": [
+        "A photo or a simple drawing of your own filter, with the media and the cleaning interval. Without it the article stays generic."
+      ],
+      "sources": [
+        {
+          "url": "https://aquariumcoop.com/blogs/faqs/what-order-should-i-put-the-aquarium-filter-media",
+          "title": "Aquarium Co-Op: filter media order",
+          "checked": "read"
+        },
+        {
+          "url": "https://nakamaaquatics.id/apa-media-filter-paling-baik-susunannya/",
+          "title": "Nakama Aquatics: filter media order",
+          "checked": "read"
+        },
+        {
+          "url": "https://aquair.id/urutan-filter-aquarium/",
+          "title": "Aquair: aquarium filter order",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=aquarium",
+          "title": "Google Trends Indonesia: rising queries for aquarium",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fishkeeping-filter-media-order"
+    },
+    {
+      "id": "qa-playwright-166-conditional-retries",
+      "domain": "qa",
+      "titleEn": "Retry Browser Crashes, Not Failed Assertions: Conditional Retries in Playwright 1.66",
+      "titleId": "Browser Crash Boleh Di-retry, Assertion Gagal Jangan: Retry Bersyarat di Playwright 1.66",
+      "status": "published",
+      "plannedDate": "2027-01-04",
+      "angle": "With retries set to 2, a browser crash and a real bug get the same second chance, and the report cannot tell you which one you just forgave. Playwright 1.66 can decide from the error message. Build a small policy around that: infrastructure errors get another try, failed assertions get none, and every flaky pass stays visible.",
+      "reader": "QA engineers who own a Playwright suite in CI. Search intent: playwright retry only on specific error, playwright 1.66 retries.",
+      "whyNow": "Playwright 1.66.0 is from 10 December 2026. Flaky suites are an old problem, so the policy outlives the version. It continues the earlier article on retries with a feature that did not exist then.",
+      "keyPoints": [
+        "retries accepts a list of count and condition entries. The largest count that matches the error applies.",
+        "The latest failed attempt decides. A crash followed by an assertion failure gets only the assertion retries.",
+        "An entry without a condition always applies, so a general entry brings back the old problem.",
+        "retryStrategy deferred moves retries to the end of the queue. They still run in parallel.",
+        "A pass on retry is still reported as flaky. Track that number.",
+        "Mention the four breaking changes of 1.66 in one short box with a link, not as the subject."
+      ],
+      "unverified": [
+        "Whether the command line option --retries accepts the list form.",
+        "How a broad condition such as Timeout behaves. It can also match a real product bug. Test this in a small demo."
+      ],
+      "ownerInput": [
+        "Permission to build a small public demo with one crash, one timeout and one assertion failure.",
+        "No examples, names or numbers from your employer."
+      ],
+      "sources": [
+        {
+          "url": "https://playwright.dev/docs/test-retries",
+          "title": "Playwright docs: Retries",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+          "title": "Playwright 1.66.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://playwright.dev/docs/release-notes",
+          "title": "Playwright release notes, section 1.66",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "qa-playwright-166-conditional-retries"
+    },
+    {
+      "id": "fpv-elrs-4-flash-no-bind",
+      "domain": "fpv",
+      "titleEn": "ELRS Flashed Fine but Won't Bind? Compare the Radio and Receiver Versions First",
+      "titleId": "ELRS Sudah Di-flash tapi Tidak Mau Bind? Cocokkan Dulu Versi Radio dan Receiver",
+      "status": "published",
+      "plannedDate": "2027-01-04",
+      "angle": "The flash succeeded, the bind phrase matches, and the receiver still ignores the radio. Most guides send you back to retype the phrase. Look at the version first, because a 3.x receiver and a 4.x radio will never talk to each other. If the versions match, work down from there: regulatory domain and band, bind phrase, the LED, then the UART that may be holding the receiver in bootloader.",
+      "reader": "Beginners with a new radio on 4.x and an older receiver on 3.x, or the reverse. Search intent: elrs not binding after flash, elrs 4 bind.",
+      "whyNow": "A thread with this exact problem started on IntoFPV on 13 December 2026 and had 698 views and 10 replies at the time of research. Searches for elrs configurator were rising in Indonesia. 4.2.0-RC1 is from 17 December 2026, so more pilots will flash soon.",
+      "keyPoints": [
+        "4.0.0 states that it is not compatible with 3.x, 2.x or 1.x. Version 4.1.0 works with every 4.x version.",
+        "Before an update from 3.x, save hardware.json and options.json. The update erases custom values.",
+        "STM32 hardware such as FrSky R9 and the Happymodel PP stays on 3.x.",
+        "SPI receivers are updated through Betaflight, not through the ExpressLRS Configurator.",
+        "The bind phrase is not a password.",
+        "Test failsafe on the bench without props after each update."
+      ],
+      "unverified": [
+        "The forum thread has no confirmed fix. Do not present its answers as the solution.",
+        "The claim that a UART can hold the receiver in bootloader comes from a forum reply. Find it in the ExpressLRS docs.",
+        "Check whether 4.2.0 is final before publishing."
+      ],
+      "ownerInput": [
+        "Your radio and receiver names and their ExpressLRS versions, if you use ExpressLRS.",
+        "Photos of the LED states and the WebUI version page."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0",
+          "title": "ExpressLRS 4.0.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0",
+          "title": "ExpressLRS 4.1.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.expresslrs.org/faq/",
+          "title": "ExpressLRS FAQ",
+          "checked": "read"
+        },
+        {
+          "url": "https://intofpv.com/t-elrs-flash-and-bind",
+          "title": "IntoFPV: ELRS Flash and Bind",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fpv-elrs-4-flash-no-bind"
+    },
+    {
+      "id": "fishkeeping-white-spot-comes-back",
+      "domain": "fishkeeping",
+      "titleEn": "White Spot on a Predator Fish: Why the Spots Disappear and Then Come Back",
+      "titleId": "White Spot pada Ikan Predator: Kenapa Bintiknya Hilang lalu Muncul Lagi",
+      "status": "published",
+      "plannedDate": "2027-01-04",
+      "angle": "The spots are gone, the treatment stops, and a week later they are back. The parasite never left. It was in a stage that you cannot see and that treatment does not reach. Explain the cycle, then look honestly at the advice to turn up the heater, because the temperature that kills it is too hot for some predators. No doses in this one.",
+      "reader": "Keepers with a sick fish who need to understand the next days. Search intent: white spot ikan, bintik putih pada ikan.",
+      "whyNow": "The weather agency expects the peak of the rainy season for Java, Bali and Nusa Tenggara in January or February 2027, and hobby pages link white spot to sudden temperature drops. The search evidence is weak: no Trends figure was found.",
+      "keyPoints": [
+        "It is a parasite, Ichthyophthirius multifiliis, not a fungus.",
+        "Only the free-swimming stage is open to treatment.",
+        "The cycle is faster in warm water: 5 to 7 days at 21 C, 30 to 40 days at 10 C.",
+        "In one lab study the cysts released new parasites in about 12 hours at 30 C. So 30 C speeds up that stage and does not stop it.",
+        "A state fact sheet gives 32 C as the temperature that kills the free-swimming stage. Seriously Fish gives 22 to 28 C for Asian arowana.",
+        "Link to the quarantine article."
+      ],
+      "unverified": [
+        "Safe heat limits for channa and arowana during treatment.",
+        "Any dose of salt or medicine. Leave doses out.",
+        "The link between rain and white spot comes from a hobby page."
+      ],
+      "ownerInput": [
+        "Your own case with photos, if you had one.",
+        "Tank temperature on a rainy night, if you have measured it."
+      ],
+      "sources": [
+        {
+          "url": "https://www.adfg.alaska.gov/static/species/disease/pdfs/fishdiseases/white_spot_disease.pdf",
+          "title": "Alaska Department of Fish and Game: white spot disease",
+          "checked": "read"
+        },
+        {
+          "url": "https://folia.paru.cas.cz/doi/10.14411/fp.2015.013.html",
+          "title": "Forwood et al. 2015: temperature and the parasite (abstract)",
+          "checked": "read"
+        },
+        {
+          "url": "https://vcahospitals.com/know-your-pet/fish-white-spot-disease",
+          "title": "VCA Animal Hospitals: fish white spot disease",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.seriouslyfish.com/species/scleropages-formosus",
+          "title": "Seriously Fish: Asian arowana",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.antaranews.com/berita/5889483",
+          "title": "ANTARA: rainy season forecast",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fishkeeping-white-spot-comes-back"
+    },
+    {
+      "id": "fishkeeping-channa-auranti-seasonal-temperature",
+      "domain": "fishkeeping",
+      "titleEn": "Want a Channa Auranti? Find Out How Hot Your Room Gets First",
+      "titleId": "Mau Beli Channa Auranti? Cek Dulu Sepanas Apa Ruanganmu",
+      "status": "published",
+      "plannedDate": "2027-01-05",
+      "angle": "Everyone posts the orange colour. Hardly anyone mentions that this fish comes from Assam, where the year has a cool season. In a hot lowland city that matters more than the price tag. Help the reader answer one thing before paying: can this room keep the water in range, and can it give the fish a cooler part of the year?",
+      "reader": "Buyers in hot Indonesian cities who see Channa auranti on social media. Search intent: cara merawat channa auranti, suhu channa auranti.",
+      "whyNow": "Radar Blitar published several Channa auranti articles in one week of December 2026. The two care articles that were read give no temperature. This is one outlet, not proof of a wide trend. Google Trends shows the lowest volume of the three fish terms.",
+      "keyPoints": [
+        "Seriously Fish gives 10 to 28 C and says the species must not stay at a constant temperature.",
+        "Log room and water temperature for two weeks before you buy.",
+        "Compare a fan, a chiller and a cooler room by cost and risk. Do not promise a result.",
+        "The tank base is 150 x 60 cm for a fish of 40 cm. A shop article says 100 x 40 cm.",
+        "Close the lid tightly, but leave humid air above the water. Snakeheads breathe at the surface and jump.",
+        "Temperament: Seriously Fish calls it aggressive to its own kind. A shop article calls it calm."
+      ],
+      "unverified": [
+        "What happens at a constant 28 to 30 C over years. No study was found.",
+        "Another guide gives 24 to 27 C. Show the conflict.",
+        "Current prices. None of the sources that were read give one."
+      ],
+      "ownerInput": [
+        "Do you keep Channa auranti? If not, write it as research for a buyer.",
+        "A temperature log of your own room or of the 120 cm tank, if you want real data in the article."
+      ],
+      "sources": [
+        {
+          "url": "https://seriouslyfish.com/species/channa-aurantimaculata",
+          "title": "Seriously Fish: Channa aurantimaculata",
+          "checked": "read"
+        },
+        {
+          "url": "https://blitarkawentar.jawapos.com/lifestyle/2612070029/ikan-channa-auranti-punya-warna-eksotis-ini-cara-merawat-predator-air-tawar-agar-tetap-sehat",
+          "title": "Radar Blitar: Channa auranti care, 7 December 2026",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.kompasiana.com/darwindarwin6183/6a8d2a1734777c7fcb07eeb3/channa-auranti-kenapa-ikan-predator-ini-jadi-rebutan-para-kolektor",
+          "title": "Kompasiana: article by a fish shop owner",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.akuarium.my/guides/channa-auranti-care-malaysia/",
+          "title": "Akuarium.my: Channa auranti care",
+          "checked": "snippet"
+        }
+      ],
+      "canonicalGroup": "fishkeeping-channa-auranti-seasonal-temperature"
+    },
+    {
+      "id": "notes-claude-code-to-opencode-checklist",
+      "domain": "notes",
+      "titleEn": "Moving From Claude Code to OpenCode: What Carries Over and What You Must Set Up Again",
+      "titleId": "Pindah dari Claude Code ke OpenCode: Apa yang Ikut, Apa yang Harus Diatur Ulang",
+      "status": "published",
+      "plannedDate": "2027-01-05",
+      "angle": "The instructions mostly survive the move. The safety rules do not, and that is the part people notice too late. Treat this as a moving checklist, not a fight about which tool is better, and end with a setup that works in both.",
+      "reader": "Claude Code users who want to try OpenCode without losing their setup. Search intent: opencode vs claude code, migrate claude code to opencode.",
+      "whyNow": "OpenCode is a Breakout topic next to claude code on Google Trends Indonesia, and opencode itself averaged about 70 of 100 in its own comparison (last 90 days, read on 1 January 2027). A Hacker News thread about leaving Claude Code had 1,422 points in December 2026.",
+      "keyPoints": [
+        "OpenCode reads CLAUDE.md when a folder has no AGENTS.md, and it loads .claude skills.",
+        "By default OpenCode allows most actions and asks before it reads .env.",
+        "The rule order differs: in OpenCode the last match wins. Claude Code checks deny, then ask, then allow.",
+        "Hooks, subagents and .mcp.json need to be ported by hand, according to one vendor test.",
+        "Finish with one AGENTS.md that both tools can read."
+      ],
+      "unverified": [
+        "The porting test is from Requesty, which sells a gateway. Repeat the important parts.",
+        "Whether a Claude subscription can be used in OpenCode now. Sources conflict, so read the current terms of both."
+      ],
+      "ownerInput": [
+        "One real move of a small personal repo: what worked, what broke, with screenshots.",
+        "Nothing from your employer's repos."
+      ],
+      "sources": [
+        {
+          "url": "https://opencode.ai/docs/rules/",
+          "title": "OpenCode docs: Rules",
+          "checked": "read"
+        },
+        {
+          "url": "https://opencode.ai/docs/permissions/",
+          "title": "OpenCode docs: Permissions",
+          "checked": "read"
+        },
+        {
+          "url": "https://code.claude.com/docs/en/permissions",
+          "title": "Claude Code docs: Permissions",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.requesty.ai/blog/claude-code-to-opencode-migration",
+          "title": "Requesty: Claude Code to OpenCode migration",
+          "checked": "read"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=51002896",
+          "title": "Hacker News: where did you move to from Claude Code",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=opencode,chatgpt%20desktop,playwright%20mcp,mutation%20testing,api%20key",
+          "title": "Google Trends Indonesia: opencode against other terms",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "notes-claude-code-to-opencode-checklist"
+    },
+    {
+      "id": "fpv-dji-mini-5-pro-or-air-3s",
+      "domain": "fpv",
+      "titleEn": "DJI Mini 5 Pro or Air 3S? The Main Sensor Is the Same Size, So Compare the Rest",
+      "titleId": "DJI Mini 5 Pro atau Air 3S? Ukuran Sensor Utamanya Sama, Jadi Bandingkan yang Lain",
+      "status": "published",
+      "plannedDate": "2027-01-05",
+      "angle": "People compare the main cameras for weeks, and on paper they are nearly the same. The real choice is somewhere else: a second camera with a longer lens, or a drone that weighs about 470 grams less. Ask how the reader travels and what they film, and the answer comes quickly.",
+      "reader": "Buyers who have narrowed it down to these two. Search intent: dji mini 5 pro vs air 3s, drone dji terbaik untuk traveling.",
+      "whyNow": "On Google Trends Indonesia (last 90 days, read on 1 January 2027), DJI Mini 5 Pro was up 400% and DJI Air 3S was up 190%. This is the strongest search signal of the drone ideas.",
+      "keyPoints": [
+        "Weight: 249.9 g with a tolerance of 4 g, against 724 g.",
+        "Both have a 1-inch main sensor with 50 MP and f/1.8.",
+        "Only the Air 3S has a second camera at 70 mm.",
+        "Maximum flight time in the DJI specifications: 36 minutes, or 52 with the bigger battery, against 45 minutes.",
+        "Weight matters for registration. Link to the article on drones of 249 grams.",
+        "A short note on the cheaper Lito models for readers who need neither."
+      ],
+      "unverified": [
+        "Current prices in Indonesia. The prices that were read are launch prices or have no date.",
+        "Image quality. The same sensor size does not prove the same result.",
+        "The Air 4 is only a rumour. Do not use it as an argument."
+      ],
+      "ownerInput": [
+        "Do you own or have you flown one of them? If not, call it a comparison of specifications, not a review.",
+        "A price check in two shops on the writing day."
+      ],
+      "sources": [
+        {
+          "url": "https://www.dji.com/global/mini-5-pro/specs",
+          "title": "DJI Mini 5 Pro specifications",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.dji.com/global/air-3s/specs",
+          "title": "DJI Air 3S specifications",
+          "checked": "read"
+        },
+        {
+          "url": "https://inet.detik.com/consumer/d-8148146/dji-mini-5-dan-mic-3-rilis-di-indonesia-segini-harganya",
+          "title": "detikInet: DJI Mini 5 launch prices in Indonesia",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=drone",
+          "title": "Google Trends Indonesia: rising topics for drone",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fpv-dji-mini-5-pro-or-air-3s"
+    },
+    {
+      "id": "notes-coding-test-full-disk-access",
+      "domain": "notes",
+      "titleEn": "A Coding Test Asked for Full Disk Access. Don't Run It on Your Main Laptop",
+      "titleId": "Tes Coding Minta Full Disk Access? Jangan Dikerjakan di Laptop Utama",
+      "status": "published",
+      "plannedDate": "2027-01-06",
+      "angle": "You need the job, so saying no feels risky. But a take-home test is still code from a stranger, even when the company is real. Show a way to say yes without handing over your whole laptop: a throwaway machine with no credentials on it, a quick look at the project before the first install, and a polite reply for when the request goes too far.",
+      "reader": "Developers and QA engineers who apply for jobs and cannot easily refuse a test. Search intent: is this coding test safe, full disk access interview.",
+      "whyNow": "A Hacker News thread on this exact question had 1,179 points and 785 comments in late December 2026. A joint advisory of September 2026 describes fake interviews that infect developers. The isolation method does not depend on one tool or one campaign.",
+      "keyPoints": [
+        "Two different risks: a real platform that asks for broad permissions, and a fake recruiter who sends malware.",
+        "Microsoft advises an isolated environment for coding tests, such as a virtual machine that is discarded afterwards.",
+        "Update VS Code first: versions before 1.145.3 could run code before the trust question (CVE-2026-70094). Then keep an unknown project in Restricted Mode, and still prefer a disposable machine.",
+        "Read package.json scripts and .vscode/tasks.json before the first install.",
+        "Red flags: short links, new accounts, paste-and-run commands, requests to turn off protection.",
+        "Link to the 2026 developer job market article and the layoff article."
+      ],
+      "unverified": [
+        "The Full Disk Access claim about HackerRank comes from one anonymous post. Do not present it as company practice. The HackerRank help article was not read.",
+        "The figure of 30,000 infected devices was seen only in search results. Read the advisory first.",
+        "The default of task.allowAutomaticTasks: the VS Code docs say off, another source says on. Test it in the current version.",
+        "The Apple page that explains Full Disk Access is still to be found."
+      ],
+      "ownerInput": [
+        "Did you ever get a coding test that asked for broad permissions? Only use it if it is true and you may share it.",
+        "Which setup do you prefer to show: virtual machine, second user account or old laptop?"
+      ],
+      "sources": [
+        {
+          "url": "https://news.ycombinator.com/item?id=51090202",
+          "title": "Hacker News: Is requiring Full Disk Access for a coding test normal now?",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/",
+          "title": "Microsoft: malware delivered through fake developer job interviews",
+          "checked": "read"
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/editor/workspace-trust",
+          "title": "VS Code: Workspace Trust",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.cyber.gov.au/advisory/north-korean-waterplum-commonly-referred-to-as-contagious-interview-cyber-actor-group-targeting-it-professionals",
+          "title": "Joint advisory on WaterPlum, 18 September 2026",
+          "checked": "snippet"
+        },
+        {
+          "url": "https://hackerrank-knowledge-base.help.usepylon.com/articles/5973590014",
+          "title": "HackerRank Desktop App Mode",
+          "checked": "snippet"
+        },
+        {
+          "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+          "title": "Pluto Security: code runs before the trust prompt in AI editors",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "notes-coding-test-full-disk-access"
     },
     {
       "id": "fpv-first-whoop-three-lock-ins",
       "domain": "fpv",
       "titleEn": "Buying Your First Whoop? Choose the Radio, Video System and Battery Before the Drone",
       "titleId": "Beli Whoop Pertama? Tentukan Dulu Radio, Sistem Video, dan Baterainya, Baru Pilih Drone-nya",
-      "status": "planned",
-      "plannedDate": "2027-01-29",
+      "status": "published",
+      "plannedDate": "2027-01-06",
       "angle": "Beginners spend weeks comparing drones, and the drone is the part they will crash and replace. The radio, the goggles and the batteries are what stay, and they decide which drones can come next. Settle those three first, and the list of whoops that fit gets short on its own.",
       "reader": "Beginners who finished some simulator hours and want a first real FPV drone. Search intent: first tiny whoop, drone fpv untuk pemula.",
       "whyNow": "Whoops and beginner builds lead the IntoFPV boards that guests can read. Of the threads started in November and December 2026, the two with the most views were a small frame choice (1,473) and a first whoop (1,448). The decision order does not expire with a product.",
@@ -367,8 +846,8 @@
         "Radio: check the ExpressLRS major version of the radio and the receiver. Versions 3 and 4 do not connect.",
         "Video: analog, DJI, Walksnail and HDZero need matching goggles. Link to the O4 comparison article.",
         "Battery: a 1S pack for a 75 mm whoop is typically 450 to 580 mAh. Count packs, charger and connector in the budget.",
-        "Compare listed weight with measured weight. One O4 whoop is listed at 41.5 g, and a review measured 58.5 g with its battery.",
-        "Indonesian rule PM 63/2021 limits small drones to 120 m. Check how it applies to hobby flights.",
+        "Shop weights are without the battery. One O4 whoop is listed at 41.5 g, measured 42.2 g, and weighs 58.5 g with a 680 mAh battery.",
+        "PM 63/2021 section 107.2 makes the height, daylight, sight and crowd rules apply to hobby flights.",
         "End with a one-page decision table, not with a best drone."
       ],
       "unverified": [
@@ -407,15 +886,77 @@
           "title": "Oscar Liang: Meteor75 Pro with O4 Wide",
           "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-first-whoop-three-lock-ins"
+    },
+    {
+      "id": "fishkeeping-channa-marulius-ban-list",
+      "domain": "fishkeeping",
+      "titleEn": "Channa Marulius Is on Indonesia's List of Banned Fish. Is That Really What the Shop Is Selling?",
+      "titleId": "Channa Marulius Masuk Daftar Ikan yang Dilarang. Apakah yang Dijual di Toko Benar Marulius?",
+      "status": "published",
+      "plannedDate": "2027-01-06",
+      "angle": "People search this name before they buy, and the same name is in the annex of a ministry ban. But shops use marulius loosely, and the Indonesian fish that looks like it is another species, Channa marulioides, the one sold as maru. Read the rule, untangle the two names, and give the reader questions for the seller.",
+      "reader": "Channa buyers who search the name before they pay. Search intent: channa marulius, ikan yang dilarang dipelihara.",
+      "whyNow": "channa marulius was up 350% on Google Trends Indonesia (last 90 days, read on 1 January 2027). In April 2026 the ministry said that the rule was under revision, so check for a new version first.",
+      "keyPoints": [
+        "Permen KP 19/2020, article 3: nobody may farm, keep or distribute the listed harmful fish.",
+        "The annex has two lists: dangerous fish and harmful fish. Channa marulius is number 22 and Channa argus number 21 on the harmful list. The penalty is in UU 31/2004, article 88, not in the regulation.",
+        "Seriously Fish says that marulius and marulioides are often confused, and that the spot on the tail is not a safe way to tell them apart.",
+        "Questions for the seller: scientific name, origin and papers.",
+        "Officers destroyed 63 predator fish from one Jakarta shop in February 2025.",
+        "State clearly that this is not legal advice. Do not call any fish for sale legal or illegal from a photo."
+      ],
+      "unverified": [
+        "Whether the revised rule is now in force. Check the ministry legal site before publishing.",
+        "Which species the fish sold as green marulius really is.",
+        "How the ministry treats a wrongly labelled fish."
+      ],
+      "ownerInput": [
+        "Do you keep a fish with this name? Nothing about your own fish is assumed here.",
+        "Photos of shop labels, with permission."
+      ],
+      "sources": [
+        {
+          "url": "https://peraturan.bpk.go.id/Download/151860/Permen%20KKP%20Nomor%2019%20tahun%202020.pdf",
+          "title": "Permen KP 19/2020 with annex",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.seriouslyfish.com/species/channa-marulius",
+          "title": "Seriously Fish: Channa marulius",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.seriouslyfish.com/species/channa-marulioides",
+          "title": "Seriously Fish: Channa marulioides",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.liputan6.com/bisnis/read/5924492/puluhan-ikan-predator-dimusnahkan-kkp-toko-ikan-hias-di-kramat-jati-rugi-rp-68-juta",
+          "title": "Liputan6: predator fish destroyed, February 2025",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.merdeka.com/peristiwa/read/8102596/kkp-siapkan-revisi-aturan-kendalikan-populasi-ikan-sapu-sapu",
+          "title": "Merdeka: the ministry prepares a revision",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=channa",
+          "title": "Google Trends Indonesia: rising queries for channa",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "fishkeeping-channa-marulius-ban-list"
     },
     {
       "id": "fishkeeping-arowana-hobby-permit-sipji",
       "domain": "fishkeeping",
       "titleEn": "Your Super Red Has a Chip and a Certificate. Does It Need a Permit Too?",
       "titleId": "Arwana Super Red Sudah Ber-chip dan Bersertifikat. Masih Perlu Izin?",
-      "status": "planned",
-      "plannedDate": "2027-02-02",
+      "status": "published",
+      "plannedDate": "2027-01-07",
       "angle": "The seller shows a chip and a certificate, and the buyer assumes the paperwork is done. The ministry rule also describes a permit for people who keep a protected fish for pleasure, and few hobby pages mention it. Read the rule together with the reader, list what to ask before paying, and say clearly where only the ministry can answer.",
       "reader": "Indonesian buyers of a first super red arowana. Search intent: izin pelihara arwana super red, SIPJI arwana.",
       "whyNow": "The ministry sealed unlicensed super red sellers in Pontianak in April 2025, with 551 fish. Price searches for a 30 cm super red were rising on Google Trends Indonesia at the end of 2026. Few hobby pages cite the rule itself. Update the article when the rule changes.",
@@ -459,7 +1000,112 @@
           "title": "Permen KP 44/2019, abstract",
           "checked": "snippet"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-arowana-hobby-permit-sipji"
+    },
+    {
+      "id": "qa-stryker-check-agent-written-tests",
+      "domain": "qa",
+      "titleEn": "Your AI Agent Wrote the Unit Tests. Use Stryker to See Which Bugs They Miss",
+      "titleId": "Unit Test-mu Ditulis AI Agent? Pakai Stryker untuk Melihat Bug yang Lolos",
+      "status": "published",
+      "plannedDate": "2027-01-07",
+      "angle": "Coverage tells you that a line ran. It does not tell you that a test would notice if the line broke. Stryker breaks the code on purpose and shows you which changes no test caught. Run it on one important file, read the survivors, and ask the agent to fix only those.",
+      "reader": "Developers and QA engineers who review tests written by an AI agent. Search intent: mutation testing javascript, are ai generated tests good.",
+      "whyNow": "A Hacker News thread on mutation testing had 91 points on 27 December 2026. Search volume in Indonesia is near zero, so this article follows the interest in AI agents, not in the tool name.",
+      "keyPoints": [
+        "Setup: npm init stryker@latest, then npx stryker run.",
+        "A survived mutant means that every test passed while the code was broken.",
+        "Start with one file. A full run can take very long.",
+        "Incremental mode reuses earlier results, but it does not notice dependency or environment changes.",
+        "Some mutants cannot be caught, so 100% is not the goal.",
+        "This continues the article about breaking your tests by hand. Keep it to unit tests."
+      ],
+      "unverified": [
+        "Normal run time for a small project.",
+        "Whether Stryker supports Playwright Test. It was not in the list that was read."
+      ],
+      "ownerInput": [
+        "A small public demo: the score before and after, and one survivor with its fix."
+      ],
+      "sources": [
+        {
+          "url": "https://stryker-mutator.io/docs/stryker-js/getting-started/",
+          "title": "StrykerJS: Getting started",
+          "checked": "read"
+        },
+        {
+          "url": "https://stryker-mutator.io/docs/stryker-js/incremental/",
+          "title": "StrykerJS: Incremental mode",
+          "checked": "read"
+        },
+        {
+          "url": "https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/",
+          "title": "Stryker: Mutant states and metrics",
+          "checked": "read"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=51071138",
+          "title": "Hacker News: What is mutation testing?",
+          "checked": "read"
+        }
+      ],
+      "canonicalGroup": "qa-stryker-check-agent-written-tests"
+    },
+    {
+      "id": "fpv-mapping-with-small-dji-before-dronedeploy",
+      "domain": "fpv",
+      "titleEn": "Mapping With a Small DJI Drone? Check These Things Before You Pay for DroneDeploy",
+      "titleId": "Mau Mapping Pakai Drone DJI Kecil? Cek Ini Dulu Sebelum Bayar DroneDeploy",
+      "status": "published",
+      "plannedDate": "2027-01-07",
+      "angle": "Mapping is two jobs: flying a neat grid, and turning the photos into a map. A paid platform can do both, but only if it supports your drone and your controller. Check that first. Then show the cheap route with timed photos and WebODM, and be clear about how accurate the result can be.",
+      "reader": "Students, hobby pilots and small survey teams with a consumer drone. Search intent: drone mapping murah, dronedeploy alternative.",
+      "whyNow": "DroneDeploy was up 300% on Google Trends Indonesia (last 90 days, read on 1 January 2027). WebODM 4.1.2 came out on 22 December 2026.",
+      "keyPoints": [
+        "Look up your drone and your controller in the support list before you start a trial.",
+        "DroneDeploy lists its Flight & Analysis plan at 4,188 US dollars a year, with a 14-day trial.",
+        "Without an app you can fly lines by hand with timed photos: every 2 seconds at 12 MP, every 5 seconds at 48 or 50 MP.",
+        "WebODM asks for about 16 GB of memory for 250 images.",
+        "A map that looks sharp can still be metres off. Absolute accuracy needs ground control points or RTK.",
+        "Mapping some areas needs security clearance (PM 37/2020)."
+      ],
+      "unverified": [
+        "DroneDeploy only processes photos of the Mini 5 Pro and Air 3S and does not fly them (list read on 1 January 2027). Read the list again before publishing.",
+        "Kalacska et al. 2020 tested 14 drones without ground control. No accuracy test was found for the Mini 5 Pro, Air 3S or Lito."
+      ],
+      "ownerInput": [
+        "One small dataset of your own: number of photos, height, processing time, computer and result.",
+        "No client data or client locations."
+      ],
+      "sources": [
+        {
+          "url": "https://www.dronedeploy.com/pricing",
+          "title": "DroneDeploy pricing",
+          "checked": "read"
+        },
+        {
+          "url": "https://docs.webodm.org/installation/",
+          "title": "WebODM installation",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/WebODM/WebODM/releases/tag/v4.1.2",
+          "title": "WebODM 4.1.2 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.pix-pro.com/blog/dji-lito-x1-photogrammetry",
+          "title": "Pixpro: Lito X1 for photogrammetry",
+          "checked": "read"
+        },
+        {
+          "url": "https://help.dronedeploy.com/hc/en-us/articles/1500004964842",
+          "title": "DroneDeploy: supported drones",
+          "checked": "snippet"
+        }
+      ],
+      "canonicalGroup": "fpv-mapping-with-small-dji-before-dronedeploy"
     }
   ]
 }
