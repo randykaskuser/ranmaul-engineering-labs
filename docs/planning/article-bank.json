@@ -3,11 +3,11 @@
     {
       "id": "fpv-betaflight-2026-12-ports-empty",
       "domain": "fpv",
-      "titleEn": "Ports Tab Empty After Betaflight 2026.12? Your Flight Controller Is Fine",
-      "titleId": "Tab Ports Kosong Setelah Naik ke Betaflight 2026.12? FC-mu Tidak Rusak",
+      "titleEn": "Ports Tab Empty After Betaflight 2026.12? Your Flight Controller Is Probably Fine",
+      "titleId": "Tab Ports Kosong Setelah Naik ke Betaflight 2026.12? FC-mu Belum Tentu Rusak",
       "status": "planned",
       "plannedDate": "2027-01-05",
-      "angle": "You flash, you plug in, and the receiver, GPS and VTX are all gone. It looks like a dead board, but 2026.12 changed how it stores port settings, so they went back to defaults. Calm the reader down first, then walk through the way back: what to save before the flash, what to restore, and how to prove each port works on the bench with the props off.",
+      "angle": "You flash, you plug in, and the receiver, GPS and VTX are all gone. It looks like a dead board, but it probably is not. 2026.12 changed how it stores port settings, so they went back to defaults. Calm the reader down first, then walk through the way back: what to save before the flash, what to restore, and how to prove each port works on the bench with the props off.",
       "reader": "Pilots who flash from 2026.6 or older and lose the receiver, GPS or video link. Search intent: betaflight 2026.12 ports, receiver not working after update.",
       "whyNow": "2026.12.1 is from 2 December 2026 and 2026.12.2 from 10 December 2026. On Google Trends Indonesia (last 90 days, read on 1 January 2027), betaflight averaged 19 against 3 for drone fpv, and Betaflight download searches were rising. The backup and verify method stays useful for later versions.",
       "keyPoints": [
@@ -47,7 +47,7 @@
     {
       "id": "notes-coding-test-full-disk-access",
       "domain": "notes",
-      "titleEn": "A Coding Test Asked for Full Disk Access. Keep It Off Your Main Laptop",
+      "titleEn": "A Coding Test Asked for Full Disk Access. Don't Run It on Your Main Laptop",
       "titleId": "Tes Coding Minta Full Disk Access? Jangan Dikerjakan di Laptop Utama",
       "status": "planned",
       "plannedDate": "2027-01-08",
@@ -104,7 +104,7 @@
       "id": "fishkeeping-channa-maru-pale-colour-ketapang",
       "domain": "fishkeeping",
       "titleEn": "Channa Maru Turning Dark and Dull? Hold Off on the Ketapang",
-      "titleId": "Channa Maru Jadi Gosong? Jangan Buru-Buru Tambah Ketapang",
+      "titleId": "Warna Channa Maru Jadi Gosong? Jangan Buru-Buru Tambah Ketapang",
       "status": "planned",
       "plannedDate": "2027-01-12",
       "angle": "The yellow fades, someone in the group says ketapang, and the tank turns brown while the fish stays dark. Start with what is easy to rule out instead: the water, the light and background, stress, then food. After that, be honest about ketapang. It lowers pH and tints the water, and nobody seems to have tested what it does for colour in snakeheads.",
@@ -156,7 +156,7 @@
     {
       "id": "qa-playwright-166-conditional-retries",
       "domain": "qa",
-      "titleEn": "Retry the Crash, Not the Bug: Conditional Retries in Playwright 1.66",
+      "titleEn": "Retry Browser Crashes, Not Failed Assertions: Conditional Retries in Playwright 1.66",
       "titleId": "Browser Crash Boleh Di-retry, Assertion Gagal Jangan: Retry Bersyarat di Playwright 1.66",
       "status": "planned",
       "plannedDate": "2027-01-15",
@@ -200,8 +200,8 @@
     {
       "id": "fpv-elrs-4-flash-no-bind",
       "domain": "fpv",
-      "titleEn": "ELRS Flashed Fine but Won't Bind? Check the Version Before the Bind Phrase",
-      "titleId": "ELRS Sudah Di-flash tapi Tidak Mau Bind? Cek Versinya Dulu, Baru Bind Phrase",
+      "titleEn": "ELRS Flashed Fine but Won't Bind? Compare the Radio and Receiver Versions First",
+      "titleId": "ELRS Sudah Di-flash tapi Tidak Mau Bind? Cocokkan Dulu Versi Radio dan Receiver",
       "status": "planned",
       "plannedDate": "2027-01-19",
       "angle": "The flash succeeded, the bind phrase matches, and the receiver still ignores the radio. Most guides send you back to retype the phrase. Look at the version first, because a 3.x receiver and a 4.x radio will never talk to each other. If the versions match, work down from there: regulatory domain and band, bind phrase, the LED, then the UART that may be holding the receiver in bootloader.",
@@ -300,7 +300,7 @@
     {
       "id": "notes-npm-12-install-scripts-allowlist",
       "domain": "notes",
-      "titleEn": "npm 12 Says the Install Worked. Then the Build Breaks",
+      "titleEn": "npm 12 Install Succeeds but the Build Breaks? Check the Blocked Scripts",
       "titleId": "Install di npm 12 Sukses, tapi Build-nya Rusak? Cek Script yang Diblokir",
       "status": "planned",
       "plannedDate": "2027-01-26",
@@ -356,8 +356,8 @@
     {
       "id": "fpv-first-whoop-three-lock-ins",
       "domain": "fpv",
-      "titleEn": "Your First Whoop Picks Your Second One: Choose Radio, Video and Battery First",
-      "titleId": "Beli Whoop Pertama? Pilih Radio, Video, dan Baterainya Dulu, Baru Drone-nya",
+      "titleEn": "Buying Your First Whoop? Choose the Radio, Video System and Battery Before the Drone",
+      "titleId": "Beli Whoop Pertama? Tentukan Dulu Radio, Sistem Video, dan Baterainya, Baru Pilih Drone-nya",
       "status": "planned",
       "plannedDate": "2027-01-29",
       "angle": "Beginners spend weeks comparing drones, and the drone is the part they will crash and replace. The radio, the goggles and the batteries are what stay, and they decide which drones can come next. Settle those three first, and the list of whoops that fit gets short on its own.",

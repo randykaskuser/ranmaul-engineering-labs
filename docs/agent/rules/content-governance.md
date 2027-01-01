@@ -62,6 +62,20 @@ Prioritize:
 - evidence-backed statements
 - practical usefulness
 
+### No ambiguous sentences (Randy, 2027-01-01)
+
+Every title and sentence, in EN and ID, must have one clear meaning on the first read.
+
+- Name the thing. Do not write "yang salah" or "it" when the reader can ask "which one?".
+- A title must make sense without the article.
+- Do not trade clarity for a clever phrase.
+- Explain a technical term the first time it appears.
+
+Example: "Yang Crash Boleh Diulang, yang Salah Jangan" is unclear. "Browser Crash Boleh
+Di-retry, Assertion Gagal Jangan" is clear.
+
+Before publishing, read both languages once only to find sentences with two meanings.
+
 ## Media governance (locked)
 
 Cover policy:
