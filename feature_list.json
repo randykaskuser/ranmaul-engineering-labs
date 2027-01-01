@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "28",
+    "current_feature_id": "29",
     "last_updated": "2027-01-01",
     "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (PR #108). www.ranmaul.com redirects to ranmaul.com (301 rule in Cloudflare).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Randy: add the deploy hook secret CF_DEPLOY_HOOK_URL (docs/agent/workflows/publish-mdx-article.md), before the first scheduled article. Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the 21 ideas for 11 to 17 January (npm run bank -- list) and supply the facts in ownerInput. All 21 articles for 11 to 17 January are written and need covers (coverImage on R2). Shortly before each date, read the version lists and the rules again (DJI goggles mods, ExpressLRS, DroneDeploy, KKP). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "On 2027-01-11, check that the first three scheduled articles went live (the deploy hook secret is set and was tested on 2027-01-01). Run npm run images:check and open one live article (images moved to R2 in PR #111). Randy: review the 21 ideas for 11 to 17 January (npm run bank -- list) and supply the facts in ownerInput. All 21 articles for 11 to 17 January are written and have covers. Six covers cut off letter tails in the headline: replace them under a new file name. Shortly before each date, read the version lists and the rules again (DJI goggles mods, ExpressLRS, DroneDeploy, KKP). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
@@ -204,6 +204,13 @@
       "status": "completed",
       "reason": "Days two to seven of the seven-day plan. Six drone, six fish and six tech or QA articles, each in both languages (36 files), scheduled with publishedAt. Covers are not made yet. Wrong lines in the bank were corrected after the sources were read again.",
       "verification": "./init.sh exits 0 and the 36 pages are not in out/. A build with SHOW_SCHEDULED=1 contains them and passes the smoke check. All 36 pages were opened at 390 and 1440 px: no sideways scroll. Every outside link was requested: all answer except the DroneDeploy list, which blocks bots. The npm 12, .env, Playwright and Stryker results were run in demo projects. Not verified: hardware steps for drones, the OpenCode move, and how officials apply the fish and drone rules."
+    },
+    {
+      "id": "29",
+      "title": "Covers for the 21 articles of 11 to 17 January 2027",
+      "status": "completed",
+      "reason": "42 covers (Indonesian and English) made by Randy's Muse agent, uploaded to R2 and linked with coverImage and coverAlt. Known flaw: in six covers the small line hides letter tails of the headline (channa-marulius-ban-list ID, filter-media-order ID, channa-maru-dark-colour ID, white-spot-comes-back ID and EN, arowana-super-red-permit EN).",
+      "verification": "All 84 files on R2 match the local bytes, and npm run images:check loads 222 files. ./init.sh exits 0. A build with SHOW_SCHEDULED=1 passes the smoke check and all 42 pages contain their cover. Two articles were opened at 390 and 1440 px."
     }
   ]
 }
