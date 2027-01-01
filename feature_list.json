@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "22",
-    "last_updated": "2026-12-28",
+    "current_feature_id": "23",
+    "last_updated": "2027-01-01",
     "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (PR #108). www.ranmaul.com redirects to ranmaul.com (301 rule in Cloudflare).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Merge the About page (branch feat/about-page). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "Merge the article images move (branch feat/article-images-r2), then run npm run images:check and open one live article. Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
@@ -162,6 +162,13 @@
       "status": "completed",
       "reason": "Randy supplied the facts. /en/about and /id/about replace the placeholder, are indexable and are in the sitemap. /about is a 301 to /en/about. See docs/planning/2026-12-28-about-page.md.",
       "verification": "Lint 0 errors, build OK, smoke OK (350 pages, new checks: both pages exist and are indexable). Browser at 390 and 1440px, light and dark: no page errors, no sideways scroll. Redirect and EN/ID toggle work on the built site. Not tested: live site, real phones."
+    },
+    {
+      "id": "23",
+      "title": "Article images on Cloudflare R2 (img.ranmaul.com)",
+      "status": "completed",
+      "reason": "70 article images and 68 WebP copies moved from public/assets to the R2 bucket elabs-images, at https://img.ranmaul.com/articles/. Old /assets/<folder>/ addresses redirect. npm run images:upload moves new images, npm run images:check proves that hosted images load. See docs/planning/2027-01-01-article-images-r2.md.",
+      "verification": "All 138 hosted files have the same bytes as the local files. Lint 0 errors, build OK, smoke OK (350 pages). In out/, all 68 articles show the WebP copy and keep the original in og:image and JSON-LD. All 70 old addresses redirect to an image (wrangler pages dev). Chrome at 390 and 1440px: images load on 6 pages, no page errors, no sideways scroll. images:check fails on a wrong file name. Not tested: live site, other networks, real phones."
     }
   ]
 }
