@@ -1,12 +1,12 @@
 {
   "active_context": {
-    "current_feature_id": "22",
-    "last_updated": "2026-12-28",
+    "current_feature_id": "24",
+    "last_updated": "2027-01-01",
     "summary": "Live on 2026-12-28: AdSense tag, /ads.txt and privacy page (PR #104), Next.js 16.4.6 (PR #105), sideways scroll fixes for phones and tablets (PR #106), cross-spawn 7.1.2 (PR #102) and parse5 8.1.1 (PR #103). SEO audit fixes (PR #108). www.ranmaul.com redirects to ranmaul.com (301 rule in Cloudflare).",
     "blockers": [
       "AdSense site approval is pending at Google."
     ],
-    "next_step": "Merge the About page (branch feat/about-page). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
+    "next_step": "Randy: review the nine ideas (npm run bank -- next) and their dates, then decide on the PR for the article bank. Merge the About page (branch feat/about-page). Randy: supply the other open facts in docs/planning/2026-12-28-seo-audit-fixes.md, and correct the cloudy-eye articles in Notion. After Google approves the site, turn on Auto ads in AdSense. npm audit still lists 3 high findings (wrangler, miniflare, ws)."
   },
   "features": [
     {
@@ -162,6 +162,13 @@
       "status": "completed",
       "reason": "Randy supplied the facts. /en/about and /id/about replace the placeholder, are indexable and are in the sitemap. /about is a 301 to /en/about. See docs/planning/2026-12-28-about-page.md.",
       "verification": "Lint 0 errors, build OK, smoke OK (350 pages, new checks: both pages exist and are indexable). Browser at 390 and 1440px, light and dark: no page errors, no sideways scroll. Redirect and EN/ID toggle work on the built site. Not tested: live site, real phones."
+    },
+    {
+      "id": "24",
+      "title": "Article content bank with nine planned ideas",
+      "status": "completed",
+      "reason": "Randy asked for a place to store article ideas and three planned articles per niche. The data is docs/planning/article-bank.json and the commands are npm run bank. Duplicates and bad data are rejected, and no bank text reaches the site. Design: docs/planning/2027-01-01-article-content-bank.md. How to use it: docs/agent/workflows/article-bank.md.",
+      "verification": "CI=1 ./init.sh exit 0 (lint 0 errors, 350 pages, smoke OK, 12 bank tests pass, 9 ideas valid, no bank text in out/). Seven rules were disabled one at a time and the tests failed each time. Not tested: the new CI step on GitHub, Windows."
     }
   ]
 }

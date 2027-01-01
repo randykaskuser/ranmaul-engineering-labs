@@ -1,6 +1,6 @@
 name: Verify
 
-# Same checks as ./init.sh (lint, build, smoke), with npm ci instead of npm install.
+# Same checks as ./init.sh (lint, build, smoke, article bank), with npm ci instead of npm install.
 
 on:
   pull_request:
@@ -38,3 +38,6 @@ jobs:
 
       - name: Smoke check
         run: node scripts/smoke.mjs
+
+      - name: Article bank
+        run: npm run bank:test && npm run bank -- check

@@ -32,3 +32,4 @@ If you’re unsure where to put new guidance:
 - `../workflows/bilingual-article-pair-workflow.md`
 - `../workflows/content-update-maintenance.md`
 - `../workflows/docs-sync-and-roadmap-alignment.md`
+- `../workflows/article-bank.md`

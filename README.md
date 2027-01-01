@@ -30,9 +30,13 @@ npm run dev
 
 Open http://localhost:3000
 
-There is no unit or e2e test suite. `./init.sh` runs `scripts/smoke.mjs` on the
+Only the article bank script has unit tests (`npm run bank:test`). There is no e2e
+test suite. `./init.sh` runs `scripts/smoke.mjs` on the
 static export: key routes exist, internal links resolve, `/id` pages have
 `lang="id"`, related links stay in one language, and placeholder pages are `noindex`. CI (`.github/workflows/verify.yml`) runs the same script on every PR.
+
+Article ideas are in `docs/planning/article-bank.json`. Run `npm run bank -- next` to see
+the next ones. See `docs/agent/workflows/article-bank.md`.
 
 ## Deployment (Cloudflare Pages)
 

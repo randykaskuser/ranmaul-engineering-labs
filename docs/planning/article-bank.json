@@ -1,0 +1,465 @@
+{
+  "ideas": [
+    {
+      "id": "fpv-betaflight-2026-12-ports-empty",
+      "domain": "fpv",
+      "titleEn": "Betaflight 2026.12 Emptied Your Ports Tab: Restore Receiver, GPS and VTX in the Right Order",
+      "titleId": "Port Betaflight 2026.12 Kosong Setelah Flash: Urutan Benar Mengembalikan Receiver, GPS, dan VTX",
+      "status": "planned",
+      "plannedDate": "2027-01-05",
+      "angle": "An empty Ports tab after the 2026.12 flash is expected, not a dead flight controller. Port assignments return to defaults because the storage format changed. Show a fixed order: back up, flash, restore, verify each port, then test on the bench without props.",
+      "reader": "Pilots who flash from 2026.6 or older and lose the receiver, GPS or video link. Search intent: betaflight 2026.12 ports, receiver not working after update.",
+      "whyNow": "2026.12.1 is from 2 December 2026 and 2026.12.2 from 10 December 2026. On Google Trends Indonesia (last 90 days, read on 1 January 2027), betaflight averaged 19 against 3 for drone fpv, and Betaflight download searches were rising. The backup and verify method stays useful for later versions.",
+      "keyPoints": [
+        "Save diff all before the flash. Serial ports, PID profiles, telemetry and OSD positions are not loaded from 2026.6.",
+        "Each feature now has its own setting, for example rx_uart, gps_uart and vtx_uart. An older app shows every port as unassigned.",
+        "Old serial lines still work: the firmware converts them and shows a warning. Delete every trust_mag line before you restore.",
+        "Run the peripherals command to see each port and the feature that claims it.",
+        "Check PIDs, OSD and failsafe before the first flight. Test GPS Rescue in an open area with the default speed first.",
+        "Link to the 2026.6 upgrade article. Do not repeat its tuning advice."
+      ],
+      "unverified": [
+        "How common the lost-port problem is. The Betaflight board on IntoFPV is closed to guests.",
+        "The last part of the release notes was read only as a summary. Read the settings table again before writing."
+      ],
+      "ownerInput": [
+        "Did you flash 2026.12? If yes: flight controller name, screenshots of the Ports tab before and after, and the output of peripherals.",
+        "If not, the article must say that it is based on the release notes."
+      ],
+      "sources": [
+        {
+          "url": "https://betaflight.com/docs/wiki/release/Betaflight-2026-12-Release-Notes",
+          "title": "Betaflight 2026.12 release notes",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/betaflight/betaflight/releases/tag/2026.12.2",
+          "title": "Betaflight 2026.12.2 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=drone%20fpv,drone%20mapping,betaflight,elrs,drone%20pemula",
+          "title": "Google Trends Indonesia: betaflight against other drone terms",
+          "checked": "read"
+        }
+      ]
+    },
+    {
+      "id": "notes-coding-test-full-disk-access",
+      "domain": "notes",
+      "titleEn": "The Coding Test Wants Full Disk Access. Set Up a Machine You Can Throw Away",
+      "titleId": "Tes Coding Minta Full Disk Access? Siapkan Mesin Sekali Pakai Dulu",
+      "status": "planned",
+      "plannedDate": "2027-01-08",
+      "angle": "A take-home test is untrusted code from a stranger. Treat it that way even when the company is real. Give one setup that works for both cases: an isolated machine with no credentials, a short review before the first install, and polite words to refuse a permission.",
+      "reader": "Developers and QA engineers who apply for jobs and cannot easily refuse a test. Search intent: is this coding test safe, full disk access interview.",
+      "whyNow": "A Hacker News thread on this exact question had 1,179 points and 785 comments in late December 2026. A joint advisory of September 2026 describes fake interviews that infect developers. The isolation method does not depend on one tool or one campaign.",
+      "keyPoints": [
+        "Two different risks: a real platform that asks for broad permissions, and a fake recruiter who sends malware.",
+        "Microsoft advises an isolated environment for coding tests, such as a virtual machine that is discarded afterwards.",
+        "VS Code: keep an unknown project in Restricted Mode. Tasks and the terminal ask for trust first.",
+        "Read package.json scripts and .vscode/tasks.json before the first install.",
+        "Red flags: short links, new accounts, paste-and-run commands, requests to turn off protection.",
+        "Link to the 2026 developer job market article and the layoff article."
+      ],
+      "unverified": [
+        "The Full Disk Access claim about HackerRank comes from one anonymous post. Do not present it as company practice. The HackerRank help article was not read.",
+        "The figure of 30,000 infected devices was seen only in search results. Read the advisory first.",
+        "The default of task.allowAutomaticTasks: the VS Code docs say off, another source says on. Test it in the current version.",
+        "The Apple page that explains Full Disk Access is still to be found."
+      ],
+      "ownerInput": [
+        "Did you ever get a coding test that asked for broad permissions? Only use it if it is true and you may share it.",
+        "Which setup do you prefer to show: virtual machine, second user account or old laptop?"
+      ],
+      "sources": [
+        {
+          "url": "https://news.ycombinator.com/item?id=51090202",
+          "title": "Hacker News: Is requiring Full Disk Access for a coding test normal now?",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/",
+          "title": "Microsoft: malware delivered through fake developer job interviews",
+          "checked": "read"
+        },
+        {
+          "url": "https://code.visualstudio.com/docs/editor/workspace-trust",
+          "title": "VS Code: Workspace Trust",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.cyber.gov.au/advisory/north-korean-waterplum-commonly-referred-to-as-contagious-interview-cyber-actor-group-targeting-it-professionals",
+          "title": "Joint advisory on WaterPlum, 18 September 2026",
+          "checked": "snippet"
+        },
+        {
+          "url": "https://hackerrank-knowledge-base.help.usepylon.com/articles/5973590014",
+          "title": "HackerRank Desktop App Mode",
+          "checked": "snippet"
+        }
+      ]
+    },
+    {
+      "id": "fishkeeping-channa-maru-pale-colour-ketapang",
+      "domain": "fishkeeping",
+      "titleEn": "Your Channa Maru Lost Its Yellow. Check Light, Water and Stress Before You Add Ketapang",
+      "titleId": "Channa Maru Gosong dan Kusam? Cek Cahaya, Air, dan Stres Dulu Sebelum Tambah Ketapang",
+      "status": "planned",
+      "plannedDate": "2027-01-12",
+      "angle": "Hobbyists call the dark, dull colour gosong and often reach for ketapang leaves first. Put the checks in order instead: water test, light and background, stress, food. Then explain what ketapang can change, which is mainly pH and water colour, and what nobody has shown for snakeheads.",
+      "reader": "Indonesian keepers of Channa marulioides whose fish turned dark or dull. Search intent: channa maru gosong, cara mengembalikan warna channa maru.",
+      "whyNow": "Channa maru had the highest Google Trends average in Indonesia of three predator fish terms (7, against 6 for arwana super red and 2 for channa auranti, last 90 days). Search volume is low, so treat this as a weak signal. Colour loss, mental drop and ketapang return in recent hobby guides.",
+      "keyPoints": [
+        "Change one thing at a time and take a photo in the same light each time.",
+        "Ketapang lowers pH. In a Betta trial of 30 days, the highest dose (625 ppm) gave the lowest pH, 5.05.",
+        "Seriously Fish gives pH 6.0 to 8.0 and 22 to 30 C for this species. A hobby target of pH 5 is outside that range.",
+        "Test KH first. Soft water changes pH faster.",
+        "The adult size is 65 cm and Seriously Fish asks for a tank of at least 2 m. Say this plainly.",
+        "Link to the water parameter article and the chloramine article."
+      ],
+      "unverified": [
+        "No study was found that links ketapang to colour in Channa. Say so in the article.",
+        "The Betta trial figures (625 ppm, pH 5.05) come from a search result. Read the paper before you use them.",
+        "The effect of background and light on colour in Channa striata fry was seen only in a search result.",
+        "The claim that hobbyists mean stress or poor food by gosong comes from hobby sites.",
+        "The link between KH and pH change needs a source."
+      ],
+      "ownerInput": [
+        "Do you keep or did you keep Channa maru? If not, the article must not suggest that you did.",
+        "Photos of a dull and a bright fish, with permission if they belong to someone else.",
+        "Your own pH and KH before and after ketapang, if you have measured it."
+      ],
+      "sources": [
+        {
+          "url": "https://seriouslyfish.com/species/channa-marulioides",
+          "title": "Seriously Fish: Channa marulioides",
+          "checked": "read"
+        },
+        {
+          "url": "https://doaj.org/article/1771d84004e048558839899289bb5f5f",
+          "title": "Nugroho et al. 2016: Terminalia catappa leaves and Betta",
+          "checked": "snippet"
+        },
+        {
+          "url": "https://clarityidn.com/ikan-channa-maru/",
+          "title": "ClarityIDN: Channa maru and the term gosong",
+          "checked": "snippet"
+        },
+        {
+          "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=channa%20auranti,channa%20maru,arwana%20super%20red",
+          "title": "Google Trends Indonesia: three predator fish terms",
+          "checked": "read"
+        }
+      ]
+    },
+    {
+      "id": "qa-playwright-166-conditional-retries",
+      "domain": "qa",
+      "titleEn": "Retry the Crash, Not the Assertion: Conditional Retries in Playwright 1.66",
+      "titleId": "Ulangi yang Crash, Bukan yang Salah: Retry Bersyarat di Playwright 1.66",
+      "status": "planned",
+      "plannedDate": "2027-01-15",
+      "angle": "One global retry count hides product bugs and infrastructure noise in the same number. Playwright 1.66 can choose the count from the error message. Build a small retry policy: retry known infrastructure errors, give assertion failures none, and report every flaky test.",
+      "reader": "QA engineers who own a Playwright suite in CI. Search intent: playwright retry only on specific error, playwright 1.66 retries.",
+      "whyNow": "Playwright 1.66.0 is from 10 December 2026. Flaky suites are an old problem, so the policy outlives the version. It continues the earlier article on retries with a feature that did not exist then.",
+      "keyPoints": [
+        "retries accepts a list of count and condition entries. The largest count that matches the error applies.",
+        "The latest failed attempt decides. A crash followed by an assertion failure gets only the assertion retries.",
+        "An entry without a condition always applies, so a general entry brings back the old problem.",
+        "retryStrategy deferred moves retries to the end of the queue. They still run in parallel.",
+        "A pass on retry is still reported as flaky. Track that number.",
+        "Mention the four breaking changes of 1.66 in one short box with a link, not as the subject."
+      ],
+      "unverified": [
+        "Whether the command line option --retries accepts the list form.",
+        "How a broad condition such as Timeout behaves. It can also match a real product bug. Test this in a small demo."
+      ],
+      "ownerInput": [
+        "Permission to build a small public demo with one crash, one timeout and one assertion failure.",
+        "No examples, names or numbers from your employer."
+      ],
+      "sources": [
+        {
+          "url": "https://playwright.dev/docs/test-retries",
+          "title": "Playwright docs: Retries",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+          "title": "Playwright 1.66.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://playwright.dev/docs/release-notes",
+          "title": "Playwright release notes, section 1.66",
+          "checked": "read"
+        }
+      ]
+    },
+    {
+      "id": "fpv-elrs-4-flash-no-bind",
+      "domain": "fpv",
+      "titleEn": "ELRS Flashed Fine but Will Not Bind: Check the Major Version First",
+      "titleId": "ELRS Sukses Di-flash tapi Tidak Mau Bind: Cek Versi Mayor Dulu",
+      "status": "planned",
+      "plannedDate": "2027-01-19",
+      "angle": "Most bind guides start with the bind phrase. Start with the major version, because ExpressLRS 3.x and 4.x never connect to each other. Then follow a short tree: version, regulatory domain and band, bind phrase, receiver LED, and the UART that can hold the receiver in bootloader.",
+      "reader": "Beginners with a new radio on 4.x and an older receiver on 3.x, or the reverse. Search intent: elrs not binding after flash, elrs 4 bind.",
+      "whyNow": "A thread with this exact problem started on IntoFPV on 13 December 2026 and had 698 views and 10 replies at the time of research. Searches for elrs configurator were rising in Indonesia. 4.2.0-RC1 is from 17 December 2026, so more pilots will flash soon.",
+      "keyPoints": [
+        "4.0.0 states that it is not compatible with 3.x, 2.x or 1.x. Version 4.1.0 works with every 4.x version.",
+        "Before an update from 3.x, save hardware.json and options.json. The update erases custom values.",
+        "STM32 hardware such as FrSky R9 and the Happymodel PP stays on 3.x.",
+        "SPI receivers are updated through Betaflight, not through the ExpressLRS Configurator.",
+        "The bind phrase is not a password.",
+        "Test failsafe on the bench without props after each update."
+      ],
+      "unverified": [
+        "The forum thread has no confirmed fix. Do not present its answers as the solution.",
+        "The claim that a UART can hold the receiver in bootloader comes from a forum reply. Find it in the ExpressLRS docs.",
+        "Check whether 4.2.0 is final before publishing."
+      ],
+      "ownerInput": [
+        "Your radio and receiver names and their ExpressLRS versions, if you use ExpressLRS.",
+        "Photos of the LED states and the WebUI version page."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0",
+          "title": "ExpressLRS 4.0.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0",
+          "title": "ExpressLRS 4.1.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.expresslrs.org/faq/",
+          "title": "ExpressLRS FAQ",
+          "checked": "read"
+        },
+        {
+          "url": "https://intofpv.com/t-elrs-flash-and-bind",
+          "title": "IntoFPV: ELRS Flash and Bind",
+          "checked": "read"
+        }
+      ]
+    },
+    {
+      "id": "fishkeeping-channa-auranti-seasonal-temperature",
+      "domain": "fishkeeping",
+      "titleEn": "Channa Auranti Is Not a Tropical Snakehead: Plan for Temperature Before You Buy",
+      "titleId": "Channa Auranti Bukan Channa Tropis: Hitung Suhu Air Dulu Sebelum Beli",
+      "status": "planned",
+      "plannedDate": "2027-01-22",
+      "angle": "Articles sell the orange colour and skip the temperature. The species comes from Assam and needs seasons. Ask one question before the purchase: can a tank in a hot lowland city stay inside its range, and can it get a cool period?",
+      "reader": "Buyers in hot Indonesian cities who see Channa auranti on social media. Search intent: cara merawat channa auranti, suhu channa auranti.",
+      "whyNow": "Radar Blitar published several Channa auranti articles in one week of December 2026. The two care articles that were read give no temperature. This is one outlet, not proof of a wide trend. Google Trends shows the lowest volume of the three fish terms.",
+      "keyPoints": [
+        "Seriously Fish gives 10 to 28 C and says the species must not stay at a constant temperature.",
+        "Log room and water temperature for two weeks before you buy.",
+        "Compare a fan, a chiller and a cooler room by cost and risk. Do not promise a result.",
+        "The tank base is 150 x 60 cm for a fish of 40 cm. A shop article says 100 x 40 cm.",
+        "Close the lid tightly, but leave humid air above the water. Snakeheads breathe at the surface and jump.",
+        "Temperament: Seriously Fish calls it aggressive to its own kind. A shop article calls it calm."
+      ],
+      "unverified": [
+        "What happens at a constant 28 to 30 C over years. No study was found.",
+        "Another guide gives 24 to 27 C. Show the conflict.",
+        "Current prices. None of the sources that were read give one."
+      ],
+      "ownerInput": [
+        "Do you keep Channa auranti? If not, write it as research for a buyer.",
+        "A temperature log of your own room or of the 120 cm tank, if you want real data in the article."
+      ],
+      "sources": [
+        {
+          "url": "https://seriouslyfish.com/species/channa-aurantimaculata",
+          "title": "Seriously Fish: Channa aurantimaculata",
+          "checked": "read"
+        },
+        {
+          "url": "https://blitarkawentar.jawapos.com/lifestyle/2612070029/ikan-channa-auranti-punya-warna-eksotis-ini-cara-merawat-predator-air-tawar-agar-tetap-sehat",
+          "title": "Radar Blitar: Channa auranti care, 7 December 2026",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.kompasiana.com/darwindarwin6183/6a8d2a1734777c7fcb07eeb3/channa-auranti-kenapa-ikan-predator-ini-jadi-rebutan-para-kolektor",
+          "title": "Kompasiana: article by a fish shop owner",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.akuarium.my/guides/channa-auranti-care-malaysia/",
+          "title": "Akuarium.my: Channa auranti care",
+          "checked": "snippet"
+        }
+      ]
+    },
+    {
+      "id": "notes-npm-12-install-scripts-allowlist",
+      "domain": "notes",
+      "titleEn": "npm 12 Installs Green and Breaks Later: Build the Install-Script Allowlist Now",
+      "titleId": "npm 12 Install Hijau tapi Rusak Belakangan: Siapkan Daftar Izin Script Sekarang",
+      "status": "planned",
+      "plannedDate": "2027-01-26",
+      "angle": "npm 12 skips dependency install scripts and still ends without an error, so the failure appears later, in the build or at run time. Make the allowlist a reviewed file before the switch. The same list also limits what a coding agent can run when it installs a package.",
+      "reader": "Developers and QA engineers who maintain Node projects and CI. Search intent: npm 12 allowScripts, postinstall not running.",
+      "whyNow": "npm 12.0.0 is from 8 July 2026, but Node 22, 24 and 26 still ship older npm versions. The Node 27 alpha already has npm 12.2.3, and Node 27 is due in April 2027. Many projects will meet the change then. Agents that install packages are a current security topic.",
+      "keyPoints": [
+        "Blocked scripts are listed at the end of the install. The install itself does not fail.",
+        "allowScripts in package.json holds the list. Entries are pinned to a version by default.",
+        "Rehearse on npm 11.16 or later: npm approve-scripts --allow-scripts-pending only lists the packages.",
+        "Git and remote tarball dependencies are also blocked by default.",
+        "Prove it: delete node_modules, install, build and run the tests in CI.",
+        "An allowlist does not make a package safe. Its code still runs when you import it."
+      ],
+      "unverified": [
+        "How npm ci behaves. The pages that were read do not say. Test it.",
+        "The release notes name npm install-scripts approve, the docs name npm approve-scripts. Check both in the current version.",
+        "Whether stable Node 27 ships npm 12. Only the alpha is known.",
+        "The December 2026 report on agents that install planted packages was not readable. Do not quote its numbers."
+      ],
+      "ownerInput": [
+        "Permission to use this public website repo as the example. It depends on sharp and esbuild.",
+        "Nothing from your employer's repos."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/npm/cli/releases/tag/v12.0.0",
+          "title": "npm 12.0.0 release",
+          "checked": "read"
+        },
+        {
+          "url": "https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts",
+          "title": "npm docs: approve-scripts",
+          "checked": "read"
+        },
+        {
+          "url": "https://github.blog/changelog/2026-06-09-upcoming-breaking-changes-for-npm-v12/",
+          "title": "GitHub changelog: breaking changes in npm 12",
+          "checked": "read"
+        },
+        {
+          "url": "https://nodejs.org/dist/index.json",
+          "title": "Node.js release index with npm versions",
+          "checked": "read"
+        },
+        {
+          "url": "https://nodejs.org/en/blog/announcements/evolving-the-nodejs-release-schedule",
+          "title": "Node.js: new release schedule",
+          "checked": "read"
+        }
+      ]
+    },
+    {
+      "id": "fpv-first-whoop-three-lock-ins",
+      "domain": "fpv",
+      "titleEn": "Your First Tiny Whoop Locks In Three Things: Radio, Video and Battery",
+      "titleId": "Whoop Pertama Mengunci Tiga Hal: Radio, Video, dan Baterai",
+      "status": "planned",
+      "plannedDate": "2027-01-29",
+      "angle": "Beginners compare drones, but the drone is the cheap part to replace. The radio protocol, the video system and the battery type decide what the second and third drone can be. Choose those three first, then pick a whoop that fits.",
+      "reader": "Beginners who finished some simulator hours and want a first real FPV drone. Search intent: first tiny whoop, drone fpv untuk pemula.",
+      "whyNow": "Whoops and beginner builds lead the IntoFPV boards that guests can read. Of the threads started in November and December 2026, the two with the most views were a small frame choice (1,473) and a first whoop (1,448). The decision order does not expire with a product.",
+      "keyPoints": [
+        "Radio: check the ExpressLRS major version of the radio and the receiver. Versions 3 and 4 do not connect.",
+        "Video: analog, DJI, Walksnail and HDZero need matching goggles. Link to the O4 comparison article.",
+        "Battery: a 1S pack for a 75 mm whoop is typically 450 to 580 mAh. Count packs, charger and connector in the budget.",
+        "Compare listed weight with measured weight. One O4 whoop is listed at 41.5 g, and a review measured 58.5 g with its battery.",
+        "Indonesian rule PM 63/2021 limits small drones to 120 m. Check how it applies to hobby flights.",
+        "End with a one-page decision table, not with a best drone."
+      ],
+      "unverified": [
+        "Official BETAFPV specifications were not readable. Weight and flight time come from shops and reviews in search results.",
+        "Forum views are totals of each thread, not a survey.",
+        "Which parts of PM 63/2021 apply to hobby flights. Read section 107.2 and its exceptions.",
+        "Prices in Indonesia."
+      ],
+      "ownerInput": [
+        "Which whoop, goggles and radio do you own or have you flown? This decides if the article can have hands-on notes.",
+        "Photos of your own gear and real weights from a scale."
+      ],
+      "sources": [
+        {
+          "url": "https://intofpv.com/forum-beginner-questions",
+          "title": "IntoFPV beginner board: views and replies",
+          "checked": "read"
+        },
+        {
+          "url": "https://intofpv.com/t-would-a-modified-meteor75-pro-ii-make-a-good-first-drone",
+          "title": "IntoFPV: Meteor75 Pro II as a first drone (page 1)",
+          "checked": "read"
+        },
+        {
+          "url": "https://oscarliang.com/best-tiny-whoop/",
+          "title": "Oscar Liang: Best Tiny Whoops",
+          "checked": "read"
+        },
+        {
+          "url": "https://www.peraturan.go.id/files/bn820-2021.pdf",
+          "title": "PM 63/2021, civil aviation safety rules part 107",
+          "checked": "read"
+        },
+        {
+          "url": "https://oscarliang.com/betafpv-meteor75-pro-dji-o4-wide/",
+          "title": "Oscar Liang: Meteor75 Pro with O4 Wide",
+          "checked": "snippet"
+        }
+      ]
+    },
+    {
+      "id": "fishkeeping-arowana-hobby-permit-sipji",
+      "domain": "fishkeeping",
+      "titleEn": "A Chip and a Certificate Are Not the Whole Story: Papers for a Pet Super Red Arowana in Indonesia",
+      "titleId": "Chip dan Sertifikat Saja Belum Cukup? Dokumen untuk Memelihara Arwana Super Red di Indonesia",
+      "status": "planned",
+      "plannedDate": "2027-02-02",
+      "angle": "Sellers talk about the chip and the certificate. The ministry rule also has a permit for people who keep a protected fish for pleasure. Explain what the text says, what a buyer should ask before paying, and where the answer must come from the ministry and not from a forum.",
+      "reader": "Indonesian buyers of a first super red arowana. Search intent: izin pelihara arwana super red, SIPJI arwana.",
+      "whyNow": "The ministry sealed unlicensed super red sellers in Pontianak in April 2025, with 551 fish. Price searches for a 30 cm super red were rising on Google Trends Indonesia at the end of 2026. Few hobby pages cite the rule itself. Update the article when the rule changes.",
+      "keyPoints": [
+        "Permen KP 61/2018, articles 4 and 34: keeping for pleasure is a listed activity and needs a SIPJI permit.",
+        "Article 34: a fully protected or Appendix I fish must come from second-generation captive breeding (F2).",
+        "Article 36: this permit goes to an individual person. Article 73: it is valid for five years at most.",
+        "A ministry service sheet lists Rp 2,670,000 for the pleasure permit for a captive-bred protected fish.",
+        "Article 37 covers the transport document (SAJI) between provinces.",
+        "Ask the seller for their own permit, the F2 proof, and a chip number that matches the certificate.",
+        "State clearly that this is not legal advice."
+      ],
+      "unverified": [
+        "Whether these articles still apply in 2027. Permen KP 44/2019 changed part of the rule, and PP 28/2025 changed licensing. Ask the ministry.",
+        "The chip and tag rule. The text that was searched does not contain the word microchip.",
+        "The date of the fee sheet. The file name says 2026 and the letter number says 2025.",
+        "How strictly the rule is applied to hobby keepers."
+      ],
+      "ownerInput": [
+        "Contact the ministry service desk and save the written answer. Do this before the draft.",
+        "Decide if you want to write about your own fish and papers. Nothing about your own status is assumed here."
+      ],
+      "sources": [
+        {
+          "url": "https://peraturan.go.id/files/bn1880-2018.pdf",
+          "title": "Permen KP 61/2018, full text",
+          "checked": "read"
+        },
+        {
+          "url": "https://saji.kkp.go.id/published/Standar_Layanan_SIPJI_02042026_Sign.pdf",
+          "title": "Ministry service standard and fees for SIPJI",
+          "checked": "read"
+        },
+        {
+          "url": "https://ppid.kkp.go.id/upt/stasiun-psdkp-pontianak/news/detail/siaran-pers-kementerian-dan-kelautan-segel-usaha-jual-beli-arwana-super-red-tanpa-izin/",
+          "title": "Ministry press release, 24 April 2025",
+          "checked": "read"
+        },
+        {
+          "url": "https://jdih.kkp.go.id/peraturan/2019abspermenkp044.pdf",
+          "title": "Permen KP 44/2019, abstract",
+          "checked": "snippet"
+        }
+      ]
+    }
+  ]
+}
