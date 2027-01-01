@@ -157,7 +157,7 @@
       "id": "qa-playwright-166-conditional-retries",
       "domain": "qa",
       "titleEn": "Retry the Crash, Not the Bug: Conditional Retries in Playwright 1.66",
-      "titleId": "Yang Crash Boleh Diulang, yang Salah Jangan: Retry Bersyarat di Playwright 1.66",
+      "titleId": "Browser Crash Boleh Di-retry, Assertion Gagal Jangan: Retry Bersyarat di Playwright 1.66",
       "status": "planned",
       "plannedDate": "2027-01-15",
       "angle": "With retries set to 2, a browser crash and a real bug get the same second chance, and the report cannot tell you which one you just forgave. Playwright 1.66 can decide from the error message. Build a small policy around that: infrastructure errors get another try, failed assertions get none, and every flaky pass stays visible.",
