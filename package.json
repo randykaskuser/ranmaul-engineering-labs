@@ -9,6 +9,8 @@
     "postbuild": "node ./scripts/set-html-lang.mjs",
     "start": "next start",
     "lint": "eslint",
+    "images:upload": "node ./scripts/upload-article-images.mjs",
+    "images:check": "node ./scripts/upload-article-images.mjs --check",
     "notion:sync": "node ./scripts/notion-sync.mjs --write --verbose",
     "notion:sync:dry": "node ./scripts/notion-sync.mjs --dry-run --verbose",
     "notion:sync:check": "node ./scripts/notion-sync.mjs --check --verbose",
