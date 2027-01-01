@@ -1,0 +1,123 @@
+---
+title: "Tab Ports Kosong Setelah Naik ke Betaflight 2026.12? FC-mu Belum Tentu Rusak"
+description: "Betaflight 2026.12 mengembalikan pengaturan port serial ke default, dan aplikasi versi lama menampilkan semua port sebagai kosong. Ini cara mengecek, mengembalikan, dan menguji receiver, GPS, dan VTX di meja."
+locale: "id"
+domain: "fpv"
+slug: "tab-ports-kosong-betaflight-2026-12"
+canonicalGroup: "fpv-betaflight-2026-12-ports-empty"
+publishedAt: "2027-01-11"
+updatedAt: "2027-01-11"
+tags: ["betaflight", "fpv", "flight-controller", "serial-ports", "troubleshooting"]
+featured: false
+draft: false
+---
+
+Flash-nya sukses. Kamu colok USB, buka tab Ports, dan semua port terlihat kosong. Receiver tidak merespons, GPS hilang, dan VTX tidak bisa diatur. Reaksi pertama yang wajar: flight controller (FC) ini mati.
+
+Tunggu dulu sebelum membeli FC baru. Betaflight 2026.12 mengubah cara firmware menyimpan pengaturan port, jadi pengaturan lamamu tidak ikut terbaca. Ada dua penyebab yang gejalanya mirip, dan keduanya bisa dicek tanpa menyolder apa pun.
+
+Artikel ini disusun dari release notes resmi Betaflight 2026.12, bukan dari catatan flash di quad saya sendiri. Nama menu dan perintahnya mengikuti dokumen itu.
+
+## Kenapa port-nya terlihat kosong
+
+UART adalah jalur serial di FC, tempat receiver, GPS, dan VTX tersambung. Di firmware lama, kamu membuka tab Ports lalu menentukan fungsi setiap UART. Di 2026.12 arahnya dibalik: setiap fitur punya pengaturan port sendiri. Receiver memakai `rx_uart`, GPS memakai `gps_uart`, dan VTX memakai `vtx_uart`.
+
+Perubahan itu menimbulkan dua masalah yang berbeda.
+
+**Penyebab pertama: pengaturannya memang kembali ke default.** Format penyimpanannya berubah, sehingga firmware baru tidak memuat nilai dari 2026.6. Port serial bukan satu-satunya yang kena. PID profile, telemetry, dan posisi elemen OSD juga kembali ke default.
+
+**Penyebab kedua: aplikasinya terlalu lama.** Betaflight App versi lama tidak mengerti model port yang baru, jadi ia menampilkan semua port sebagai tidak terpakai. Di kasus ini port-nya bisa saja sudah benar, hanya tampilannya yang salah.
+
+Di aplikasi versi 2026.12, tab Ports juga berubah fungsi. Tab itu sekarang hanya menampilkan ringkasan. Kalau kamu mencari tombol untuk mengubah port di sana dan tidak menemukannya, itu memang desainnya.
+
+## Cek dulu, jangan langsung mengubah
+
+Lepas semua propeller. Lalu lakukan tiga hal ini secara berurutan.
+
+1. Buka aplikasi web di [app.betaflight.com](https://app.betaflight.com) dan pastikan versinya 2026.12. Kalau port-nya sekarang terlihat benar, masalahnya tadi hanya aplikasi lama.
+2. Buka tab CLI, ketik `peripherals`, lalu tekan Enter. Perintah baru ini menampilkan setiap port serial dan fitur yang memakainya. Tanda bintang menunjukkan fitur yang mendapat port itu.
+3. Bandingkan hasilnya dengan kabel di quad-mu. Receiver yang tersolder ke UART1 harus muncul di UART1.
+
+Hasil `peripherals` menentukan langkah berikutnya. Kalau fiturnya tidak muncul di port mana pun, pengaturannya hilang dan perlu dikembalikan. Kalau fiturnya sudah ada di port yang benar tetapi perangkatnya tetap diam, periksa kabel, daya, dan protokolnya.
+
+## Kalau kamu punya backup dari 2026.6
+
+Backup yang dimaksud adalah hasil `diff all` dari CLI, atau file backup dari aplikasi, yang kamu simpan sebelum flash.
+
+1. Buka file `diff all` itu di text editor.
+2. Hapus setiap baris yang diawali `set trust_mag`. Pengaturan itu sudah tidak ada di 2026.12.
+3. Tempel isinya ke CLI. Pastikan `save` ada di baris terakhir.
+4. Setelah FC menyala lagi, jalankan `peripherals` sekali lagi.
+
+Baris `serial` model lama masih diterima. Firmware mengubahnya ke pengaturan baru dan menampilkan peringatan bahwa format itu sudah usang. Peringatan itu bukan error.
+
+Ada satu batas penting. Langkah ini berlaku untuk backup dari 2026.6. Kalau kamu melompat dari versi yang lebih tua, misalnya 4.5, jangan tempel seluruh backup. Arti sebagian nilai PID sudah berubah di 2026.6, dan alasannya saya bahas di [artikel upgrade Betaflight 2026.6](https://ranmaul.com/id/fpv/jangan-terbang-tune-lama-upgrade-betaflight-2026-6). Untuk kasus itu, atur port-nya satu per satu seperti di bawah.
+
+## Kalau kamu tidak punya backup
+
+Kamu hanya perlu tahu perangkat mana yang tersolder ke UART berapa. Lihat label di papan FC, atau foto saat kamu merakitnya.
+
+Setelah itu, atur setiap port dari tab fiturnya:
+
+| Perangkat | Tab di aplikasi | Nama di CLI |
+|---|---|---|
+| Receiver serial, misalnya ELRS | Receiver | `rx_uart` |
+| GPS | GPS | `gps_uart`, `gps_baud` |
+| VTX | VTX | `vtx_type`, `vtx_uart` |
+| OSD untuk DJI, HDZero, atau Walksnail | OSD | `osd_uart` |
+| Telemetry dari ESC | Motors | `esc_sensor_uart` |
+
+Dari CLI, contohnya untuk GPS di UART3:
+
+```bash
+set gps_uart = UART3
+set gps_baud = 115200
+save
+```
+
+Ganti `UART3` dan `115200` dengan port dan kecepatan yang dipakai GPS-mu.
+
+Dua hal yang sering membuat bingung:
+
+- **Telemetry CRSF tidak perlu port sendiri.** Receiver ELRS dan Crossfire yang memakai protokol CRSF mengirim telemetry lewat port receiver. Kamu cukup mengatur `rx_uart`.
+- **VTX digital ikut port OSD.** Untuk DJI, HDZero, dan Walksnail, isi `osd_uart` dan set `vtx_type = MSP`. Kalau `vtx_uart` tidak diisi, VTX memakai port OSD.
+
+Perubahan port baru berlaku setelah FC reboot. Karena itu tombol simpan di aplikasi berubah menjadi "Save and Reboot".
+
+## Buktikan satu per satu di meja
+
+Port yang terlihat benar di layar belum tentu bekerja. Uji setiap perangkat dengan propeller tetap dilepas.
+
+- **Receiver:** buka tab Receiver dan gerakkan setiap stick. Bar channel yang benar harus bergerak.
+- **GPS:** pastikan GPS terdeteksi, lalu bawa quad ke tempat terbuka dan tunggu jumlah satelitnya naik.
+- **VTX:** ganti channel dari aplikasi dan lihat apakah gambar di goggles ikut pindah. Pasang antenanya dulu, dan jangan biarkan VTX menyala lama tanpa aliran udara.
+- **Failsafe:** matikan radio dan pastikan FC mendeteksi sinyal hilang.
+
+Setelah itu periksa hal lain yang ikut kembali ke default: PID dan posisi elemen OSD. Kalau tegangan baterai hilang dari OSD, kamu lebih baik tahu sekarang daripada saat sudah terbang.
+
+## Khusus quad yang punya compass
+
+`trust_mag` dihapus di 2026.12. Compass yang aktif dan sudah dikalibrasi sekarang langsung dipakai. Kalau dulu kamu sengaja mematikan `trust_mag` karena compass-nya mengganggu, compass itu akan aktif lagi setelah upgrade.
+
+Untuk tetap tidak memakainya, jalankan ini:
+
+```bash
+set mag_hardware = NONE
+save
+```
+
+GPS Rescue juga berubah di versi ini. Coba dulu di tempat terbuka dengan pengaturan default. Jangan langsung memakai kecepatan pulang di atas 15 m/s, karena release notes meminta uji terbang sebelum memakai angka setinggi itu.
+
+## Kapan baru mencurigai FC
+
+Curigai hardware setelah tiga hal ini terpenuhi: aplikasinya sudah versi 2026.12, `peripherals` menunjukkan fitur di port yang benar, dan perangkatnya tetap tidak merespons. Urutannya dari yang termurah: cek kabel dan solderan, cek daya ke perangkat, lalu pindahkan perangkat itu ke UART lain. Kalau perangkatnya hidup di UART lain, kemungkinan besar masalahnya ada di UART pertama, bukan di seluruh FC.
+
+## Sebelum flash berikutnya
+
+Simpan dua hal: hasil `diff all`, dan catatan perangkat apa yang ada di UART berapa. Catatan UART itu tetap berguna walaupun format pengaturannya berubah lagi, karena kabelmu tidak ikut berubah.
+
+## Referensi
+
+- [Betaflight 2026.12 Release Notes](https://betaflight.com/docs/wiki/release/Betaflight-2026-12-Release-Notes): daftar pengaturan yang kembali ke default, model port baru, `peripherals`, dan `trust_mag`.
+- [Betaflight 2026.12.2 di GitHub](https://github.com/betaflight/betaflight/releases/tag/2026.12.2): rilis perbaikan dari 10 Desember 2026.
+- [Jangan Terbang dengan Tune Lama: Upgrade ke Betaflight 2026.6 Tanpa Kejutan](https://ranmaul.com/id/fpv/jangan-terbang-tune-lama-upgrade-betaflight-2026-6): kenapa PID dari versi lama tidak boleh langsung dipakai.

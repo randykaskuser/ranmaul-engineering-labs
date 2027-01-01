@@ -5,7 +5,7 @@
       "domain": "fpv",
       "titleEn": "Ports Tab Empty After Betaflight 2026.12? Your Flight Controller Is Probably Fine",
       "titleId": "Tab Ports Kosong Setelah Naik ke Betaflight 2026.12? FC-mu Belum Tentu Rusak",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-11",
       "angle": "You flash, you plug in, and the receiver, GPS and VTX are all gone. It looks like a dead board, but it probably is not. 2026.12 changed how it stores port settings, so they went back to defaults. Calm the reader down first, then walk through the way back: what to save before the flash, what to restore, and how to prove each port works on the bench with the props off.",
       "reader": "Pilots who flash from 2026.6 or older and lose the receiver, GPS or video link. Search intent: betaflight 2026.12 ports, receiver not working after update.",
@@ -19,8 +19,7 @@
         "Link to the 2026.6 upgrade article. Do not repeat its tuning advice."
       ],
       "unverified": [
-        "How common the lost-port problem is. The Betaflight board on IntoFPV is closed to guests.",
-        "The last part of the release notes was read only as a summary. Read the settings table again before writing."
+        "How common the lost-port problem is. The Betaflight board on IntoFPV is closed to guests."
       ],
       "ownerInput": [
         "Did you flash 2026.12? If yes: flight controller name, screenshots of the Ports tab before and after, and the output of peripherals.",
@@ -42,14 +41,15 @@
           "title": "Google Trends Indonesia: betaflight against other drone terms",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fpv-betaflight-2026-12-ports-empty"
     },
     {
       "id": "notes-chatgpt-desktop-local-code-privacy",
       "domain": "notes",
       "titleEn": "ChatGPT Desktop Sent Local Code Even With Analytics Off. Check What Your Coding Agent Can See",
       "titleId": "ChatGPT Desktop Pernah Mengirim Kode Lokal Meski Analytics Dimatikan. Cek Apa yang Bisa Dilihat Agent-mu",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-11",
       "angle": "You turn the switch off and assume the code stays on your laptop. For a few months, in one popular app, it did not. Explain the bug calmly, including what OpenAI says it fixed, and skip the brand war. Then give a routine that works with any agent: keep secrets out of the folder, fix .gitignore, and keep sensitive projects somewhere the agent never opens.",
       "reader": "People who use Codex or ChatGPT Desktop on real projects. Search intent: is my code safe with codex, chatgpt desktop privacy.",
@@ -86,28 +86,29 @@
           "title": "Google Trends Indonesia: coding agents against Playwright",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "notes-chatgpt-desktop-local-code-privacy"
     },
     {
       "id": "fishkeeping-superworm-snack-not-staple",
       "domain": "fishkeeping",
       "titleEn": "Superworms for Arowana and Channa: Fine as a Snack, Not as the Main Food",
       "titleId": "Ulat Jerman untuk Arwana dan Channa: Boleh, tapi Jangan Jadi Pakan Utama",
-      "status": "planned",
+      "status": "published",
       "plannedDate": "2027-01-11",
       "angle": "The fish goes crazy for them, so it is easy to feed superworms every day. Look at what is inside first: a lot of protein, a lot of fat, and more phosphorus than calcium. Use the ministry table as a starting point, explain what the numbers can and cannot tell you, and show where the worm fits in a mixed diet.",
       "reader": "Keepers who already feed superworms and wonder how often is too often. Search intent: ulat jerman untuk arwana, ulat jerman untuk channa.",
       "whyNow": "Superworm is a Breakout topic next to channa on Google Trends Indonesia (last 90 days, read on 1 January 2027). The ministry ornamental fish centre published a page on superworms for arowana on 22 December 2026.",
       "keyPoints": [
         "The ministry page lists 45 to 55% protein, 30 to 40% fat and 55 to 65% water. These cannot all be wet weight.",
-        "It lists less calcium (0.3 to 0.6%) than phosphorus (0.6 to 1.0%).",
+        "It lists less calcium (0.3 to 0.6%) than phosphorus (0.6 to 1.0%). This matters less for fish, because fish can take up calcium from the water (FAO).",
         "For an arowana above 40 cm it suggests feeding them 2 to 4 times a week.",
         "It also advises other foods, such as shrimp, crickets and earthworms.",
         "Say clearly which advice is from the ministry and which is hobby talk.",
         "Link to the article about live feeder fish."
       ],
       "unverified": [
-        "The ministry page gives no source for its tables.",
+        "The ministry page has a reference list, but does not say which source its tables use.",
         "No feeding trial on channa or arowana was found.",
         "Claims about bites, a hot stomach or a brighter colour come from hobby pages and sellers."
       ],
@@ -128,14 +129,15 @@
         {
           "url": "https://pubmed.ncbi.nlm.nih.gov/28140633/",
           "title": "Diets and calcium in mealworms and superworms",
-          "checked": "snippet"
+          "checked": "read"
         },
         {
           "url": "https://trends.google.com/trends/explore?date=today%203-m&geo=ID&q=channa",
           "title": "Google Trends Indonesia: rising topics for channa",
           "checked": "read"
         }
-      ]
+      ],
+      "canonicalGroup": "fishkeeping-superworm-snack-not-staple"
     },
     {
       "id": "fishkeeping-channa-maru-pale-colour-ketapang",
