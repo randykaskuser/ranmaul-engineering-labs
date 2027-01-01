@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
 import { isPublic, releaseSettings, releaseTime } from '../lib/schedule.mjs';
-import { SITE_URL, compare, publishDue } from './publish-due.mjs';
+import { LIVE_SITEMAP, SITE_URL, compare, publishDue } from './publish-due.mjs';
 
 const at = (iso) => ({ now: new Date(iso), showScheduled: false });
 const article = (slug, publishedAt, draft = false) => ({ locale: 'id', domain: 'fpv', slug, publishedAt, draft });
@@ -64,6 +64,7 @@ function fakeSite({ live, adds = [], after = 1, hookStatus = 200, failReads = []
       calls.hook++;
       return new Response('', { status: hookStatus });
     }
+    assert.equal(String(url), LIVE_SITEMAP); // ranmaul.com blocks GitHub Actions
     calls.reads++;
     if (calls.hook) sinceHook++;
     if (failReads.includes(calls.reads)) return new Response('', { status: 503 });

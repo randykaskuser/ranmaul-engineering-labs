@@ -23,6 +23,9 @@ title, text, cover and date can still change.
   between 07:28 and 10:22 WIB from 28 December to 1 January. So the first run is planned for
   00:10 WIB. An article can be late, never early. If an exact hour matters later, call the same
   hook from a Worker.
+- **The script reads the sitemap from `website-elabs.pages.dev`.** It is the same production build.
+  `ranmaul.com` answers 403 to GitHub Actions. If `pages.dev` ever redirects to `ranmaul.com`, allow
+  the script in Cloudflare first.
 - **No build when nothing is due.** The script is safe to run many times.
 - **Cloudflare previews show scheduled articles,** so a pull request shows the real page.
   Anyone with the preview address can open it. Production never shows them.

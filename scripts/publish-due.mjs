@@ -12,6 +12,9 @@ import { isPublic, releaseTime } from '../lib/schedule.mjs';
 import { readArticleFiles } from './article-files.mjs';
 
 export const SITE_URL = 'https://ranmaul.com'; // same as lib/site.ts, a test compares them
+// The same production build on its Cloudflare Pages address. ranmaul.com answers 403 to GitHub
+// Actions (seen 2027-01-01), because its bot protection blocks data centers.
+export const LIVE_SITEMAP = 'https://website-elabs.pages.dev/sitemap.xml';
 const HOOK_HOST = 'api.cloudflare.com';
 const FETCH_TIMEOUT_MS = 30_000;
 const POLL_EVERY_MS = 20_000;
@@ -34,8 +37,8 @@ export function compare(articles, liveUrls, now) {
 }
 
 async function readLiveUrls(fetchFn) {
-  const res = await fetchFn(`${SITE_URL}/sitemap.xml`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
-  if (!res.ok) throw new Error(`the live sitemap answered ${res.status}`);
+  const res = await fetchFn(LIVE_SITEMAP, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+  if (!res.ok) throw new Error(`${res.url || LIVE_SITEMAP} answered ${res.status}`);
   const urls = [...(await res.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   if (urls.length === 0) throw new Error('the live sitemap has no pages');
   return new Set(urls);
