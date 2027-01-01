@@ -1,0 +1,113 @@
+---
+title: "Tes Coding Minta Full Disk Access? Jangan Dikerjakan di Laptop Utama"
+description: "Tes coding adalah kode dari orang yang belum kamu kenal, walaupun perusahaannya asli. Ini cara membedakan dua risikonya, menyiapkan tempat yang aman, dan menolak permintaan izin yang berlebihan dengan sopan."
+locale: "id"
+domain: "notes"
+slug: "tes-coding-minta-full-disk-access"
+canonicalGroup: "notes-coding-test-full-disk-access"
+publishedAt: "2027-01-16"
+updatedAt: "2027-01-16"
+tags: ["job-search", "security", "career", "malware", "interview"]
+featured: false
+draft: false
+---
+
+Undangan tes coding masuk ke email. Batas waktunya dua hari. Aplikasinya harus dipasang dulu, lalu macOS menampilkan permintaan izin: rekam layar, kontrol komputer, dan Full Disk Access.
+
+Kamu butuh pekerjaan ini. Menolak terasa seperti mengundurkan diri sebelum mulai, jadi jarimu sudah di atas tombol Allow.
+
+Berhenti sebentar. Kamu bisa tetap mengerjakan tesnya tanpa menyerahkan isi laptop utama. Kuncinya adalah tempat kamu mengerjakannya.
+
+## Apa arti Full Disk Access
+
+Menurut Apple, aplikasi dengan Full Disk Access bisa membaca, mengubah, dan menghapus semua file, termasuk pesan dan foto. Cakupannya juga sampai ke data milik akun lain di Mac yang sama.
+
+Jadi membuat akun macOS kedua tidak cukup untuk melindungi datamu dari aplikasi seperti ini.
+
+Ada laporan yang ramai di Hacker News pada Desember 2026. Seorang pelamar menulis bahwa aplikasi tes HackerRank di macOS meminta Screen Recording, Accessibility, dan Full Disk Access. Itu cerita dari satu orang anonim. Halaman bantuan HackerRank menyebut pemeriksaan webcam, layar, dan "system permissions", tetapi tidak menyebut Full Disk Access. Jadi jangan menganggapnya sebagai kebijakan resmi.
+
+## Dua risiko yang berbeda
+
+**Platform asli yang meminta izin luas.** Tujuannya biasanya mengawasi kecurangan. Perusahaannya nyata, tetapi kamu tetap memberi akses besar ke aplikasi yang hanya dipakai satu jam.
+
+**Perekrut palsu yang mengirim malware.** Di sini tes coding-nya adalah umpan. Sebuah peringatan bersama dari lembaga Jepang, Amerika Serikat, Australia, dan Jerman pada September 2026 membahas satu kelompok yang memakai cara ini. Angkanya besar: sedikitnya 30.000 perangkat di lebih dari 100 negara, dan lebih dari 7.000 dompet kripto.
+
+Polanya mirip setiap kali. Ada tawaran kerja, lalu tugas coding atau panggilan video yang "error", lalu file atau paket npm yang harus dijalankan. Salah satu malware-nya memakai konfigurasi VS Code yang berjalan saat kamu menekan tombol percaya pada folder itu.
+
+Untuk kedua risiko, jawabannya sama: jangan kerjakan di komputer yang menyimpan hidupmu.
+
+## Pilih tempat mengerjakannya
+
+| Jenis tes | Tempat yang cocok |
+|---|---|
+| Repo untuk dikerjakan di rumah | Mesin virtual yang dihapus setelah selesai |
+| Editor di browser | Profil browser terpisah, tanpa login pribadi |
+| Aplikasi desktop dengan pengawasan | Laptop cadangan yang sudah dikosongkan |
+
+Mesin virtual tidak selalu bisa dipakai. HackerRank menulis bahwa mode aplikasi desktopnya tidak bisa berjalan di mesin virtual. Kalau kamu tidak punya laptop cadangan, minta format lain.
+
+Apa pun tempatnya, jaga agar tetap kosong:
+
+- jangan login ke email, GitHub, atau password manager pribadi
+- jangan menyalin SSH key, file `.env`, atau dompet kripto
+- jangan menghubungkannya ke folder yang tersinkron, seperti iCloud Drive
+
+Tempat yang kosong membuat kebocoran tidak punya banyak isi.
+
+## Periksa repo sebelum install pertama
+
+Lakukan ini di dalam mesin virtual, sebelum `npm install` dan sebelum memercayai foldernya di editor.
+
+1. **Perbarui VS Code.** Versi sebelum 1.145.3 terkena CVE-2026-70094. Menurut peneliti Pluto Security, celah itu bisa menjalankan kode sebelum pertanyaan kepercayaan muncul. Editor lain yang dibuat dari VS Code perlu dicek terpisah.
+2. **Biarkan folder di Restricted Mode.** Di mode ini, VS Code mematikan fitur yang bisa menjalankan kode dari folder itu.
+3. **Baca `.vscode/tasks.json`.** Cari `"runOn": "folderOpen"`. Itu berarti ada perintah yang ingin berjalan saat folder dibuka.
+4. **Baca bagian `scripts` di `package.json`.** Waspadai `preinstall`, `postinstall`, dan `prepare`.
+5. **Cari kode yang disembunyikan.** Baris yang sangat panjang, teks acak, atau perintah yang mengunduh file adalah alasan untuk berhenti.
+
+Pemeriksaan ini bisa menemukan jebakan yang kasar. Ia tidak membuktikan bahwa repo itu aman, jadi mesin virtualnya tetap diperlukan.
+
+## Tanda untuk langsung berhenti
+
+- Kamu diminta menempelkan perintah ke terminal untuk "memperbaiki kamera".
+- Kamu diminta mematikan antivirus atau perlindungan sistem.
+- Repo-nya dikirim lewat tautan pendek atau akun yang baru dibuat.
+- Perekrut tidak mau menghubungimu lewat alamat email resmi perusahaan.
+- Kamu didesak untuk menjalankan kodenya sekarang, sambil berbagi layar.
+
+Cek lowongannya lewat situs resmi perusahaan, bukan lewat tautan dari perekrut.
+
+## Cara menolak tanpa menutup pintu
+
+Perusahaan yang serius biasanya paham kalau kamu menjelaskan alasannya. Kamu bisa memakai kalimat ini:
+
+> Terima kasih untuk undangannya. Saya siap mengerjakan tesnya. Aplikasinya meminta akses ke seluruh isi disk, dan laptop saya berisi data lain yang harus saya jaga. Apakah ada format lain, misalnya editor di browser, tugas yang dikerjakan di rumah, atau sesi langsung dengan berbagi layar?
+
+Kalimat itu menunjukkan bahwa kamu menjaga data orang lain. Untuk banyak posisi teknis, itu nilai tambah.
+
+Kalau jawabannya tetap tidak, keputusannya ada di tanganmu. Kamu boleh memakai laptop cadangan, dan kamu juga boleh mundur.
+
+## Kalau kamu sudah terlanjur menjalankannya
+
+1. Putuskan komputer itu dari internet.
+2. Dari perangkat lain, ganti password email dan password manager lebih dulu.
+3. Cabut SSH key, token GitHub, dan API key yang ada di komputer itu.
+4. Pindahkan aset kripto ke dompet baru yang dibuat di perangkat bersih.
+5. Pasang ulang sistemnya. Menghapus folder tesnya saja tidak cukup.
+
+Kalau itu laptop kantor, hubungi tim keamanannya hari itu juga.
+
+## Intinya
+
+Kamu tidak harus memilih antara pekerjaan dan keamanan laptopmu. Siapkan satu tempat kosong sebelum undangan berikutnya datang, supaya kamu tidak perlu memutuskan di bawah tekanan waktu.
+
+Untuk sisi lain dari pencarian kerja, baca [yang membuatmu direkrut di pasar developer 2026](https://ranmaul.com/id/notes/yang-membuatmu-direkrut-pasar-developer-2026) dan [4 hal setelah kena layoff](https://ranmaul.com/id/notes/4-hal-setelah-kena-layoff).
+
+## Referensi
+
+- [Peringatan bersama tentang WaterPlum, 18 September 2026 (PDF)](https://www.ic3.gov/CSA/2026/260918.pdf): cara kerja, jumlah korban, dan saran.
+- [Microsoft: malware lewat wawancara kerja palsu](https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/)
+- [Apple: Full Disk Access](https://support.apple.com/en-us/149699)
+- [HackerRank: Desktop App Mode](https://support.hackerrank.com/articles/5973590014-hackerrank-desktop-app-mode)
+- [VS Code: Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust)
+- [Microsoft: CVE-2026-70094](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70094) dan [penjelasan Pluto Security](https://pluto.security/blog/ai-ides-zero-click-rce/)
+- [Hacker News: Full Disk Access untuk tes coding](https://news.ycombinator.com/item?id=51090202)

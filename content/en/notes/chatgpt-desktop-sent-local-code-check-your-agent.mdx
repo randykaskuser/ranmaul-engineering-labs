@@ -1,0 +1,126 @@
+---
+title: "ChatGPT Desktop Sent Local Code Even With Analytics Off. Check What Your Coding Agent Can See"
+description: "A bug in ChatGPT Desktop sent local code changes to OpenAI even with analytics turned off. Here is what happened, what OpenAI says, and how to check which files in your repo are exposed."
+locale: "en"
+domain: "notes"
+slug: "chatgpt-desktop-sent-local-code-check-your-agent"
+canonicalGroup: "notes-chatgpt-desktop-local-code-privacy"
+publishedAt: "2027-01-11"
+updatedAt: "2027-01-11"
+tags: ["ai-coding-agents", "privacy", "git", "secrets", "engineering-workflow"]
+featured: false
+draft: false
+---
+
+You turned training off. You turned analytics off too. Then you opened a repo in ChatGPT Desktop and typed nothing but "hi".
+
+According to a report published on 31 December 2026, that was enough to send your uncommitted code changes to OpenAI's servers. New files that were not in `.gitignore` went along, including a `.env.local` with fake keys that the tester had planted.
+
+OpenAI confirmed the bug and says it has turned the feature off. So this is not a call to panic or to switch apps. The lesson is broader: a privacy switch is a promise made by an app, and a bug can break that promise. What you control yourself is what sits in the folder you open.
+
+## What happened
+
+Clark Holton wrote the report on the Mooth blog. The test used ChatGPT Desktop 26.1218.102019 on macOS, inside a virtual machine that held only fake files, and recorded the network traffic.
+
+The findings:
+
+- **An ordinary chat was the trigger.** One message inside a Git repo was enough. The agent was not asked to read any file.
+- **The app sent a diff.** A diff is text that describes changes to files. It covered tracked files with uncommitted changes, and new files that `.gitignore` did not list.
+- **The limit was 1 MiB per turn**, as plain text inside the HTTPS connection.
+- **Nothing filtered out secrets.** A file named `.env.local` was treated like any other file.
+- **Changes from other tools were included.** Files created in a terminal between two messages went out with the next message.
+
+The same report lists three setups that were not affected: the standalone Codex CLI, API key mode in the desktop app, and Enterprise accounts with Zero Data Retention.
+
+The evidence has a limit. A network recording proves that the data left the laptop and that the server accepted it. It cannot show how long the data was kept or what it was used for.
+
+## What OpenAI says
+
+OpenAI's answer came from Tibo, who posted for the Codex team on X. The summary below uses the quote on Hacker News, not the original post:
+
+- The bug shipped in June. The code that handles diffs took a different path from the other analytics and missed the permission checks.
+- The feature is now off, and the server discards data that arrives that way.
+- The data was stored but not processed, and it was not used for training for people who had turned training off.
+- The data was being deleted, and OpenAI promised to finish that the same day.
+- Users will not be able to see what was sent from their machine, because no record of that data is kept either.
+
+That last point matters. You have no way to find out if your repo was included. As of 1 January 2027, I could find no independent check of the deletion.
+
+## If you have used ChatGPT Desktop since June
+
+Ask yourself one question: was there ever a real secret in a file outside `.gitignore`, in a repo that you opened with that app?
+
+If the answer is yes, or you are not sure, rotate that key. That is usually faster than chasing a certainty that is not available. If the repo belongs to an employer or a client, tell the person who handles security there and let them decide.
+
+Update the app as well. According to the Mooth report, it keeps local snapshots for seven days in `~/.codex/turn-diff-snapshots/checkpoints/`. That folder is on your own computer, and you can look inside it.
+
+## Check which files are visible in your repo
+
+This part applies to any agent. Run this from the repo folder:
+
+```bash
+git status --short
+```
+
+Lines with `M` are tracked files that changed. Lines with `??` are new files that Git does not ignore. To list only the new files, one by one:
+
+```bash
+git ls-files --others --exclude-standard
+```
+
+For example, take a test repo whose `.gitignore` has a single rule, `.env`. It contains `.env`, `.env.local`, and `export.csv`. The command prints:
+
+```text
+.env.local
+export.csv
+```
+
+`.env` is missing from the list because the rule matches it. `.env.local` is on the list because the rule `.env` does not cover that name. This gap is easy to miss, because the `.gitignore` looks correct at a glance.
+
+A more complete set of rules:
+
+```text
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+```
+
+The line with the exclamation mark keeps `.env.example` available for commits. Add the folders where you keep data exports, logs, and scratch files too. To confirm that one file is really ignored, ask Git directly:
+
+```bash
+git check-ignore -v .env.local
+```
+
+If the file is ignored, Git prints the rule that matches. If Git prints nothing at all, the file is not ignored.
+
+## What `.gitignore` cannot do
+
+`.gitignore` helped with this bug because the app followed Git's rules. Do not treat it as a security wall.
+
+- **It does not cover tracked files.** Source code that you are editing still goes into the diff. A secret file that was committed once also stays tracked, even if you add a rule for it later.
+- **It does not stop an agent from reading a file.** An agent that runs under your account can open what you can open, unless a sandbox or a permission rule holds it back.
+
+That is why a stronger setup starts with the contents of the folder and not with a setting.
+
+## A routine for any agent
+
+1. **Keep real secrets out of the project folder.** Use development keys with limited access and a spending cap. Keep production keys in a secret manager.
+2. **List the files that Git does not ignore before you open a repo.** The `git ls-files` command above finishes in an instant.
+3. **Separate sensitive projects.** Open them in a virtual machine, a container, or another computer account that has none of your personal projects. If a contract forbids third-party services, do not open that project with an agent.
+4. **Open the smallest folder you can.** Open one repo, not the parent folder that holds all your projects.
+5. **Still turn analytics and training off if you do not want them.** Those settings are useful. Just do not make them your only layer.
+
+## The short version
+
+A privacy switch decides what should be sent. The contents of the folder decide what can be sent when the switch fails. OpenAI says this bug is closed, but the habit of checking the folder will still help with the next agent you try.
+
+Start with one command: run `git ls-files --others --exclude-standard` in the repo you open with an agent most often, and read every line.
+
+## References
+
+- [Mooth: ChatGPT Desktop uploads local code with training and analytics off](https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass): the original report, with the network recording and the list of setups that were not affected.
+- [Hacker News: discussion of the report and the quoted OpenAI answer](https://news.ycombinator.com/item?id=51133672)
+- [Git documentation: gitignore](https://git-scm.com/docs/gitignore): how rules match, and why tracked files are not affected.
+- [Don't Let the Agent Grade Its Own Homework](https://ranmaul.com/en/notes/dont-let-agent-grade-own-homework): another reason not to hand every check to the agent.

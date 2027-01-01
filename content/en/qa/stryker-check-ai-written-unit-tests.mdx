@@ -1,0 +1,149 @@
+---
+title: "Your AI Agent Wrote the Unit Tests. Use Stryker to See Which Bugs They Miss"
+description: "Full coverage does not mean a test will fail when the code breaks. Stryker breaks the code on purpose and shows which changes no test noticed, with an example that goes from 57% to 100%."
+locale: "en"
+domain: "qa"
+slug: "stryker-check-ai-written-unit-tests"
+canonicalGroup: "qa-stryker-check-agent-written-tests"
+publishedAt: "2027-01-17"
+updatedAt: "2027-01-17"
+tags: ["mutation-testing", "stryker", "unit-testing", "ai-coding-agents", "test-quality"]
+featured: false
+draft: false
+---
+
+You ask an agent to write unit tests for a shipping cost function. A minute later there are three tests, all green, and every line of code was touched. The pull request looks ready.
+
+Then someone changes `>=` to `>`, and a customer who spends exactly Rp200,000 no longer gets free shipping. All three tests stay green.
+
+Coverage tells you that a line ran. It does not tell you that a test would notice if the line broke. To answer that second question, you have to break the code.
+
+## What mutation testing is
+
+In [Break Your Tests Before You Trust Them](https://ranmaul.com/en/qa/break-your-tests-before-you-trust-them), the method was manual: change one thing, run the tests, and expect red. Mutation testing does the same thing automatically, dozens or hundreds of times.
+
+Each small change is called a *mutant*. For example, `>=` becomes `>`, or a condition becomes always `true`. After each change, the tests run again. Two results matter most:
+
+- **Killed:** at least one test failed. Your tests noticed the damage.
+- **Survived:** every test passed although the code had changed. This is the gap.
+
+Stryker is a tool that does this for JavaScript and TypeScript.
+
+## Example: three green tests with a gap
+
+This is the function:
+
+```js
+export function shippingCost(total, isMember) {
+  if (total >= 200000) return 0;
+  if (isMember) return 10000;
+  return 20000;
+}
+```
+
+And these are three tests that I wrote on purpose in a style you often see from an agent:
+
+```js
+test('free shipping for a large order', () => {
+  expect(shippingCost(500000, false)).toBe(0);
+});
+
+test('member pays less', () => {
+  expect(shippingCost(50000, true)).toBeLessThan(20000);
+});
+
+test('regular customer pays shipping', () => {
+  expect(shippingCost(50000, false)).toBeDefined();
+});
+```
+
+Every line runs and every test passes. The names are convincing too. But the third test only checks that the function returns something. Any value except `undefined` will pass.
+
+## Run Stryker on one file
+
+In a real project, start with this command. Stryker asks which test runner you use:
+
+```bash
+npm init stryker@latest
+```
+
+Then limit it to one important file. My demo config uses Vitest:
+
+```json
+{
+  "testRunner": "vitest",
+  "mutate": ["src/shipping.js"],
+  "reporters": ["clear-text", "html"]
+}
+```
+
+```bash
+npx stryker run
+```
+
+In this demo, Stryker 10.3 made 7 mutants. Four were killed and three survived. That is a score of 57.14%, from tests that were all green.
+
+## Read the survivors
+
+The number is not that important. The useful part is the list of mutants that survived:
+
+| Change | Why no test failed |
+|---|---|
+| `total >= 200000` becomes `total > 200000` | No test uses exactly 200,000 |
+| `total >= 200000` becomes `true` | Everyone gets free shipping, and the tests still pass |
+| `isMember` becomes `true` | Everyone pays the member price, and the tests still pass |
+
+The second row is an expensive bug: every order ships for free. The tests stay green because 0 is less than 20,000, and 0 is not `undefined` either.
+
+Each row turns directly into a test. That is more useful than "please add more coverage".
+
+## Fix the tests, not the score
+
+These two tests replace the three from before:
+
+```js
+test('free shipping starts at exactly 200000', () => {
+  expect(shippingCost(200000, false)).toBe(0);
+  expect(shippingCost(199999, false)).toBe(20000);
+});
+
+test('member pays 10000', () => {
+  expect(shippingCost(50000, true)).toBe(10000);
+});
+```
+
+Now 7 of 7 mutants are killed. There are fewer tests, and they check more. Two things made the difference: exact values, and numbers right at the limit.
+
+## How to ask an agent for this
+
+Do not ask an agent to raise the score. It can reach that target with tests that copy what the code does today, bugs included. Give it the list of mutants and some rules:
+
+```text
+These mutants survived in src/shipping.js: [paste the list].
+For each mutant, explain which business rule is not tested.
+Add one assertion with an exact value for that rule.
+Do not change src/shipping.js.
+If the rule is unclear, ask. Do not guess it from the code.
+```
+
+The last line matters most. Does free shipping start at exactly 200,000 or above it? The code cannot answer that. The person who owns the product can.
+
+## The limits
+
+- **It can take long.** The tests run many times. This demo took seconds because it has one small file. In a large project, start with one file that holds an important rule.
+- **Incremental mode has a blind spot.** `npx stryker run --incremental` reuses earlier results. The docs say that it does not notice changes outside your code and test files, such as a new version of a dependency. Do a full run from time to time.
+- **Some mutants cannot be killed.** Some changes produce exactly the same behaviour. So 100% is not a sensible target for every file.
+- **It is for unit tests.** Running browser tests hundreds of times is too slow. For end-to-end tests, breaking one thing by hand is still more practical.
+
+## Conclusion
+
+Tests from an agent usually look tidy, and that is exactly why they are easy to approve. Stryker asks a more honest question: if this code breaks, will anything notice?
+
+Pick one file that handles money, permissions, or limits. Run Stryker on that file only, and read the first three survivors.
+
+## References
+
+- [StrykerJS: Getting started](https://stryker-mutator.io/docs/stryker-js/getting-started/)
+- [Stryker: Mutant states and metrics](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/): what killed and survived mean, and how the score is calculated.
+- [StrykerJS: Incremental mode](https://stryker-mutator.io/docs/stryker-js/incremental/): how it works and where it falls short.
+- [Break Your Tests Before You Trust Them](https://ranmaul.com/en/qa/break-your-tests-before-you-trust-them): the manual version for end-to-end tests.

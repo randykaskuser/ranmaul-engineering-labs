@@ -1,0 +1,113 @@
+---
+title: "A Coding Test Asked for Full Disk Access. Don't Run It on Your Main Laptop"
+description: "A coding test is code from someone you do not know, even when the company is real. How to tell two risks apart, set up a safe place to work, and politely refuse permissions that go too far."
+locale: "en"
+domain: "notes"
+slug: "coding-test-asks-for-full-disk-access"
+canonicalGroup: "notes-coding-test-full-disk-access"
+publishedAt: "2027-01-16"
+updatedAt: "2027-01-16"
+tags: ["job-search", "security", "career", "malware", "interview"]
+featured: false
+draft: false
+---
+
+The invitation to a coding test lands in your inbox. You have two days. You need to install an app first, and then macOS asks for permissions: screen recording, control of the computer, and Full Disk Access.
+
+You need this job. Saying no feels like withdrawing before you start, so your finger is already on Allow.
+
+Stop for a moment. You can still take the test without handing over your main laptop. What matters is where you take it.
+
+## What Full Disk Access means
+
+According to Apple, an app with Full Disk Access can read, change, and delete all files, including messages and photos. That also covers the data of other accounts on the same Mac.
+
+So a second macOS account is not enough to protect your data from an app like this.
+
+A report about this drew a lot of attention on Hacker News in December 2026. An applicant wrote that the HackerRank test app on macOS asked for Screen Recording, Accessibility, and Full Disk Access. That is the story of one anonymous person. The HackerRank help page mentions checks of the webcam, the screen, and "system permissions", but it does not mention Full Disk Access. So do not treat it as official policy.
+
+## Two different risks
+
+**A real platform that asks for broad permissions.** The goal is usually to catch cheating. The company is real, but you still give a lot of access to an app that you use for one hour.
+
+**A fake recruiter who sends malware.** Here the coding test is the bait. A joint advisory from agencies in Japan, the United States, Australia, and Germany in September 2026 describes one group that works this way. The numbers are large: at least 30,000 devices in more than 100 countries, and more than 7,000 crypto wallets.
+
+The pattern is similar each time. There is a job offer, then a coding task or a video call with an "error", and then a file or an npm package that you have to run. One of the malware families uses a VS Code configuration that runs when you choose to trust the folder.
+
+The answer to both risks is the same: do not do it on the computer that holds your life.
+
+## Choose where to take it
+
+| Type of test | A suitable place |
+|---|---|
+| A repo to work on at home | A virtual machine that you delete afterwards |
+| An editor in the browser | A separate browser profile with no personal logins |
+| A desktop app with monitoring | A spare laptop that has been wiped |
+
+A virtual machine is not always an option. HackerRank writes that its desktop app mode does not run in one. If you have no spare laptop, ask for another format.
+
+Whatever you use, keep it empty:
+
+- do not sign in to your personal email, GitHub, or password manager
+- do not copy SSH keys, `.env` files, or crypto wallets to it
+- do not connect it to a synced folder such as iCloud Drive
+
+An empty place has little to leak.
+
+## Check the repo before the first install
+
+Do this inside the virtual machine, before `npm install` and before you trust the folder in your editor.
+
+1. **Update VS Code.** Versions before 1.145.3 are affected by CVE-2026-70094. Researchers at Pluto Security say that the flaw can run code before the trust question appears. Check other editors that are built on VS Code separately.
+2. **Leave the folder in Restricted Mode.** In this mode, VS Code turns off the features that can run code from the folder.
+3. **Read `.vscode/tasks.json`.** Look for `"runOn": "folderOpen"`. It means that a command wants to run when the folder opens.
+4. **Read the `scripts` section of `package.json`.** Watch for `preinstall`, `postinstall`, and `prepare`.
+5. **Look for hidden code.** Very long lines, random text, or a command that downloads a file are reasons to stop.
+
+These checks can catch a crude trap. They do not prove that the repo is safe, so you still need the virtual machine.
+
+## Signs to stop right away
+
+- You are asked to paste a command into the terminal to "fix the camera".
+- You are asked to turn off antivirus or system protection.
+- The repo comes through a short link or from a brand-new account.
+- The recruiter refuses to contact you from an official company address.
+- You are pushed to run the code now, while you share your screen.
+
+Check the job opening on the official company site, not through a link from the recruiter.
+
+## How to say no and keep the door open
+
+A serious company usually understands when you explain why. You can use this:
+
+> Thank you for the invitation. I am ready to take the test. The app asks for access to my entire disk, and my laptop holds other data that I have to protect. Is there another format, such as an editor in the browser, a take-home task, or a live session with a shared screen?
+
+It shows that you take care of other people's data. For many technical roles, that counts in your favour.
+
+If the answer is still no, the decision is yours. You can use a spare laptop, and you can also walk away.
+
+## If you already ran it
+
+1. Disconnect that computer from the internet.
+2. From another device, change the passwords of your email and password manager first.
+3. Revoke the SSH keys, GitHub tokens, and API keys that were on that computer.
+4. Move crypto assets to a new wallet that you create on a clean device.
+5. Reinstall the system. Deleting the test folder is not enough.
+
+If it is a work laptop, contact the security team the same day.
+
+## The short version
+
+You do not have to choose between a job and the safety of your laptop. Set up one empty place before the next invitation arrives, so that you never have to decide under time pressure.
+
+For the other side of the job search, read [what actually gets you hired in the 2026 developer market](https://ranmaul.com/en/notes/what-actually-gets-you-hired-2026-developer-market) and [4 things to do after a layoff](https://ranmaul.com/en/notes/4-things-after-layoff).
+
+## References
+
+- [Joint advisory on WaterPlum, 18 September 2026 (PDF)](https://www.ic3.gov/CSA/2026/260918.pdf): the method, the number of victims, and advice.
+- [Microsoft: malware through fake job interviews](https://www.microsoft.com/en-us/security/blog/2026/03/11/contagious-interview-malware-delivered-through-fake-developer-job-interviews/)
+- [Apple: Full Disk Access](https://support.apple.com/en-us/149699)
+- [HackerRank: Desktop App Mode](https://support.hackerrank.com/articles/5973590014-hackerrank-desktop-app-mode)
+- [VS Code: Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust)
+- [Microsoft: CVE-2026-70094](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70094) and [the Pluto Security write-up](https://pluto.security/blog/ai-ides-zero-click-rce/)
+- [Hacker News: Full Disk Access for a coding test](https://news.ycombinator.com/item?id=51090202)

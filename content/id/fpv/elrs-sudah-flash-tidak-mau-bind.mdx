@@ -1,0 +1,121 @@
+---
+title: "ELRS Sudah Di-flash tapi Tidak Mau Bind? Cocokkan Dulu Versi Radio dan Receiver"
+description: "Flash-nya sukses dan bind phrase-nya sama, tetapi receiver tetap diam. Mulai dari versi utama ExpressLRS, lalu domain dan band, bind phrase, pola LED, dan UART yang bisa menahan receiver di bootloader."
+locale: "id"
+domain: "fpv"
+slug: "elrs-sudah-flash-tidak-mau-bind"
+canonicalGroup: "fpv-elrs-4-flash-no-bind"
+publishedAt: "2027-01-14"
+updatedAt: "2027-01-14"
+tags: ["expresslrs", "fpv", "receiver", "betaflight", "troubleshooting"]
+featured: false
+draft: false
+---
+
+Flash-nya selesai dengan tulisan Success. Bind phrase sudah kamu ketik tiga kali, huruf demi huruf. Receiver-nya tetap tidak mau tersambung.
+
+Sebagian besar panduan akan menyuruhmu mengetik ulang bind phrase. Sebelum melakukannya untuk keempat kali, lihat satu angka: versi utama ExpressLRS di radio dan di receiver.
+
+Kalau yang satu 3.x dan yang lain 4.x, keduanya tidak akan pernah tersambung. Bind phrase yang benar tidak mengubah itu.
+
+## Langkah 1: bandingkan angka pertamanya
+
+Catatan rilis ExpressLRS 4.0.0 menyatakannya dengan jelas: versi itu tidak cocok dengan 3.x, 2.x, atau 1.x. Di antara sesama 4.x, versinya boleh berbeda.
+
+| Radio | Receiver | Bisa tersambung? |
+|---|---|---|
+| 4.1.0 | 4.0.0 | Ya |
+| 3.6.4 | 3.5.6 | Ya |
+| 4.1.0 | 3.5.6 | Tidak |
+| 3.6.4 | 4.1.0 | Tidak |
+
+Cara melihat versinya:
+
+- **Radio:** buka script Lua ExpressLRS. Versinya ada di bagian bawah, di sebelah nama domain.
+- **Receiver:** nyalakan tanpa radio dan tunggu sampai masuk mode WiFi. Sambungkan HP ke WiFi-nya dengan password `expresslrs`, lalu buka `http://10.0.0.1`.
+
+Masalah ini mudah terjadi pada drone baru. Sebuah whoop yang diulas Oscar Liang, misalnya, datang dengan ExpressLRS 3.5.6. Radio baru dengan 4.x tidak akan menyambung ke sana sebelum salah satunya diubah.
+
+Saat artikel ini ditulis, versi stabil terbaru adalah 4.1.0, dan 4.2.0 masih berstatus kandidat rilis.
+
+## Langkah 2: samakan, tetapi jangan asal update
+
+Kamu bisa menaikkan receiver ke 4.x, atau menahan radio di 3.x. Pilih berdasarkan semua drone-mu, bukan hanya yang ini. Menaikkan radio ke 4.x berarti semua receiver 3.x-mu harus ikut naik.
+
+Periksa tiga hal sebelum update:
+
+1. **Simpan `hardware.json` dan `options.json`.** Pindah ke 4.0.0 menghapus pengaturan khusus yang pernah kamu buat.
+2. **Cek apakah perangkatmu memakai STM32.** FrSky R9M, Happymodel PP, dan ImmersionRC Ghost tidak didukung lagi di 4.x. Mereka tetap di 3.x.
+3. **Cek apakah receiver-nya SPI.** Receiver ini menyatu dengan flight controller dan diperbarui lewat Betaflight, bukan lewat ExpressLRS Configurator. Untuk 4.x, kamu perlu Betaflight 2026.6 atau lebih baru yang dibangun dengan opsi `ELRSV4`. Versi biasa hanya tersambung ke 3.x.
+
+Kalau kamu sekalian memperbarui Betaflight, baca dulu [artikel tentang tab Ports yang kosong](https://ranmaul.com/id/fpv/tab-ports-kosong-betaflight-2026-12).
+
+## Langkah 3: domain dan band
+
+Kalau versinya sudah cocok, periksa dua hal lagi:
+
+- **Band harus sama.** Radio 2,4 GHz tidak bisa tersambung ke receiver 900 MHz.
+- **Regulatory domain harus sama.** Dokumentasi ExpressLRS memasukkannya sebagai syarat bind. Pilih domain yang sesuai dengan tempatmu terbang, lalu pakai yang sama di kedua sisi.
+
+## Langkah 4: bind phrase
+
+Sekarang baru giliran bind phrase. Huruf besar, spasi, dan tanda baca dihitung. Salin dan tempel, jangan mengetiknya dua kali. Dokumentasinya menyarankan minimal 8 karakter.
+
+Jangan memakai password-mu. Bind phrase bukan pengaman. Gunanya mencegah radiomu tersambung ke receiver orang lain secara tidak sengaja, dan sambungannya tidak dienkripsi.
+
+Mulai versi 4.1.0, kamu juga bisa mengaturnya dari script Lua di radio.
+
+## Langkah 5: baca LED-nya
+
+Untuk receiver dengan LED satu warna:
+
+| LED | Artinya |
+|---|---|
+| Berkedip pelan, setiap 0,5 detik | Menunggu radio |
+| Dua kedipan lalu jeda | Mode bind |
+| Tiga kedipan lalu jeda | Model Match tidak cocok |
+| Berkedip sangat cepat | Mode WiFi |
+| Berkedip cepat, setiap 0,1 detik | Chip radio tidak terdeteksi |
+| Menyala terus | Tersambung, atau di bootloader |
+
+Baris terakhir sering menipu. LED yang menyala terus saat radio dimatikan bukan tanda baik. Itu berarti receiver masih di bootloader dan belum menjalankan firmware-nya.
+
+Receiver dengan LED warna-warni berbeda. Di bootloader, lampunya justru mati.
+
+## Langkah 6: LED menyala terus, cek UART-nya
+
+Dokumentasi ExpressLRS mengenal masalah ini. Sebagian flight controller menarik jalur datanya ke tegangan rendah saat dinyalakan, dan receiver membacanya sebagai perintah untuk masuk ke bootloader.
+
+Lepas baling-balingnya, lalu uji seperti ini:
+
+1. Matikan radio dan nyalakan drone. Pastikan pad boot di receiver tidak tersambung.
+2. Lepaskan kabel RX dan TX receiver. Biarkan kabel daya terpasang.
+3. Nyalakan lagi. Kalau LED-nya sekarang berkedip pelan, penyebabnya ada di UART.
+4. Pindahkan receiver ke UART lain. Pilihan lainnya adalah memasang resistor 300 ohm sampai 1 kilo-ohm antara 3,3 V dan pad RX di flight controller itu.
+
+Kalau LED-nya masih menyala terus tanpa kabel data, firmware-nya mungkin rusak. Ikuti halaman Unbricking di dokumentasi resminya.
+
+## Setelah tersambung, jangan langsung terbang
+
+Lakukan ini tanpa baling-baling:
+
+1. Gerakkan semua stik dan lihat responsnya di tab Receiver.
+2. Periksa sakelar arm dan mode.
+3. Arm, lalu matikan radio. Motor harus berhenti sesuai pengaturan failsafe-mu.
+
+Langkah ketiga adalah yang terpenting. Radio yang tersambung belum membuktikan bahwa drone-nya berhenti saat sambungannya putus.
+
+## Intinya
+
+Urutannya: versi utama, domain dan band, bind phrase, LED, lalu UART. Mengetik ulang bind phrase ada di tengah, bukan di awal.
+
+Buka script Lua di radiomu sekarang dan catat angka pertamanya. Angka itu saja bisa menghemat satu malam.
+
+## Referensi
+
+- [Rilis ExpressLRS 4.0.0](https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0) dan [4.1.0](https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0)
+- [ExpressLRS: Binding](https://www.expresslrs.org/quick-start/binding/)
+- [ExpressLRS: LED status](https://www.expresslrs.org/quick-start/led-status/)
+- [ExpressLRS: Troubleshooting](https://www.expresslrs.org/quick-start/troubleshooting/)
+- [ExpressLRS: SPI receivers](https://www.expresslrs.org/hardware/spi-receivers/)
+- [ExpressLRS: FAQ](https://www.expresslrs.org/faq/)
