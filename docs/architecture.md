@@ -77,11 +77,20 @@ build writes `out/{locale}/feed.xml`. Items are summary-only (frontmatter
 `description`). `createPageMetadata` adds the feed autodiscovery `<link>` for the
 page's locale; the footer links to it.
 
-Article covers: `scripts/optimize-covers.mjs` (npm `prebuild`) writes a `.cover.webp` copy
-(1600px wide at most) next to each local PNG or JPG cover. Git ignores the copies.
-Pages show the copy through `displayCover()` in `lib/cover-image.ts`. `og:image` and
-JSON-LD keep the original, because some social sites reject WebP. Covers on R2 are
-not converted.
+Article images: files live in the R2 bucket `elabs-images` under `articles/<folder>/` and
+load from `https://img.ranmaul.com` (settings: `lib/image-host.json`). Each PNG or JPG cover
+has a `.cover.webp` copy (1600px wide at most) next to it. Pages show the copy through
+`displayCover()` in `lib/cover-image.ts`. `og:image` and JSON-LD keep the original, because
+some social sites reject WebP.
+
+- `npm run images:upload -- --write` moves new images from `public/assets/` to R2 and changes the
+  MDX links. `npm run images:check` proves that every hosted image and WebP copy loads. The build
+  does not run this check.
+- A cover that is still in `public/` also works: `scripts/optimize-covers.mjs` (npm `prebuild`)
+  writes its WebP copy, and Git ignores that copy.
+- Eight older articles and the portfolio use the `r2.dev` address of the same bucket. Those
+  covers have no WebP copy.
+- Old `/assets/<folder>/` addresses redirect to R2 in `public/_redirects`.
 
 Homepage background video: only the poster loads at first. A clip loads when the
 section nears the viewport, and never below 768px, with Save-Data, or with reduced

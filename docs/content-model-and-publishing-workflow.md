@@ -167,7 +167,7 @@ Avoid:
 Rules:
 - One clear cover per article
 - Avoid visual inconsistency from mixed random aspect ratios
-- Optimize images for web delivery. Local PNG and JPG covers get a WebP copy at build time (see `docs/architecture.md`). No manual step is needed.
+- Optimize images for web delivery. Article images live on R2, not in the repo. Steps: `docs/agent/workflows/publish-mdx-article.md`.
 
 Gallery policy (future MDX components):
 - Keep layout consistent within article type
